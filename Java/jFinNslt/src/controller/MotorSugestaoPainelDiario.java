@@ -422,6 +422,14 @@ public class MotorSugestaoPainelDiario {
                 cs.setSaldoLivreProjetado(cs.getSaldoProjetadoHoje() - cs.getTotalCompromissos7dias() + cs.getTotalRecebimentos7dias());
             }
 
+            // Aplicar modos aprendidos do histÃ³rico Ã s contas
+            for (ContaSaldo cs : contas) {
+                ModoPagamento modoAprendido = modoMaisUsadoPorConta.get(cs.getCodigo());
+                if (modoAprendido != null) {
+                    cs.setModoMaisUsado(modoAprendido);
+                }
+            }
+
         } finally {
             conexao.fecharConexao();
         }
@@ -540,14 +548,14 @@ public class MotorSugestaoPainelDiario {
         String dataStr = dataRef.format(FMT_DATA);
 
         String sql = """
-                            SELECT idMov, documento, Descr, Valor, dtVcto, clifor, vCliFor, recurso, vrecurso
-                            FROM view_movimento
-                            WHERE dtVcto = ? 
-                              AND (statusMov IS NULL OR statusMov = '' OR statusMov NOT IN ('PG', 'TD', 'SI'))
-                              AND Prev = 'V'
-                              AND nome_C = 'Contas \u00e0 Pagar'
-                            ORDER BY Valor DESC
-                            """;
+                                    SELECT idMov, documento, Descr, Valor, dtVcto, clifor, vCliFor, recurso, vrecurso
+                                    FROM view_movimento
+                                    WHERE dtVcto <= ? 
+                                      AND (statusMov IS NULL OR statusMov = '' OR statusMov NOT IN ('PG', 'TD', 'SI'))
+                                      AND Prev = 'V'
+                                      AND nome_C = 'Contas \u00e0 Pagar'
+                                    ORDER BY Valor DESC
+                                    """;
 
         conexao.abrirConexao();
         try (Connection conn = conexao.getConexao();
@@ -557,23 +565,33 @@ public class MotorSugestaoPainelDiario {
             stmt.setString(1, dataStr);
             
             try (ResultSet rs = stmt.executeQuery()) {
-                int count = 0;
-                while (rs.next()) {
-                    count++;
-                    SugestaoLiquidacao s = new SugestaoLiquidacao();
-                    s.setIdMovimento(rs.getInt("idMov"));
-                    s.setDocumento(rs.getString("documento"));
-                    s.setDescricao(rs.getString("Descr"));
-                    s.setValorTitulo(rs.getDouble("Valor"));
-                    s.setDtVencimento(LocalDate.parse(rs.getString("dtVcto"), FMT_DATA));
-                    s.setCliforCodigo(rs.getString("clifor"));
-                    s.setCliforNome(rs.getString("vCliFor"));
-                    // Guardar recurso original do título para referência
-                    // (pode ser diferente da conta que vai pagar)
-                    titulos.add(s);
-                    System.out.println("[DEBUG] buscarTitulosAPagarDoDia: encontrou " + count + " títulos");
-                }
-            }
+                                        int count = 0;
+                                        while (rs.next()) {
+                                            count++;
+                                            SugestaoLiquidacao s = new SugestaoLiquidacao();
+                                            s.setIdMovimento(rs.getInt("idMov"));
+                                            s.setDocumento(rs.getString("documento"));
+                                            s.setDescricao(rs.getString("Descr"));
+                                            s.setValorTitulo(rs.getDouble("Valor"));
+                                            s.setDtVencimento(LocalDate.parse(rs.getString("dtVcto"), FMT_DATA));
+                                            String cliforCod = rs.getString("clifor");
+                                            String cliforNome = rs.getString("vCliFor");
+                                            String recursoCod = rs.getString("recurso");
+                                            String recursoNome = rs.getString("vrecurso");
+                                            // vCliFor da view estÃ¡ vindo errado (classificaÃ§Ã£o), buscar nome real do tbclifor
+                                            String nomeRealFornecedor = buscarNomeFornecedor(conn, cliforCod);
+                                            if (nomeRealFornecedor != null && !nomeRealFornecedor.trim().isEmpty()) {
+                                                cliforNome = nomeRealFornecedor;
+                                            }
+                                            s.setCliforCodigo(cliforCod);
+                                            s.setCliforNome(cliforNome);
+                                            System.out.println("[DEBUG] TÃ­tulo idMov=" + s.getIdMovimento() + " clifor=" + cliforCod + " (" + cliforNome + ") recurso=" + recursoCod + " (" + recursoNome + ")");
+                                            // Guardar recurso original do tÃ­tulo para referÃªncia
+                                            // (pode ser diferente da conta que vai pagar)
+                                            titulos.add(s);
+                                            System.out.println("[DEBUG] buscarTitulosAPagarDoDia: encontrou " + count + " tÃ­tulos");
+                                        }
+                                    }
         } finally {
             conexao.fecharConexao();
         }
@@ -715,17 +733,9 @@ public class MotorSugestaoPainelDiario {
         }
     }
 
-    private ContaSaldo buscarContaPorCodigo(List<ContaSaldo> contas, String codigo) {
-        if (codigo == null || codigo.isEmpty()) return null;
-        for (ContaSaldo c : contas) {
-            if (codigo.equals(c.getCodigo())) return c;
-        }
-        return null;
-    }
-
     /**
-     * Registra uma decisão efetivada pelo usuério (após clicar "Autorizar").
-     * Atualiza mapas de frequência em meméria e, futuramente, persistiria em tabela dedicada.
+     * Registra uma decisÃ£o efetivada pelo usuÃ¡rio (apÃ³s clicar "Autorizar").
+     * Atualiza mapas de frequÃªncia em memÃ³ria e, futuramente, persistiria em tabela dedicada.
      */
     public void registrarDecisaoEfetivada(SugestaoLiquidacao sugestao, String usuario) {
         HistoricoDecisaoPagamento h = new HistoricoDecisaoPagamento();
@@ -746,30 +756,30 @@ public class MotorSugestaoPainelDiario {
         h.setEstrategiaUsada(sugestao.getEstrategia());
         h.setFoiSugestaoAutomatica(true);
         h.setUsuarioResponsavel(usuario);
-        
+
         historicoDecisoes.add(h);
-        
-        // Atualizar mapas de frequência
+
+        // Atualizar mapas de frequÃªncia
         String chave = h.getChavePreferencia();
         preferenciasFornecedor.merge(chave, 1, Integer::sum);
-        
+
         if (h.getValorComplemento() > 0) {
             String chaveComp = h.getChaveComplemento();
             if (!chaveComp.isEmpty()) {
                 preferenciasComplemento.merge(chaveComp, 1, Integer::sum);
             }
         }
-        
+
         // Atualizar modo mais usado da conta pagadora
         if (sugestao.getContaPagadoraId() != null && sugestao.getModoEfetivo() != null) {
             modoMaisUsadoPorConta.put(sugestao.getContaPagadoraId(), sugestao.getModoEfetivo());
         }
-        
-        LOG.info("Decisão registrada: " + h);
+
+        LOG.info("DecisÃ£o registrada: " + h);
     }
 
     /**
-     * Força recarregamento do histórico (étil após importaééo de dados).
+     * ForÃ§a recarregamento do histÃ³rico (Ãºtil apÃ³s importaÃ§Ã£o de dados).
      */
     public void recarregarHistorico() {
         historicoCarregado = false;
@@ -781,20 +791,51 @@ public class MotorSugestaoPainelDiario {
     }
 
     /**
-     * Retorna resumo das preferências aprendidas para debug/UI.
+     * Busca o nome do fornecedor/cliente no tbclifor pelo cÃ³digo.
+     * Usado porque a view_movimento pode retornar vCliFor incorreto.
+     */
+    private String buscarNomeFornecedor(Connection conn, String cliforCodigo) {
+        if (cliforCodigo == null || cliforCodigo.trim().isEmpty()) return null;
+        String sql = "SELECT nomeCliFor FROM tbclifor WHERE codCliFor = ?";
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, cliforCodigo.trim());
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getString("nomeCliFor");
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("[WARN] Erro ao buscar nome fornecedor " + cliforCodigo + ": " + e.getMessage());
+        }
+        return null;
+    }
+
+    /**
+     * Retorna resumo das preferÃªncias aprendidas para debug/UI.
      */
     public String getResumoPreferencias() {
         StringBuilder sb = new StringBuilder();
-        sb.append("=== PREFERÊNCIAS APRENDIDAS ===\n");
-        sb.append("Total decisões no histórico: ").append(historicoDecisoes.size()).append("\n");
-        sb.append("Preferências énicas (fornecedor|conta|modo): ").append(preferenciasFornecedor.size()).append("\n\n");
-        
-        // Top 10 preferências
+        sb.append("=== PREFERÃŠNCIAS APRENDIDAS ===\n");
+        sb.append("Total decisÃµes no histÃ³rico: ").append(historicoDecisoes.size()).append("\n");
+        sb.append("PreferÃªncias Ãºnicas (fornecedor|conta|modo): ").append(preferenciasFornecedor.size()).append("\n\n");
+
+        // Top 10 preferÃªncias
         preferenciasFornecedor.entrySet().stream()
                 .sorted(Map.Entry.<String, Integer>comparingByValue().reversed())
                 .limit(10)
-                .forEach(e -> sb.append("  ").append(e.getKey()).append(" é ").append(e.getValue()).append(" vezes\n"));
-        
+                .forEach(e -> sb.append("  ").append(e.getKey()).append(" â†’ ").append(e.getValue()).append(" vezes\n"));
+
         return sb.toString();
+    }
+
+    /**
+     * Busca conta na lista pelo cÃ³digo.
+     */
+    private ContaSaldo buscarContaPorCodigo(List<ContaSaldo> contas, String codigo) {
+        if (codigo == null || codigo.isEmpty()) return null;
+        for (ContaSaldo c : contas) {
+            if (codigo.equals(c.getCodigo())) return c;
+        }
+        return null;
     }
 }
