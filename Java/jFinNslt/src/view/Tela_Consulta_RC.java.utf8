@@ -533,7 +533,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-            // === DECISÃO: Período já passou ou é futuro? ===
+            // === DECISÃO: Período j� passou ou é futuro? ===
 
             Date dataHoje = new Date();
 
@@ -543,7 +543,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
             if (periodoNoPassado) {
 
-                // === PERÍODO NO PASSADO: usa apenas movimentos efetivados (dtApr não nulo) ===
+                // === PERÍODO NO PASSADO: usa apenas movimentos efetivados (dtApr n�o nulo) ===
 
                 String sqlSaldoCaixa
 
@@ -625,7 +625,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-                // C2 - Projeções confirmadas (Prev='V') com vencimento até dia anterior
+                // C2 - Proje��es confirmadas (Prev='V') com vencimento até dia anterior
 
                 String sqlC2 = "SELECT COALESCE(SUM(Valor), 0) AS saldo "
 
@@ -1083,7 +1083,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
             // Define o passivo inicial de empréstimo (Ex: -600.00)
 
-            // Este é o valor vindo do período anterior, que será usado UMA VEZ no primeiro mês.
+            // Este é o valor vindo do período anterior, que ser� usado UMA VEZ no primeiro mês.
 
             double saldoBaseEmprestimo = saldoInicialEmprestimo; // ? Usa o Saldo de Empréstimo Transportado
 
@@ -1387,7 +1387,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
                 if (mesAtual == mesInicio) {
 
-                    // Força aparecer negativo (mesmo que o valor já seja negativo)
+                    // For�a aparecer negativo (mesmo que o valor j� seja negativo)
 
                     double valorExibir = saldoInicialEmprestimo <= 0 ? saldoInicialEmprestimo : -saldoInicialEmprestimo;
 
@@ -1543,7 +1543,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
                     //saldoFinalTotalComEmprestimo = saldosFinais[i] + saldoAcumuladoEmprestimo[i];
 
-                    // 3. TRANSPORTE: O valor FINAL que será transportado é o TOTAL (com empréstimo)
+                    // 3. TRANSPORTE: O valor FINAL que ser� transportado é o TOTAL (com empréstimo)
 
                     // Isso deve ser feito APENAS para o último mês do loop, mas vamos calcular 
 
@@ -1611,9 +1611,9 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
             // === TRANSPORTE CORRETO (APENAS O SALDO PRÓPRIO) ===
 
-            saldoTransportado = saldosFinais[mesFim - 1];                    // ? 233,40  (só o que é realmente seu)
+            saldoTransportado = saldosFinais[mesFim - 1];                    // ? 233,40  (s� o que é realmente seu)
 
-            saldoTransportadoEmprestimo = saldoAcumuladoEmprestimo[mesFim - 1]; // ? ?600,00 (só para mostrar na tela)
+            saldoTransportadoEmprestimo = saldoAcumuladoEmprestimo[mesFim - 1]; // ? ?600,00 (s� para mostrar na tela)
 
 
 
@@ -1745,7 +1745,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-        double valorExibir = (valor <= 0) ? valor : -valor;  // força negativo
+        double valorExibir = (valor <= 0) ? valor : -valor;  // for�a negativo
 
 
 
@@ -1755,7 +1755,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
         //return "<html><font color=" + (valorExibir < 0 ? "red" : "green") + ">" + formatado + "</font></html>";
 
-        // Ou sem cor (só negativo):
+        // Ou sem cor (s� negativo):
 
         return dfCurrency.format(valorExibir);
 
@@ -1789,7 +1789,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
         double valorExibir = inverterSinal ? -valor : valor;
 
-        return dfNumero.format(valorExibir);  // ? só retorna " -1.300,00 " ou " 700,00 "
+        return dfNumero.format(valorExibir);  // ? s� retorna " -1.300,00 " ou " 700,00 "
 
     }
 
@@ -1833,7 +1833,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
         MessageFormat cabecalho = new MessageFormat(
 
-                "Referência Cruzada - Período: " + dataInicial + " a " + dataFinal);
+                "Refer�ncia Cruzada - Período: " + dataInicial + " a " + dataFinal);
 
 
 
@@ -1887,7 +1887,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
             } else {
 
-                JOptionPane.showMessageDialog(this, "Não há dados para exibir no gráfico.");
+                JOptionPane.showMessageDialog(this, "N�o há dados para exibir no gráfico.");
 
             }
 

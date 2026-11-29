@@ -22,15 +22,56 @@ public class Tela_ImportarSQL extends javax.swing.JFileChooser {
     }
 
     private void setup() {
+//        setDialogTitle("Importar SQL - Lançamentos FinAS");
+//        setFileSelectionMode(JFileChooser.FILES_ONLY);
+//        setFileFilter(new FileNameExtensionFilter("Arquivos SQL (*.sql)", "sql"));
+//        setAcceptAllFileFilterUsed(false);
+//
+//        // Open in user's home directory
+//        setSelectedFile(new File(System.getProperty("user.home"), "lancamentos.sql"));
         setDialogTitle("Importar SQL - Lançamentos FinAS");
         setFileSelectionMode(JFileChooser.FILES_ONLY);
         setFileFilter(new FileNameExtensionFilter("Arquivos SQL (*.sql)", "sql"));
         setAcceptAllFileFilterUsed(false);
 
-        // Open in user's home directory
-        setSelectedFile(new File(System.getProperty("user.home"), "lancamentos.sql"));
+        File desktopDir = obterPastaAreaDeTrabalho();
+        setCurrentDirectory(desktopDir);
+        setSelectedFile(new File(desktopDir, "lancamentos.sql"));
     }
 
+    private File obterPastaAreaDeTrabalho() {
+        String userHome = System.getProperty("user.home");
+
+        // 1. Tenta "Área de Trabalho" (comum no Windows em PT-BR)
+        File areaDeTrabalhoPt = new File(userHome, "Área de Trabalho");
+        if (areaDeTrabalhoPt.exists() && areaDeTrabalhoPt.isDirectory()) {
+            return areaDeTrabalhoPt;
+        }
+
+        // 2. Tenta "Desktop" (padrão em inglês / Linux / macOS)
+        File desktopEn = new File(userHome, "Desktop");
+        if (desktopEn.exists() && desktopEn.isDirectory()) {
+            return desktopEn;
+        }
+
+        // 3. Tenta Área de Trabalho dentro do OneDrive, se existir
+        String oneDrive = System.getenv("OneDrive");
+        if (oneDrive != null && !oneDrive.isBlank()) {
+            File oneDrivePt = new File(oneDrive, "Área de Trabalho");
+            if (oneDrivePt.exists() && oneDrivePt.isDirectory()) {
+                return oneDrivePt;
+            }
+            File oneDriveEn = new File(oneDrive, "Desktop");
+            if (oneDriveEn.exists() && oneDriveEn.isDirectory()) {
+                return oneDriveEn;
+            }
+        }
+
+        // Fallback para a pasta do usuário
+        return new File(userHome);
+    }
+    
+    
     public void executarImportacao(Component parent) {
         int resultado = showOpenDialog(parent);
 
@@ -41,8 +82,8 @@ public class Tela_ImportarSQL extends javax.swing.JFileChooser {
         File arquivo = getSelectedFile();
         if (!arquivo.exists()) {
             JOptionPane.showMessageDialog(parent,
-                "Arquivo nÃ£o encontrado: " + arquivo.getAbsolutePath(),
-                "Erro", JOptionPane.ERROR_MESSAGE);
+                    "Arquivo não encontrado: " + arquivo.getAbsolutePath(),
+                    "Erro", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
@@ -52,19 +93,19 @@ public class Tela_ImportarSQL extends javax.swing.JFileChooser {
 
             if (statements.isEmpty()) {
                 JOptionPane.showMessageDialog(parent,
-                    "Nenhuma instrução SQL encontrada no arquivo.",
-                    "Aviso", JOptionPane.WARNING_MESSAGE);
+                        "Nenhuma instrução SQL encontrada no arquivo.",
+                        "Aviso", JOptionPane.WARNING_MESSAGE);
                 return;
             }
 
             // Show confirmation
             int confirmacao = JOptionPane.showConfirmDialog(parent,
-                "Encontradas " + statements.size() + " instrução(ões) SQL.\n" +
-                "Deseja importar para o banco de dados?\n\n" +
-                "Arquivo: " + arquivo.getName(),
-                "Confirmar Importação",
-                JOptionPane.YES_NO_OPTION,
-                JOptionPane.QUESTION_MESSAGE);
+                    "Encontradas " + statements.size() + " instrução(ões) SQL.\n"
+                    + "Deseja importar para o banco de dados?\n\n"
+                    + "Arquivo: " + arquivo.getName(),
+                    "Confirmar Importação",
+                    JOptionPane.YES_NO_OPTION,
+                    JOptionPane.QUESTION_MESSAGE);
 
             if (confirmacao != JOptionPane.YES_OPTION) {
                 return;
@@ -100,22 +141,22 @@ public class Tela_ImportarSQL extends javax.swing.JFileChooser {
             }
 
             // Show results
-            String mensagem = "Importação concluí­da!\n\n" +
-                "? Inseridos: " + inseridos;
+            String mensagem = "Importação concluí­da!\n\n"
+                    + "? Inseridos: " + inseridos;
 
             if (erros > 0) {
                 mensagem += "\n? Erros: " + erros + "\n\nDetalhes:\n" + errosDetalhe.toString();
             }
 
             JOptionPane.showMessageDialog(parent,
-                mensagem,
-                erros > 0 ? "Importação com Erros" : "Sucesso",
-                erros > 0 ? JOptionPane.WARNING_MESSAGE : JOptionPane.INFORMATION_MESSAGE);
+                    mensagem,
+                    erros > 0 ? "Importação com Erros" : "Sucesso",
+                    erros > 0 ? JOptionPane.WARNING_MESSAGE : JOptionPane.INFORMATION_MESSAGE);
 
         } catch (Exception e) {
             JOptionPane.showMessageDialog(parent,
-                "Erro ao importar: " + e.getMessage(),
-                "Erro", JOptionPane.ERROR_MESSAGE);
+                    "Erro ao importar: " + e.getMessage(),
+                    "Erro", JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();
         }
     }

@@ -103,7 +103,7 @@ public class TarefasDoDiaDialog extends JDialog {
         if (tarefaDAO.adicionar(dataStr, descricao)) {
             campoDescricao.setText("");
             recarregarLista();
-            if (aoFechar != null) aoFechar.run();  // Refresh badges apÃ³s adicionar
+            if (aoFechar != null) aoFechar.run();  // Refresh badges após adicionar
         }
     }
 

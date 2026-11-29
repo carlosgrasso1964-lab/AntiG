@@ -1751,7 +1751,7 @@ public class Tela_Mov extends javax.swing.JFrame {
         }
         
         if (!desktopDir.exists()) {
-            JOptionPane.showMessageDialog(this, "N√£o foi poss√≠vel localizar a √Årea de Trabalho.", "Erro", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "N„o foi poss√≠vel localizar a √Årea de Trabalho.", "Erro", JOptionPane.ERROR_MESSAGE);
             return;
         }
         
@@ -1765,7 +1765,7 @@ public class Tela_Mov extends javax.swing.JFrame {
             DecimalFormat df = new DecimalFormat("#0.00");
             
             for (int row : selectedRows) {
-                // Converter para model row (caso haja ordena√ß√£o)
+                // Converter para model row (caso haja ordenaÁ„o)
                 int modelRow = tbDadosMov.convertRowIndexToModel(row);
                 
                 // Extrair valores das colunas (baseado na estrutura da tabela)
@@ -1820,7 +1820,7 @@ public class Tela_Mov extends javax.swing.JFrame {
                 Date d = new SimpleDateFormat("dd/MM/yyyy").parse(dateStr);
                 return new SimpleDateFormat("yyyy-MM-dd").format(d);
             }
-            // Se j√° est√° no formato yyyy-MM-dd
+            // Se j¡ est· no formato yyyy-MM-dd
             if (dateStr.matches("\\d{4}-\\d{2}-\\d{2}")) {
                 return dateStr;
             }
@@ -1838,7 +1838,7 @@ public class Tela_Mov extends javax.swing.JFrame {
                 Date d = new SimpleDateFormat("dd/MM/yyyy").parse(dateStr);
                 return "'" + new SimpleDateFormat("yyyy-MM-dd").format(d) + "'";
             }
-            // Se j√° est√° no formato yyyy-MM-dd
+            // Se j¡ est· no formato yyyy-MM-dd
             if (dateStr.matches("\\d{4}-\\d{2}-\\d{2}")) {
                 return "'" + dateStr + "'";
             }

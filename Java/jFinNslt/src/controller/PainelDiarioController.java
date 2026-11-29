@@ -1,12 +1,18 @@
 package controller;
 
+import model.ContaSaldo;
+import model.EstrategiaExecucao;
+import model.ModoPagamento;
+import model.SugestaoLiquidacao;
 import utilitarios.Conexao;
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.text.NumberFormat;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -17,7 +23,21 @@ import java.util.Locale;
  * análise de Fluxo de Caixa Futuro.
  */
 public class PainelDiarioController {
+    
+    private final Conexao conexao = new Conexao();
+    private MotorSugestaoPainelDiario motorSugestao;
 
+    private MotorSugestaoPainelDiario getMotorSugestao() {
+        if (motorSugestao == null) {
+            try {
+                motorSugestao = new MotorSugestaoPainelDiario();
+            } catch (SQLException | ClassNotFoundException e) {
+                throw new RuntimeException("Erro ao inicializar MotorSugestaoPainelDiario", e);
+            }
+        }
+        return motorSugestao;
+    }
+    
     public static class MovimentoSimples {
 
         public String descricao;
@@ -235,5 +255,46 @@ public class PainelDiarioController {
         }
 
         return sb.toString();
+    }
+
+    /**
+     * Gera sugestões inteligentes de liquidação para o Painel Diário.
+     * Usa o MotorSugestaoPainelDiario para analisar saldos, histórico e gerar recomendações.
+     * 
+     * @param dataReferencia Data para a qual gerar as sugestões
+     * @return Lista de SugestaoLiquidacao ordenadas por prioridade
+     */
+    public List<SugestaoLiquidacao> gerarSugestoesInteligentes(LocalDate dataReferencia) {
+        try {
+            return getMotorSugestao().gerarSugestoesDoDia(dataReferencia);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return new ArrayList<>();
+        }
+    }
+
+    /**
+     * Registra uma decisão de pagamento efetivada pelo usuário.
+     * Atualiza o aprendizado do motor para futuras sugestões.
+     * 
+     * @param sugestao Sugestão que foi autorizada
+     * @param usuario Nome do usuário que autorizou
+     */
+    public void registrarDecisaoPagamento(SugestaoLiquidacao sugestao, String usuario) {
+        getMotorSugestao().registrarDecisaoEfetivada(sugestao, usuario);
+    }
+
+    /**
+     * Força recarregamento do histórico de decisões (após importação de dados, etc).
+     */
+    public void recarregarHistoricoMotor() {
+        getMotorSugestao().recarregarHistorico();
+    }
+
+    /**
+     * Retorna resumo textual das preferências aprendidas pelo motor.
+     */
+    public String getResumoPreferenciasMotor() {
+        return getMotorSugestao().getResumoPreferencias();
     }
 }

@@ -1547,7 +1547,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
         // 2. Agora, vamos salvar os dados na tb_plano_diretor
                 double inflacao = Double.parseDouble(inflacaoStr.replace(",", "."));
-                // Usa o ano da data inicial do filtro (período de vencimentos), não o ano corrente do sistema
+                // Usa o ano da data inicial do filtro (período de vencimentos), n�o o ano corrente do sistema
                 java.text.SimpleDateFormat formatoEntrada = new java.text.SimpleDateFormat("dd/MM/yyyy");
                 java.util.Date dataIni;
                 try {
