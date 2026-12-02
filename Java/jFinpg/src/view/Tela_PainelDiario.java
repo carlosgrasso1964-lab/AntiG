@@ -1,22 +1,27 @@
 package view;
 
 import controller.PainelDiarioController;
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.FlowLayout;
-import java.awt.Font;
-import java.awt.GridLayout;
-import java.io.IOException;
-import java.math.BigDecimal;
-import java.text.NumberFormat;
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.Locale;
+import model.ContaSaldo;
+import model.EstrategiaExecucao;
+import model.ModoPagamento;
+import model.SugestaoLiquidacao;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import java.awt.*;
+import java.math.BigDecimal;
+import java.sql.Date;
+import java.text.NumberFormat;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Locale;
 
+/**
+ * Tela do Painel Diário (versão PostgreSQL / jFinpg).
+ * Duas abas: "Resumo Clássico" (layout original) e "sugestões Inteligentes" (nova).
+ */
 public class Tela_PainelDiario extends JFrame {
 
+    // Componentes da aba clássica
     private JLabel lblSaldoInicial;
     private JLabel lblTotalEntradas;
     private JLabel lblTotalSaidas;
@@ -32,22 +37,51 @@ public class Tela_PainelDiario extends JFrame {
     private JTable tabelaSaidas;
     private JButton btnAtualizar;
     private JButton btnFechar;
-    private TelaPrincipal telaPrincipal;
+
+    // Componentes da aba inteligente
+    private JTabbedPane abasPrincipais;
+    private JTable tabelaSugestoes;
+    private DefaultTableModel modeloSugestoes;
+    private JLabel lblResumoSugestoes;
+
+    private PainelDiarioController controller;
+    private List<SugestaoLiquidacao> sugestoesAtuais;
     private BigDecimal valorReservaAtual = new BigDecimal("0.00");
+    private javax.swing.JFrame telaPrincipal;
 
     public Tela_PainelDiario() {
         this(null);
     }
 
-    public Tela_PainelDiario(TelaPrincipal principal) {
+    public Tela_PainelDiario(javax.swing.JFrame principal) {
         this.telaPrincipal = principal;
+        try {
+            this.controller = new PainelDiarioController();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Erro ao inicializar controller: " + e.getMessage());
+            e.printStackTrace();
+        }
 
         setTitle("Painel Diário Financeiro");
-        setSize(750, 650);
+        setSize(1200, 800);
         setLocationRelativeTo(null);
-        setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+        setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent e) {
+                System.out.println("[DEBUG] WindowListener windowClosing disparado");
+                if (telaPrincipal != null) {
+                    System.out.println("[DEBUG] Mostrando telaPrincipal");
+                    telaPrincipal.setVisible(true);
+                } else {
+                    System.out.println("[DEBUG] telaPrincipal é null");
+                }
+                System.out.println("[DEBUG] Chamando dispose()");
+                dispose();
+            }
+        });
         initComponents();
-        
+
         SwingUtilities.invokeLater(() -> carregarDados());
     }
 
@@ -55,12 +89,74 @@ public class Tela_PainelDiario extends JFrame {
         JPanel painelPrincipal = new JPanel(new BorderLayout(10, 10));
         painelPrincipal.setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
 
-        JPanel painelTitulo = new JPanel();
+        JPanel painelTitulo = new JPanel(new BorderLayout());
         JLabel titulo = new JLabel("Painel Diário Financeiro");
         titulo.setFont(new Font("Arial", Font.BOLD, 20));
-        painelTitulo.add(titulo);
+        painelTitulo.add(titulo, BorderLayout.WEST);
+
+        // BotÃ£o para recarregar histórico
+        JButton btnRecarregarHistorico = new JButton("Recarregar histórico");
+        btnRecarregarHistorico.setToolTipText("Força recarregamento do histórico de decisões para aprendizado");
+        btnRecarregarHistorico.addActionListener(e -> {
+            controller.recarregarHistoricoMotor();
+            JOptionPane.showMessageDialog(this, "histórico recarregado com sucesso!");
+            carregarDados();
+        });
+        painelTitulo.add(btnRecarregarHistorico, BorderLayout.EAST);
+
         painelPrincipal.add(painelTitulo, BorderLayout.NORTH);
 
+        // JTabbedPane com duas abas
+        abasPrincipais = new JTabbedPane();
+
+        // ===== ABA 1: RESUMO CLÁSSICO (layout original) =====
+        JPanel abaClassico = criarAbaClassico();
+        abasPrincipais.addTab("Resumo Clássico", abaClassico);
+
+        // ===== ABA 2: SUGESTÕES INTELIGENTES (nova) =====
+        JPanel abaInteligente = criarAbaInteligente();
+        abasPrincipais.addTab("Sugestões Inteligentes", abaInteligente);
+
+        painelPrincipal.add(abasPrincipais, BorderLayout.CENTER);
+
+        // Painel de botões inferior
+        JPanel painelBotoes = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+
+        btnAtualizar = new JButton("Atualizar");
+        btnAtualizar.addActionListener(e -> carregarDados());
+
+        btnFechar = new JButton("Fechar");
+        btnFechar.addActionListener(e -> {
+            if (telaPrincipal != null) telaPrincipal.setVisible(true);
+            dispose();
+        });
+
+        painelBotoes.add(btnAtualizar);
+        painelBotoes.add(btnFechar);
+        painelPrincipal.add(painelBotoes, BorderLayout.SOUTH);
+
+        add(painelPrincipal);
+    }
+
+    private JLabel criarLabelValor(String texto) {
+        JLabel label = new JLabel("R$ 0,00");
+        label.setFont(new Font("Arial", Font.BOLD, 14));
+        return label;
+    }
+
+    private JPanel criarPainelComLabel(String rotulo, JLabel valor) {
+        JPanel painel = new JPanel(new BorderLayout(5, 5));
+        JLabel label = new JLabel(rotulo);
+        label.setFont(new Font("Arial", Font.PLAIN, 12));
+        painel.add(label, BorderLayout.NORTH);
+        valor.setForeground(new Color(0, 100, 200));
+        painel.add(valor, BorderLayout.CENTER);
+        return painel;
+    }
+
+    // ===== MÉTODOS PARA CRIAR AS ABAS =====
+
+    private JPanel criarAbaClassico() {
         JPanel painelCentro = new JPanel(new BorderLayout(10, 10));
 
         JPanel painelSaldos = new JPanel(new GridLayout(4, 3, 10, 10));
@@ -71,7 +167,7 @@ public class Tela_PainelDiario extends JFrame {
         lblTotalSaidas = criarLabelValor("Total Saídas:");
         lblSaldoFinal = criarLabelValor("Saldo Final:");
         lblSaldoPoupanca = criarLabelValor("Poupança:");
-        lblSugestaoAplicar = criarLabelValor("Sugestão:");
+        lblSugestaoAplicar = criarLabelValor("sugestão:");
         lblSugestaoSegura = criarLabelValor("Segura:");
         lblAlerta = criarLabelValor("Alerta:");
         lblMenorSaldoFuturo = criarLabelValor("Menor Saldo:");
@@ -82,7 +178,7 @@ public class Tela_PainelDiario extends JFrame {
         painelSaldos.add(criarPainelComLabel("Saídas:", lblTotalSaidas));
         painelSaldos.add(criarPainelComLabel("Saldo Final:", lblSaldoFinal));
         painelSaldos.add(criarPainelComLabel("Poupança:", lblSaldoPoupanca));
-        painelSaldos.add(criarPainelComLabel("Sugestão:", lblSugestaoAplicar));
+        painelSaldos.add(criarPainelComLabel("sugestão:", lblSugestaoAplicar));
         painelSaldos.add(criarPainelComLabel("Segura:", lblSugestaoSegura));
         painelSaldos.add(criarPainelComLabel("Alerta:", lblAlerta));
         painelSaldos.add(new JPanel());
@@ -98,7 +194,7 @@ public class Tela_PainelDiario extends JFrame {
         txtObservacoes.setLineWrap(true);
         txtObservacoes.setWrapStyleWord(true);
         JScrollPane scrollObservacoes = new JScrollPane(txtObservacoes);
-        scrollObservacoes.setBorder(BorderFactory.createTitledBorder("Observações e Sugestões"));
+        scrollObservacoes.setBorder(BorderFactory.createTitledBorder("Observações e sugestões"));
 
         JPanel painelTabelas = new JPanel(new GridLayout(1, 2, 10, 10));
 
@@ -118,42 +214,109 @@ public class Tela_PainelDiario extends JFrame {
         painelConteudoMeio.add(painelTabelas, BorderLayout.CENTER);
 
         painelCentro.add(painelConteudoMeio, BorderLayout.CENTER);
-        painelPrincipal.add(painelCentro, BorderLayout.CENTER);
 
-        JPanel painelBotoes = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-
-        btnAtualizar = new JButton("Atualizar");
-        btnAtualizar.addActionListener(e -> carregarDados());
-
-        btnFechar = new JButton("Fechar");
-        btnFechar.addActionListener(e -> jButtonFecharActionPerformed(e));
-
-        painelBotoes.add(btnAtualizar);
-        painelBotoes.add(btnFechar);
-        painelPrincipal.add(painelBotoes, BorderLayout.SOUTH);
-
-        add(painelPrincipal);
+        return painelCentro;
     }
-    
-    private JLabel criarLabelValor(String texto) {
-        JLabel label = new JLabel("R$ 0,00");
-        label.setFont(new Font("Arial", Font.BOLD, 14));
-        return label;
-    }
-    
-    private JPanel criarPainelComLabel(String rotulo, JLabel valor) {
-        JPanel painel = new JPanel(new BorderLayout(5, 5));
-        JLabel label = new JLabel(rotulo);
-        label.setFont(new Font("Arial", Font.PLAIN, 12));
-        painel.add(label, BorderLayout.NORTH);
-        valor.setForeground(new Color(0, 100, 200));
-        painel.add(valor, BorderLayout.CENTER);
+
+    private JPanel criarAbaInteligente() {
+        JPanel painel = new JPanel(new BorderLayout(10, 10));
+        painel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+        // Painel superior: resumo
+        JPanel painelTopo = new JPanel(new BorderLayout(5, 5));
+        lblResumoSugestoes = new JLabel("Carregando sugestões...");
+        lblResumoSugestoes.setFont(new Font("Arial", Font.BOLD, 13));
+        lblResumoSugestoes.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+        painelTopo.add(lblResumoSugestoes, BorderLayout.WEST);
+
+        JButton btnVerPreferencias = new JButton("Ver preferências Aprendidas");
+        btnVerPreferencias.addActionListener(e -> {
+            String resumo = controller.getResumoPreferenciasMotor();
+            JOptionPane.showMessageDialog(this, resumo, "preferências Aprendidas", JOptionPane.INFORMATION_MESSAGE);
+        });
+        painelTopo.add(btnVerPreferencias, BorderLayout.EAST);
+
+        painel.add(painelTopo, BorderLayout.NORTH);
+
+        // Tabela de sugestões
+        String[] colunas = {
+            "ID", "Documento", "Fornecedor", "Valor", "Vencimento",
+            "Conta Preferencial", "Saldo Pref.", "estratégia",
+            "Conta Pagadora", "Modo", "Complemento", "Valor Comp.", "Score", "Justificativa"
+        };
+
+        modeloSugestoes = new DefaultTableModel(colunas, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false; // Tabela apenas leitura
+            }
+
+            @Override
+            public Class<?> getColumnClass(int columnIndex) {
+                if (columnIndex == 3) {
+                    return Double.class;
+                }
+                return String.class;
+            }
+        };
+
+        tabelaSugestoes = new JTable(modeloSugestoes);
+        tabelaSugestoes.setFont(new Font("Arial", Font.PLAIN, 11));
+        tabelaSugestoes.setRowHeight(28);
+        tabelaSugestoes.setAutoCreateRowSorter(true);
+        tabelaSugestoes.getTableHeader().setReorderingAllowed(false);
+
+        // Ajustar larguras das colunas
+        tabelaSugestoes.getColumnModel().getColumn(0).setPreferredWidth(50);   // ID
+        tabelaSugestoes.getColumnModel().getColumn(1).setPreferredWidth(120);  // Documento
+        tabelaSugestoes.getColumnModel().getColumn(2).setPreferredWidth(180);  // Fornecedor
+        tabelaSugestoes.getColumnModel().getColumn(3).setPreferredWidth(100);  // Valor
+        tabelaSugestoes.getColumnModel().getColumn(4).setPreferredWidth(90);   // Vencimento
+        tabelaSugestoes.getColumnModel().getColumn(5).setPreferredWidth(130);  // Conta Pref
+        tabelaSugestoes.getColumnModel().getColumn(6).setPreferredWidth(100);  // Saldo Pref
+        tabelaSugestoes.getColumnModel().getColumn(7).setPreferredWidth(180);  // estratégia
+        tabelaSugestoes.getColumnModel().getColumn(8).setPreferredWidth(130);  // Conta Pagadora
+        tabelaSugestoes.getColumnModel().getColumn(9).setPreferredWidth(80);   // Modo
+        tabelaSugestoes.getColumnModel().getColumn(10).setPreferredWidth(130); // Complemento
+        tabelaSugestoes.getColumnModel().getColumn(11).setPreferredWidth(90);  // Valor Comp
+        tabelaSugestoes.getColumnModel().getColumn(12).setPreferredWidth(50);  // Score
+        tabelaSugestoes.getColumnModel().getColumn(13).setPreferredWidth(350); // Justificativa
+
+        JScrollPane scrollTabela = new JScrollPane(tabelaSugestoes);
+        scrollTabela.setBorder(BorderFactory.createTitledBorder("sugestões de liquidação do Dia"));
+        painel.add(scrollTabela, BorderLayout.CENTER);
+
+        // Painel inferior: botões
+        JPanel painelBaixo = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 10));
+
+        JButton btnAutorizar = new JButton("Autorizar Selecionado");
+        btnAutorizar.setFont(new Font("Arial", Font.BOLD, 13));
+        btnAutorizar.setBackground(new Color(0, 150, 0));
+        btnAutorizar.setForeground(Color.WHITE);
+        btnAutorizar.setToolTipText("Registra o pagamento e atualiza o aprendizado do sistema");
+        btnAutorizar.addActionListener(e -> acaoAutorizarPagamento());
+        painelBaixo.add(btnAutorizar);
+
+        JButton btnAutorizarTodos = new JButton("Autorizar TODOS (Lote)");
+        btnAutorizarTodos.setFont(new Font("Arial", Font.BOLD, 13));
+        btnAutorizarTodos.setBackground(new Color(0, 120, 180));
+        btnAutorizarTodos.setForeground(Color.WHITE);
+        btnAutorizarTodos.setToolTipText("Autoriza todos os pagamentos sugeridos de uma vez");
+        btnAutorizarTodos.addActionListener(e -> acaoAutorizarTodosPagamentos());
+        painelBaixo.add(btnAutorizarTodos);
+
+        JButton btnDetalhes = new JButton("Ver Detalhes");
+        btnDetalhes.addActionListener(e -> acaoVerDetalhes());
+        painelBaixo.add(btnDetalhes);
+
+        painel.add(painelBaixo, BorderLayout.SOUTH);
+
         return painel;
     }
 
     public void carregarDados() {
-        String input = JOptionPane.showInputDialog(this, 
-                "Informe o valor da reserva fixa para hoje:", 
+        String input = JOptionPane.showInputDialog(this,
+                "Informe o valor da reserva fixa para hoje:",
                 valorReservaAtual.toString());
 
         if (input != null && !input.trim().isEmpty()) {
@@ -168,17 +331,20 @@ public class Tela_PainelDiario extends JFrame {
 
         new Thread(() -> {
             try {
-                Date dataHoje = new Date();
-                SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
-                String dataStr = sdf.format(dataHoje);
-                PainelDiarioController.RelatorioPainel rel = PainelDiarioController.gerarRelatorio(dataHoje, valorReservaAtual);
-                 
+                LocalDate dataLocal = LocalDate.now();
+                Date dataDate = java.sql.Date.valueOf(dataLocal);
+
+                // Gerar relatório Clássico (usa Métodos do controller adaptados)
+                PainelDiarioController.RelatorioPainel rel = controller.gerarRelatorio(dataDate, valorReservaAtual);
+                List<SugestaoLiquidacao> sugestoes = controller.gerarSugestoesInteligentes(dataLocal);
+
                 @SuppressWarnings("deprecation")
                 NumberFormat nf = NumberFormat.getCurrencyInstance(new Locale("pt", "BR"));
                 Color corVerde = new Color(0, 120, 0);
                 Color corVermelho = new Color(180, 0, 0);
 
                 SwingUtilities.invokeLater(() -> {
+                    // ===== ABA CLÁSSICA =====
                     lblSaldoInicial.setText(nf.format(rel.saldoInicial));
                     lblTotalEntradas.setText(nf.format(rel.totalEntradas()));
                     lblTotalSaidas.setText(nf.format(rel.totalSaidas().negate()));
@@ -234,7 +400,48 @@ public class Tela_PainelDiario extends JFrame {
                         mSaidas.addRow(new Object[]{m.descricao, nf.format(m.valor)});
                     }
 
-                    setTitle("Painel Diário - " + dataStr);
+                    // ===== ABA INTELIGENTE =====
+                    sugestoesAtuais = sugestoes;
+                    modeloSugestoes.setRowCount(0);
+
+                    if (sugestoes.isEmpty()) {
+                        lblResumoSugestoes.setText("Nenhuma sugestão - sem títulos a pagar vencidos ou a vencer.");
+                    } else {
+                        int totalPagar = 0;
+                        BigDecimal valorTotal = BigDecimal.ZERO;
+                        for (SugestaoLiquidacao s : sugestoes) {
+                            valorTotal = valorTotal.add(s.getValorTitulo());
+                            if (s.getEstrategia() != EstrategiaExecucao.SALDO_INSUFICIENTE_TOTAL) totalPagar++;
+
+                            String contaPref = s.getContaPreferencialNome() != null ? s.getContaPreferencialNome() : "N/A";
+                            BigDecimal saldoPref = s.getSaldoContaPreferencial();
+                            String contaPagadora = s.getContaPagadoraNome() != null ? s.getContaPagadoraNome() : "N/A";
+                            String modo = s.getModoPagamento() != null ? s.getModoPagamento().name() : "N/A";
+                            String complemento = s.getContaComplementoNome() != null ? s.getContaComplementoNome() : "N/A";
+                            BigDecimal valorComp = s.getValorComplemento();
+
+                            modeloSugestoes.addRow(new Object[]{
+                                s.getIdMov(),
+                                s.getDocumento(),
+                                s.getCliforNome(),
+                                s.getValorTitulo(),
+                                s.getDtVencimento().toString(),
+                                contaPref,
+                                nf.format(saldoPref),
+                                s.getEstrategia() != null ? s.getEstrategia().getDescricao() : "N/A",
+                                contaPagadora,
+                                modo,
+                                complemento,
+                                valorComp.compareTo(BigDecimal.ZERO) > 0 ? nf.format(valorComp) : "-",
+                                String.format("%.0f%%", s.getScoreConfianca() * 100),
+                                s.getJustificativa()
+                            });
+                        }
+                        lblResumoSugestoes.setText(String.format(" %d sugestões geradas | %d para pagamento | Total: %s",
+                            sugestoes.size(), totalPagar, nf.format(valorTotal)));
+                    }
+
+                    setTitle("Painel Diário - " + dataLocal.toString());
                 });
 
             } catch (Exception e) {
@@ -245,21 +452,144 @@ public class Tela_PainelDiario extends JFrame {
             }
         }).start();
     }
-    
-    
-    private void jButtonFecharActionPerformed(java.awt.event.ActionEvent evt) {
-        try {
-            TelaPrincipal exibir;
-            exibir = new TelaPrincipal();
-            exibir.setVisible(true);
-            setVisible(false);
-        } catch (IOException ex) {
-            java.util.logging.Logger.getLogger(Tela_PainelDiario.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+
+    // ===== AÇÕES DA ABA INTELIGENTE =====
+
+    private void acaoAutorizarPagamento() {
+        int linha = tabelaSugestoes.getSelectedRow();
+        if (linha < 0) {
+            JOptionPane.showMessageDialog(this, "Selecione uma sugestão na tabela primeiro.");
+            return;
         }
+
+        // Converter linha da view para modelo (com ordenação)
+        int linhaModelo = tabelaSugestoes.convertRowIndexToModel(linha);
+        SugestaoLiquidacao sugestao = sugestoesAtuais.get(linhaModelo);
+
+        if (sugestao.getEstrategia() == EstrategiaExecucao.SALDO_INSUFICIENTE_TOTAL) {
+            int confirm = JOptionPane.showConfirmDialog(this,
+                "Esta sugestão está marcada como SALDO INSUFICIENTE TOTAL.\nDeseja autorizar mesmo assim?",
+                "Confirmação", JOptionPane.YES_NO_OPTION);
+            if (confirm != JOptionPane.YES_OPTION) return;
+        }
+
+        // Dialog para confirmar/alterar modo de pagamento
+        ModoPagamento modoSugerido = sugestao.getModoPagamento();
+        if (modoSugerido == null) modoSugerido = ModoPagamento.PIX;
+        ModoPagamento[] modos = ModoPagamento.values();
+        JComboBox<ModoPagamento> comboModo = new JComboBox<>(modos);
+        comboModo.setSelectedItem(modoSugerido);
+        comboModo.setRenderer(new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+                super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                if (value instanceof ModoPagamento) {
+                    ModoPagamento m = (ModoPagamento) value;
+                    setText(m.getDescricao());
+                }
+                return this;
+            }
+        });
+
+        JPanel panel = new JPanel(new GridLayout(0, 1));
+        panel.add(new JLabel("Modo de pagamento:"));
+        panel.add(comboModo);
+
+        int result = JOptionPane.showConfirmDialog(this, panel,
+            "Confirmar autorização do pagamento?", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
+
+        if (result != JOptionPane.OK_OPTION) return;
+
+        // Atualizar modo na sugestão antes de registrar
+        ModoPagamento modoEscolhido = (ModoPagamento) comboModo.getSelectedItem();
+        sugestao.setModoPagamento(modoEscolhido);
+
+        // Registrar decisão no motor de aprendizado
+        String usuario = System.getProperty("user.name", "Usuario");
+        controller.registrarDecisaoPagamento(sugestao, usuario);
+
+        // Feedback visual
+        JOptionPane.showMessageDialog(this,
+            "Pagamento autorizado!\n\nDocumento: " + sugestao.getDocumento() +
+            "\nFornecedor: " + sugestao.getCliforNome() +
+            "\nConta: " + (sugestao.getContaPagadoraNome() != null ? sugestao.getContaPagadoraNome() : "N/A") +
+            "\nModo: " + (modoEscolhido != null ? modoEscolhido.getDescricao() : "N/A") +
+            "\nValor: " + sugestao.getValorTitulo() +
+            "\n\ndecisão registrada para aprendizado futuro.",
+            "Autorizado", JOptionPane.INFORMATION_MESSAGE);
+
+        // Recarregar para atualizar scores
+        carregarDados();
     }
 
+    private void acaoAutorizarTodosPagamentos() {
+        if (sugestoesAtuais == null || sugestoesAtuais.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Nenhuma sugestão para autorizar.");
+            return;
+        }
 
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new Tela_PainelDiario().setVisible(true));
+        int count = 0;
+        String usuario = System.getProperty("user.name", "Usuario");
+
+        for (SugestaoLiquidacao s : sugestoesAtuais) {
+            if (s.getEstrategia() != EstrategiaExecucao.SALDO_INSUFICIENTE_TOTAL) {
+                controller.registrarDecisaoPagamento(s, usuario);
+                count++;
+            }
+        }
+
+        JOptionPane.showMessageDialog(this,
+            count + " pagamentos autorizados e registrados no histórico.\n" +
+            "SUGESTÃ•ES SALDO INSUFICIENTE TOTAL foram ignoradas.",
+            "Lote Autorizado", JOptionPane.INFORMATION_MESSAGE);
+
+        carregarDados();
+    }
+
+    private void acaoVerDetalhes() {
+        int linha = tabelaSugestoes.getSelectedRow();
+        if (linha < 0) {
+            JOptionPane.showMessageDialog(this, "Selecione uma sugestão na tabela primeiro.");
+            return;
+        }
+
+        int linhaModelo = tabelaSugestoes.convertRowIndexToModel(linha);
+        SugestaoLiquidacao s = sugestoesAtuais.get(linhaModelo);
+
+        StringBuilder detalhes = new StringBuilder();
+        detalhes.append("=== DETALHES DA SUGESTÃO ===\n\n");
+        detalhes.append("ID Movimento: ").append(s.getIdMov()).append("\n");
+        detalhes.append("Documento: ").append(s.getDocumento()).append("\n");
+        detalhes.append("Fornecedor: ").append(s.getCliforCodigo()).append("\n");
+        detalhes.append("Valor Total: R$ ").append(String.format("%.2f", s.getValorTitulo())).append("\n");
+        detalhes.append("Vencimento: ").append(s.getDtVencimento()).append("\n\n");
+
+        detalhes.append("--- CONTA PREFERENCIAL ---\n");
+        if (s.getContaPreferencialNome() != null) {
+            detalhes.append("Nome: ").append(s.getContaPreferencialNome()).append("\n");
+            detalhes.append("Saldo Atual: R$ ").append(String.format("%.2f", s.getSaldoContaPreferencial())).append("\n");
+        } else {
+            detalhes.append("não definida\n");
+        }
+
+        detalhes.append("\n--- EXECUÇÃO SUGERIDA ---\n");
+        detalhes.append("estratégia: ").append(s.getEstrategia() != null ? s.getEstrategia().getDescricao() : "N/A").append("\n");
+        detalhes.append("Conta Pagadora: ").append(s.getContaPagadoraNome() != null ? s.getContaPagadoraNome() : "N/A").append("\n");
+        detalhes.append("Modo Pagamento: ").append(s.getModoPagamento() != null ? s.getModoPagamento().name() : "N/A").append("\n");
+        detalhes.append("Complemento: ").append(s.getContaComplementoNome() != null ? s.getContaComplementoNome() : "N/A").append("\n");
+        detalhes.append("Valor Complemento: R$ ").append(String.format("%.2f", s.getValorComplemento())).append("\n\n");
+
+        detalhes.append("Score confiança: ").append(String.format("%.0f%%", s.getScoreConfianca() * 100)).append("\n");
+        detalhes.append("\n--- JUSTIFICATIVA ---\n");
+        detalhes.append(s.getJustificativa());
+
+        JTextArea txt = new JTextArea(detalhes.toString());
+        txt.setFont(new Font("Monospaced", Font.PLAIN, 12));
+        txt.setEditable(false);
+        txt.setRows(25);
+        txt.setColumns(60);
+
+        JScrollPane scroll = new JScrollPane(txt);
+        JOptionPane.showMessageDialog(this, scroll, "Detalhes da sugestão", JOptionPane.INFORMATION_MESSAGE);
     }
 }

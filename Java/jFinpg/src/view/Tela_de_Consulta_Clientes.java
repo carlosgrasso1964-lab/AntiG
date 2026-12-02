@@ -332,7 +332,7 @@ public class Tela_de_Consulta_Clientes extends javax.swing.JFrame {
                 ResultSet rs = stmt.executeQuery();
                 DefaultTableModel modelo = (DefaultTableModel) jTablePesquisa.getModel();
                 modelo.setNumRows(0);
-                //jTablePesquisa.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no tÃ­tulo da coluna
+                //jTablePesquisa.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no título da coluna
                 //double sa = Double.parseDouble(jTextFieldSaldoAnterior.getText().replaceAll(",", "."));
                 jTablePesquisa.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
                 jTablePesquisa.getColumn(jTablePesquisa.getColumnName(0)).setPreferredWidth(40); //idMov

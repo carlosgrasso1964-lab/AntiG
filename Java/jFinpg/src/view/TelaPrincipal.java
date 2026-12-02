@@ -1251,7 +1251,7 @@ public class TelaPrincipal extends JFrame {
 
     private void jMenuItemPainelDiarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemPainelDiarioActionPerformed
         Tela_PainelDiario pesqP;
-        pesqP = new Tela_PainelDiario();
+        pesqP = new Tela_PainelDiario(this);
         pesqP.setVisible(true);
         setVisible(false);
     }//GEN-LAST:event_jMenuItemPainelDiarioActionPerformed

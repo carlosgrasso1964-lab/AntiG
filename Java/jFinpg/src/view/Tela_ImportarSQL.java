@@ -22,7 +22,7 @@ public class Tela_ImportarSQL extends javax.swing.JFrame {
     }
 
     private void setup() {
-        setTitle("Importar SQL - Lan\u00e7amentos FinAS");
+        setTitle("Importar SQL - Lançamentos FinAS");
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setSize(420, 160);
         setLocationRelativeTo(null);
@@ -52,13 +52,48 @@ public class Tela_ImportarSQL extends javax.swing.JFrame {
         setContentPane(painel);
     }
 
+    private File obterPastaAreaDeTrabalho() {
+        String userHome = System.getProperty("user.home");
+
+        // 1. Tenta "Área de Trabalho" (comum no Windows em PT-BR)
+        File areaDeTrabalhoPt = new File(userHome, "Área de Trabalho");
+        if (areaDeTrabalhoPt.exists() && areaDeTrabalhoPt.isDirectory()) {
+            return areaDeTrabalhoPt;
+        }
+
+        // 2. Tenta "Desktop" (padrão em inglês / Linux / macOS)
+        File desktopEn = new File(userHome, "Desktop");
+        if (desktopEn.exists() && desktopEn.isDirectory()) {
+            return desktopEn;
+        }
+
+        // 3. Tenta Área de Trabalho dentro do OneDrive, se existir
+        String oneDrive = System.getenv("OneDrive");
+        if (oneDrive != null && !oneDrive.isBlank()) {
+            File oneDrivePt = new File(oneDrive, "Área de Trabalho");
+            if (oneDrivePt.exists() && oneDrivePt.isDirectory()) {
+                return oneDrivePt;
+            }
+            File oneDriveEn = new File(oneDrive, "Desktop");
+            if (oneDriveEn.exists() && oneDriveEn.isDirectory()) {
+                return oneDriveEn;
+            }
+        }
+
+        // Fallback para a pasta do usuário
+        return new File(userHome);
+    }
+
     private void selecionarArquivo() {
         JFileChooser fc = new JFileChooser();
         fc.setDialogTitle("Selecionar arquivo SQL");
         fc.setFileSelectionMode(JFileChooser.FILES_ONLY);
         fc.setFileFilter(new FileNameExtensionFilter("Arquivos SQL (*.sql)", "sql"));
         fc.setAcceptAllFileFilterUsed(false);
-        fc.setSelectedFile(new File(System.getProperty("user.home"), "lancamentos.sql"));
+        
+        File desktopDir = obterPastaAreaDeTrabalho();
+        fc.setCurrentDirectory(desktopDir);
+        fc.setSelectedFile(new File(desktopDir, "lancamentos.sql"));
 
         int resultado = fc.showOpenDialog(this);
         if (resultado != JFileChooser.APPROVE_OPTION) {
@@ -68,7 +103,7 @@ public class Tela_ImportarSQL extends javax.swing.JFrame {
         File arquivo = fc.getSelectedFile();
         if (!arquivo.exists()) {
             JOptionPane.showMessageDialog(this,
-                "Arquivo n\u00e3o encontrado: " + arquivo.getAbsolutePath(),
+                "Arquivo não encontrado: " + arquivo.getAbsolutePath(),
                 "Erro", JOptionPane.ERROR_MESSAGE);
             return;
         }
@@ -78,16 +113,16 @@ public class Tela_ImportarSQL extends javax.swing.JFrame {
 
             if (statements.isEmpty()) {
                 JOptionPane.showMessageDialog(this,
-                    "Nenhuma instru\u00e7\u00e3o SQL encontrada no arquivo.",
+                    "Nenhuma instrução SQL encontrada no arquivo.",
                     "Aviso", JOptionPane.WARNING_MESSAGE);
                 return;
             }
 
             int confirmacao = JOptionPane.showConfirmDialog(this,
-                "Encontradas " + statements.size() + " instru\u00e7\u00e3o(\u00f5es) SQL.\n"
+                "Encontradas " + statements.size() + " instrução(ões) SQL.\n"
                 + "Deseja importar para o banco de dados?\n\n"
                 + "Arquivo: " + arquivo.getName(),
-                "Confirmar Importa\u00e7\u00e3o",
+                "Confirmar Importação",
                 JOptionPane.YES_NO_OPTION,
                 JOptionPane.QUESTION_MESSAGE);
 
@@ -121,7 +156,7 @@ public class Tela_ImportarSQL extends javax.swing.JFrame {
                 conn.close();
             }
 
-            String mensagem = "Importa\u00e7\u00e3o conclu\u00edda!\n\n"
+            String mensagem = "Importação concluída!\n\n"
                 + "\u2713 Inseridos: " + inseridos;
 
             if (erros > 0) {
@@ -130,7 +165,7 @@ public class Tela_ImportarSQL extends javax.swing.JFrame {
 
             JOptionPane.showMessageDialog(this,
                 mensagem,
-                erros > 0 ? "Importa\u00e7\u00e3o com Erros" : "Sucesso",
+                erros > 0 ? "Importação com Erros" : "Sucesso",
                 erros > 0 ? JOptionPane.WARNING_MESSAGE : JOptionPane.INFORMATION_MESSAGE);
 
         } catch (Exception e) {
@@ -175,11 +210,11 @@ public class Tela_ImportarSQL extends javax.swing.JFrame {
     private List<String> parseStatements(String conteudo) {
         List<String> statements = new ArrayList<>();
 
-        // Remove coment\u00e1rios SQL (-- e /* */)
+        // Remove comentários SQL (-- e /* */)
         String limpo = conteudo.replaceAll("--[^\n]*", "");
         limpo = limpo.replaceAll("/\\*[\\s\\S]*?\\*/", "");
 
-        // Divide por ponto e v\u00edrgula, respeitando strings entre aspas
+        // Divide por ponto e vírgula, respeitando strings entre aspas
         StringBuilder atual = new StringBuilder();
         boolean dentroAspas = false;
         char aspaChar = 0;
@@ -211,7 +246,7 @@ public class Tela_ImportarSQL extends javax.swing.JFrame {
             }
         }
 
-        // \u00daltima instru\u00e7\u00e3o (sem ponto e v\u00edrgula no final)
+        // Última instrução (sem ponto e vírgula no final)
         String ultimo = atual.toString().trim();
         if (!ultimo.isEmpty()) {
             statements.add(ultimo);

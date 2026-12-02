@@ -578,7 +578,7 @@ public class MotorSugestaoPainelDiario {
                                             String cliforNome = rs.getString("vCliFor");
                                             String recursoCod = rs.getString("recurso");
                                             String recursoNome = rs.getString("vrecurso");
-                                            // vCliFor da view está vindo errado (classificação), buscar nome real do tbclifor
+                                            // vCliFor da view est� vindo errado (classificação), buscar nome real do tbclifor
                                             String nomeRealFornecedor = buscarNomeFornecedor(conn, cliforCod);
                                             if (nomeRealFornecedor != null && !nomeRealFornecedor.trim().isEmpty()) {
                                                 cliforNome = nomeRealFornecedor;
@@ -589,7 +589,7 @@ public class MotorSugestaoPainelDiario {
                                             // Guardar recurso original do título para referência
                                             // (pode ser diferente da conta que vai pagar)
                                             titulos.add(s);
-                                            System.out.println("[DEBUG] buscarTitulosAPagarDoDia: encontrou " + count + " títulos");
+                                            System.out.println("[DEBUG] buscarTitulosAPagarDoDia: encontrou " + count + " t�tulos");
                                         }
                                     }
         } finally {
@@ -734,7 +734,7 @@ public class MotorSugestaoPainelDiario {
     }
 
     /**
-     * Registra uma decisão efetivada pelo usuário (após clicar "Autorizar").
+     * Registra uma decis�o efetivada pelo usuário (após clicar "Autorizar").
      * Atualiza mapas de frequência em memória e, futuramente, persistiria em tabela dedicada.
      */
     public void registrarDecisaoEfetivada(SugestaoLiquidacao sugestao, String usuario) {
@@ -775,7 +775,7 @@ public class MotorSugestaoPainelDiario {
             modoMaisUsadoPorConta.put(sugestao.getContaPagadoraId(), sugestao.getModoEfetivo());
         }
 
-        LOG.info("Decisão registrada: " + h);
+        LOG.info("decis�o registrada: " + h);
     }
 
     /**

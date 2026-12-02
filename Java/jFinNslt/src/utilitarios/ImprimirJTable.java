@@ -29,7 +29,7 @@ public class ImprimirJTable implements Printable {
      */
     public ImprimirJTable(JTable tabela){
 
-        //MessageFormat cabecalho = new MessageFormat("RelatÃ³rio Previsão de Caixa - ");
+        //MessageFormat cabecalho = new MessageFormat("relatório Previsão de Caixa - ");
         //MessageFormat rodape = new MessageFormat("PÃ¡gina {0,number,integer}");
         //this.tabela.print(JTable.PrintMode.NORMAL,cabecalho, rodape);
         

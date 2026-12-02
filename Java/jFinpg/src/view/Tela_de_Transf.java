@@ -286,9 +286,9 @@ public class Tela_de_Transf extends javax.swing.JFrame {
         } catch (ParseException ex) {
             Logger.getLogger(Tela_Pagar.class.getName()).log(Level.SEVERE, null, ex);
         }
-        //fim Transferência Origem - lançamento 1 - Saída
+        //fim transfer�ncia Origem - lançamento 1 - Saída
 
-        //Inicio Transferência Destino - lançamento2 - Entrada
+        //Inicio transfer�ncia Destino - lançamento2 - Entrada
         try {
             //con = Conexao.faz_conexao();
             String sql2 = "INSERT INTO tbmovimento(\"recurso\",\"vrecurso\",\"clifor\",\"vclifor\",\"dtlancto\",\"dtemi\",\"dtvcto\",\"documento\",\"classif\",\"descr\",\"valor\",\"dtapr\",\"statusmov\",\"prev\") VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)";

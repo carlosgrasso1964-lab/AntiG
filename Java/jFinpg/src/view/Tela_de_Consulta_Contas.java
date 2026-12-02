@@ -24,7 +24,7 @@ import javax.swing.table.TableRowSorter;
 
 public class Tela_de_Consulta_Contas extends javax.swing.JFrame {
 
-    CarregarCbx3 r3 = new CarregarCbx3(); //Carrega combobox de ClassificaÃ§Ã£o por Conta        
+    CarregarCbx3 r3 = new CarregarCbx3(); //Carrega combobox de classificação por Conta        
 
     public Tela_de_Consulta_Contas() throws SQLException {
         initComponents();
@@ -310,7 +310,7 @@ public class Tela_de_Consulta_Contas extends javax.swing.JFrame {
                 ResultSet rs = stmt.executeQuery();
                 DefaultTableModel modelo = (DefaultTableModel) jTablePesquisa.getModel();
                 modelo.setNumRows(0);
-                //jTablePesquisa.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no tÃ­tulo da coluna
+                //jTablePesquisa.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no título da coluna
                 jTablePesquisa.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
                 jTablePesquisa.getColumn(jTablePesquisa.getColumnName(0)).setPreferredWidth(40); //idMov
                 jTablePesquisa.getColumn(jTablePesquisa.getColumnName(1)).setPreferredWidth(60); //recurso

@@ -34,7 +34,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
 
     CarregarCbx re = new CarregarCbx(); //Carrega combobox de Favorecidos
     CarregarCbx2 r2 = new CarregarCbx2(); //Carrega combobox de Recursos
-    CarregarCbx3 r3 = new CarregarCbx3(); //Carrega combobox de ClassificaÃ§Ã£o por Conta
+    CarregarCbx3 r3 = new CarregarCbx3(); //Carrega combobox de classificação por Conta
     CarregarCbxBancos r4 = new CarregarCbxBancos();
     MaskFormatter mfData;
 
@@ -1521,7 +1521,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
                 tfSaldoAnterior.setText(String.valueOf(somaval));
                 DefaultTableModel modelo = (DefaultTableModel) tbDadosMov.getModel();
                 modelo.setNumRows(0);
-                tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no tÃ­tulo da coluna
+                tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no título da coluna
                 tbDadosMov.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
                 tbDadosMov.getColumn(tbDadosMov.getColumnName(0)).setPreferredWidth(40); //idMov
                 tbDadosMov.getColumn(tbDadosMov.getColumnName(1)).setPreferredWidth(60); //recurso
@@ -1591,7 +1591,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
                 tfSaldoAnterior.setText(String.valueOf(somaval));
                 DefaultTableModel modelo = (DefaultTableModel) tbDadosMov.getModel();
                 modelo.setNumRows(0);
-                tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no tÃ­tulo da coluna
+                tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no título da coluna
                 tbDadosMov.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
                 tbDadosMov.getColumn(tbDadosMov.getColumnName(0)).setPreferredWidth(40); //idMov
                 tbDadosMov.getColumn(tbDadosMov.getColumnName(1)).setPreferredWidth(60); //recurso
@@ -1655,7 +1655,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
                 tfSaldoAnterior.setText(String.valueOf(somaval));
                 DefaultTableModel modelo = (DefaultTableModel) tbDadosMov.getModel();
                 modelo.setNumRows(0);
-                tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no tÃ­tulo da coluna
+                tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no título da coluna
                 tbDadosMov.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
                 tbDadosMov.getColumn(tbDadosMov.getColumnName(0)).setPreferredWidth(40); //idMov
                 tbDadosMov.getColumn(tbDadosMov.getColumnName(1)).setPreferredWidth(60); //recurso
@@ -2314,7 +2314,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
             //----------------------
 
             //----------------------
-            tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no tÃ­tulo da coluna
+            tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no título da coluna
             tbDadosMov.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
             tbDadosMov.getColumn(tbDadosMov.getColumnName(0)).setPreferredWidth(40); //idMov
             tbDadosMov.getColumn(tbDadosMov.getColumnName(1)).setPreferredWidth(60); //recurso
@@ -2617,7 +2617,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
                 tfSaldoAnterior.setText(String.valueOf(somaval));
                 DefaultTableModel modelo = (DefaultTableModel) tbDadosMov.getModel();
                 modelo.setNumRows(0);
-                //tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no tÃ­tulo da coluna
+                //tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no título da coluna
                 tbDadosMov.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
                 tbDadosMov.getColumn(tbDadosMov.getColumnName(0)).setPreferredWidth(40); //idMov
                 tbDadosMov.getColumn(tbDadosMov.getColumnName(1)).setPreferredWidth(60); //recurso
@@ -2680,7 +2680,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
                 tfSaldoAnterior.setText(String.valueOf(somaval));
                 DefaultTableModel modelo = (DefaultTableModel) tbDadosMov.getModel();
                 modelo.setNumRows(0);
-                //tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no tÃ­tulo da coluna
+                //tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no título da coluna
                 tbDadosMov.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
                 tbDadosMov.getColumn(tbDadosMov.getColumnName(0)).setPreferredWidth(40); //idMov
                 tbDadosMov.getColumn(tbDadosMov.getColumnName(1)).setPreferredWidth(60); //recurso
@@ -2744,7 +2744,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
                 tfSaldoAnterior.setText(String.valueOf(somaval));
                 DefaultTableModel modelo = (DefaultTableModel) tbDadosMov.getModel();
                 modelo.setNumRows(0);
-                //tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no tÃ­tulo da coluna
+                //tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no título da coluna
                 tbDadosMov.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
                 tbDadosMov.getColumn(tbDadosMov.getColumnName(0)).setPreferredWidth(40); //idMov
                 tbDadosMov.getColumn(tbDadosMov.getColumnName(1)).setPreferredWidth(60); //recurso

@@ -29,8 +29,8 @@ public class ImprimirJTable implements Printable {
      */
     public ImprimirJTable(JTable tabela){
 
-        //MessageFormat cabecalho = new MessageFormat("Relat√≥rio Previs√£o de Caixa - ");
-        //MessageFormat rodape = new MessageFormat("P√°gina {0,number,integer}");
+        //MessageFormat cabecalho = new MessageFormat("relatÛrio Previs„o de Caixa - ");
+        //MessageFormat rodape = new MessageFormat("P·gina {0,number,integer}");
         //this.tabela.print(JTable.PrintMode.NORMAL,cabecalho, rodape);
         
         this.tabela = tabela;
@@ -59,7 +59,7 @@ public class ImprimirJTable implements Printable {
         int fontHeight = graphics2d.getFontMetrics().getHeight();
         //int fontDesent = graphics2d.getFontMetrics().getDescent();
         
-        // Deixe espa√ßo para o n˙mero da p√°gina
+        // Deixe espaÁo para o n˙mero da P·gina
         double pageHeight = pageFormat.getImageableHeight() - fontHeight;
         double pageWidth = pageFormat.getImageableWidth();
         double tableWidth = (double) tabela.getColumnModel().getTotalColumnWidth();
@@ -74,7 +74,7 @@ public class ImprimirJTable implements Printable {
         double pageHeightForTable = oneRowHeight * numRowsOnAPage;
         int totalNumPages = (int) Math.ceil(((double) tabela.getRowCount()) / numRowsOnAPage);
         if (pageIndex >= totalNumPages) {
-            return NO_SUCH_PAGE; //N√£o h√° mais p√°ginas
+            return NO_SUCH_PAGE; //n„o h· mais P·ginas
         }
         graphics2d.translate(pageFormat.getImageableX(), pageFormat.getImageableY());
         graphics2d.translate(0f, headerHeightOnPage);
@@ -90,7 +90,7 @@ public class ImprimirJTable implements Printable {
                     (int) Math.ceil(tableWidthOnPage),
                     (int) Math.ceil(oneRowHeight * numRowsLeft)
             );
-        } // caso contr√°rio, recorte para toda a √°rea dispon√≠vel.
+        } // caso contr·rio, recorte para toda a ¡rea disponÌvel.
         else {
             graphics2d.setClip(0,
                     (int) (pageHeightForTable * pageIndex),
@@ -107,7 +107,7 @@ public class ImprimirJTable implements Printable {
         graphics2d.setClip(0, 0,(int) Math.ceil(tableWidthOnPage),(int) Math.ceil(headerHeightOnPage));
         graphics2d.scale(scale, scale);
         //tabela.getTableHeader().add(s, tabela);
-        //tabela.getTableHeader().paint(graphics2d);	// pintar cabe√ßalho no topo
+        //tabela.getTableHeader().paint(graphics2d);	// pintar cabeÁalho no topo
         return Printable.PAGE_EXISTS;                   // continua imprimindo
     }
 }

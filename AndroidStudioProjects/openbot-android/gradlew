@@ -1,0 +1,18 @@
+#!/bin/sh
+# Lightweight Gradle bootstrap for this project; downloads Gradle 8.9 from the official distribution host.
+set -eu
+VERSION=8.9
+HOME_DIR="${GRADLE_USER_HOME:-$HOME/.gradle}"
+DIST_DIR="$HOME_DIR/wrapper/dists/gradle-$VERSION-bin/openbot"
+GRADLE="$DIST_DIR/gradle-$VERSION/bin/gradle"
+if [ ! -x "$GRADLE" ]; then
+  mkdir -p "$DIST_DIR"
+  ARCHIVE="$DIST_DIR/gradle-$VERSION-bin.zip"
+  if [ ! -f "$ARCHIVE" ]; then
+    if command -v curl >/dev/null 2>&1; then curl -fL "https://services.gradle.org/distributions/gradle-$VERSION-bin.zip" -o "$ARCHIVE"
+    elif command -v wget >/dev/null 2>&1; then wget "https://services.gradle.org/distributions/gradle-$VERSION-bin.zip" -O "$ARCHIVE"
+    else echo 'Install curl or wget to download Gradle.' >&2; exit 1; fi
+  fi
+  unzip -q -o "$ARCHIVE" -d "$DIST_DIR"
+fi
+exec "$GRADLE" "$@"

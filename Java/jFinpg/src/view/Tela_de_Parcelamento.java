@@ -20,7 +20,7 @@ import javax.swing.JOptionPane;
 public class Tela_de_Parcelamento extends javax.swing.JFrame {
 
     CarregarCbx re = new CarregarCbx(); //Carrega combobox de Favorecidos
-    CarregarCbx3 r3 = new CarregarCbx3(); //Carrega combobox de ClassificaÃ§Ã£o por Conta
+    CarregarCbx3 r3 = new CarregarCbx3(); //Carrega combobox de classificação por Conta
 
     public Tela_de_Parcelamento() throws SQLException {
         initComponents();

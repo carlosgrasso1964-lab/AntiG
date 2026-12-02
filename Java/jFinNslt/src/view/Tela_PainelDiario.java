@@ -379,7 +379,7 @@ public class Tela_PainelDiario extends JFrame {
                         modeloSugestoes.setRowCount(0);
                     
                         if (sugestoes.isEmpty()) {
-                                                    lblResumoSugestoes.setText("\uD83D\uDCA1 Nenhuma sugest√£o - sem t√≠tulos a pagar vencidos ou a vencer.");
+                                                    lblResumoSugestoes.setText("\uD83D\uDCA1 Nenhuma sugest„o - sem tÌtulos a pagar vencidos ou a vencer.");
                         } else {
                                                     int totalPagar = 0;
                                                     double valorTotal = 0;
@@ -439,7 +439,7 @@ public class Tela_PainelDiario extends JFrame {
     private void acaoAutorizarPagamento() {
             int linha = tabelaSugestoes.getSelectedRow();
             if (linha < 0) {
-                JOptionPane.showMessageDialog(this, "Selecione uma sugest√£o na tabela primeiro.");
+                JOptionPane.showMessageDialog(this, "Selecione uma sugest„o na tabela primeiro.");
                 return;
             }
 
@@ -449,7 +449,7 @@ public class Tela_PainelDiario extends JFrame {
 
             if (sugestao.getEstrategia() == EstrategiaExecucao.SALDO_INSUFICIENTE_TOTAL) {
                 int confirm = JOptionPane.showConfirmDialog(this,
-                    "Esta sugest√£o est√° marcada como SALDO INSUFICIENTE TOTAL.\nDeseja autorizar mesmo assim?",
+                    "Esta sugest„o est· marcada como SALDO INSUFICIENTE TOTAL.\nDeseja autorizar mesmo assim?",
                     "Confirma√ß√£o", JOptionPane.YES_NO_OPTION);
                 if (confirm != JOptionPane.YES_OPTION) return;
             }
@@ -476,15 +476,15 @@ public class Tela_PainelDiario extends JFrame {
             panel.add(comboModo);
 
             int result = JOptionPane.showConfirmDialog(this, panel,
-                "Confirmar autoriza√ß√£o do pagamento?", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
+                "Confirmar autorizaÁ„o do pagamento?", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
 
             if (result != JOptionPane.OK_OPTION) return;
 
-            // Atualizar modo na sugest√£o antes de registrar
+            // Atualizar modo na sugest„o antes de registrar
             ModoPagamento modoEscolhido = (ModoPagamento) comboModo.getSelectedItem();
             sugestao.setModoEfetivo(modoEscolhido);
 
-            // Registrar decis√£o no motor de aprendizado
+            // Registrar decis„o no motor de aprendizado
             String usuario = System.getProperty("user.name", "Usuario");
             controller.registrarDecisaoPagamento(sugestao, usuario);
 
@@ -496,7 +496,7 @@ public class Tela_PainelDiario extends JFrame {
                 "\nConta: " + (sugestao.getContaPagadoraNome() != null ? sugestao.getContaPagadoraNome() : "N/A") +
                 "\nModo: " + (modoEscolhido != null ? modoEscolhido.getDescricao() : "N/A") +
                 "\nValor: " + sugestao.getValorTitulo() +
-                "\n\nDecis√£o registrada para aprendizado futuro.",
+                "\n\ndecis„o registrada para aprendizado futuro.",
                 "Autorizado", JOptionPane.INFORMATION_MESSAGE);
 
             // Recarregar para atualizar scores
