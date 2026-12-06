@@ -89,6 +89,7 @@
             </Property>
             <Property name="horizontalAlignment" type="int" value="0"/>
             <Property name="text" type="java.lang.String" value="Hist&#xf3;rico de Vendas"/>
+            <Property name="toolTipText" type="java.lang.String" value=""/>
           </Properties>
         </Component>
       </SubComponents>
@@ -228,7 +229,8 @@
     </Container>
     <Component class="javax.swing.JButton" name="btnGerarRelatorio">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Gerar Relat&#xf3;rio  de Faturamento"/>
+        <Property name="text" type="java.lang.String" value="Gerar Relat&#xf3;rio de Faturamento"/>
+        <Property name="toolTipText" type="java.lang.String" value=""/>
       </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnGerarRelatorioActionPerformed"/>
@@ -237,6 +239,7 @@
     <Component class="javax.swing.JButton" name="btnApurarLucro">
       <Properties>
         <Property name="text" type="java.lang.String" value="Apurar Lucro no Per&#xed;odo"/>
+        <Property name="toolTipText" type="java.lang.String" value=""/>
       </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnApurarLucroActionPerformed"/>

@@ -19,13 +19,13 @@ public class ExportToExcel {
         Workbook workbook = new XSSFWorkbook();
         Sheet sheet = workbook.createSheet("Fluxo de Caixa");
 
-        // === CABEÇALHO ===
+        // === CABEàƒÃ‚Â‡ALHO ===
         Row headerRow = sheet.createRow(0);
         for (int i = 0; i < table.getColumnCount(); i++) {
             Cell cell = headerRow.createCell(i);
             cell.setCellValue(table.getColumnName(i));
 
-            // Estilo do cabeçalho
+            // Estilo do Cabeçalho
             CellStyle headerStyle = workbook.createCellStyle();
             Font font = workbook.createFont();
             font.setBold(true);
@@ -49,7 +49,7 @@ public class ExportToExcel {
                 if (value != null) {
                     String strValue = value.toString().trim();
                     if (strValue.matches("-?\\d{1,3}(\\.\\d{3})*(,\\d{1,2})?")) {
-                        // É número formatado (ex: 1.234,56)
+                        // àƒÃ‚Â‰ número formatado (ex: 1.234,56)
                         try {
                             double num = Double.parseDouble(strValue.replace(".", "").replace(",", "."));
                             cell.setCellValue(num);

@@ -379,7 +379,7 @@ public class Tela_PainelDiario extends JFrame {
                         modeloSugestoes.setRowCount(0);
                     
                         if (sugestoes.isEmpty()) {
-                                                    lblResumoSugestoes.setText("\uD83D\uDCA1 Nenhuma sugestão - sem títulos a pagar vencidos ou a vencer.");
+                            lblResumoSugestoes.setText("\uD83D\uDCA1 Nenhuma sugestão para hoje - sem títulos a pagar vencidos ou a vencer.");
                         } else {
                                                     int totalPagar = 0;
                                                     double valorTotal = 0;
@@ -437,71 +437,41 @@ public class Tela_PainelDiario extends JFrame {
     // ===== AééES DA ABA INTELIGENTE =====
     
     private void acaoAutorizarPagamento() {
-            int linha = tabelaSugestoes.getSelectedRow();
-            if (linha < 0) {
-                JOptionPane.showMessageDialog(this, "Selecione uma sugestão na tabela primeiro.");
-                return;
-            }
-
-            // Converter linha da view para modelo (com ordenaÃ§Ã£o)
-            int linhaModelo = tabelaSugestoes.convertRowIndexToModel(linha);
-            SugestaoLiquidacao sugestao = sugestoesAtuais.get(linhaModelo);
-
-            if (sugestao.getEstrategia() == EstrategiaExecucao.SALDO_INSUFICIENTE_TOTAL) {
-                int confirm = JOptionPane.showConfirmDialog(this,
-                    "Esta sugestão está marcada como SALDO INSUFICIENTE TOTAL.\nDeseja autorizar mesmo assim?",
-                    "ConfirmaÃ§Ã£o", JOptionPane.YES_NO_OPTION);
-                if (confirm != JOptionPane.YES_OPTION) return;
-            }
-
-            // Dialog para confirmar/alterar modo de pagamento
-            ModoPagamento modoSugerido = sugestao.getModoEfetivo();
-            if (modoSugerido == null) modoSugerido = ModoPagamento.PIX;
-            ModoPagamento[] modos = ModoPagamento.values();
-            JComboBox<ModoPagamento> comboModo = new JComboBox<>(modos);
-            comboModo.setSelectedItem(modoSugerido);
-            comboModo.setRenderer(new DefaultListCellRenderer() {
-                @Override public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
-                    super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
-                    if (value instanceof ModoPagamento) {
-                        ModoPagamento m = (ModoPagamento) value;
-                        setText(m.getDescricao());
-                    }
-                    return this;
-                }
-            });
-
-            JPanel panel = new JPanel(new GridLayout(0, 1));
-            panel.add(new JLabel("Modo de pagamento:"));
-            panel.add(comboModo);
-
-            int result = JOptionPane.showConfirmDialog(this, panel,
-                "Confirmar autorização do pagamento?", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
-
-            if (result != JOptionPane.OK_OPTION) return;
-
-            // Atualizar modo na sugestão antes de registrar
-            ModoPagamento modoEscolhido = (ModoPagamento) comboModo.getSelectedItem();
-            sugestao.setModoEfetivo(modoEscolhido);
-
-            // Registrar decisão no motor de aprendizado
-            String usuario = System.getProperty("user.name", "Usuario");
-            controller.registrarDecisaoPagamento(sugestao, usuario);
-
-            // TODO: Aqui integrar com baixa real no banco (MovimentoDAO.baixaAutomatica)
-            // Por enquanto, feedback visual
-            JOptionPane.showMessageDialog(this,
-                "Pagamento autorizado!\n\nDocumento: " + sugestao.getDocumento() +
-                "\nFornecedor: " + sugestao.getCliforNome() +
-                "\nConta: " + (sugestao.getContaPagadoraNome() != null ? sugestao.getContaPagadoraNome() : "N/A") +
-                "\nModo: " + (modoEscolhido != null ? modoEscolhido.getDescricao() : "N/A") +
-                "\nValor: " + sugestao.getValorTitulo() +
-                "\n\ndecisão registrada para aprendizado futuro.",
-                "Autorizado", JOptionPane.INFORMATION_MESSAGE);
-
-            // Recarregar para atualizar scores
-            carregarDados();
+        int linha = tabelaSugestoes.getSelectedRow();
+        if (linha < 0) {
+            JOptionPane.showMessageDialog(this, "Selecione uma sugestão na tabela primeiro.");
+            return;
         }
+        
+        // Converter linha da view para modelo (com ordenação)
+        int linhaModelo = tabelaSugestoes.convertRowIndexToModel(linha);
+        SugestaoLiquidacao sugestao = sugestoesAtuais.get(linhaModelo);
+        
+        if (sugestao.getEstrategia() == EstrategiaExecucao.SALDO_INSUFICIENTE_TOTAL) {
+            int confirm = JOptionPane.showConfirmDialog(this, 
+                "Esta sugestão está marcada como SALDO INSUFICIENTE TOTAL.\nDeseja autorizar mesmo assim?",
+                "Confirmação", JOptionPane.YES_NO_OPTION);
+            if (confirm != JOptionPane.YES_OPTION) return;
+        }
+        
+        // Registrar decisão no motor de aprendizado
+        String usuario = System.getProperty("user.name", "Usuario");
+        controller.registrarDecisaoPagamento(sugestao, usuario);
+        
+        // TODO: Aqui integrar com baixa real no banco (MovimentoDAO.baixaAutomatica)
+        // Por enquanto, feedback visual
+        JOptionPane.showMessageDialog(this, 
+            "Pagamento autorizado!\n\nDocumento: " + sugestao.getDocumento() + 
+            "\nFornecedor: " + sugestao.getCliforNome() +
+            "\nConta: " + (sugestao.getContaPagadoraNome() != null ? sugestao.getContaPagadoraNome() : "N/A") +
+            "\nModo: " + (sugestao.getModoEfetivo() != null ? sugestao.getModoEfetivo().name() : "N/A") +
+            "\nValor: " + sugestao.getValorTitulo() +
+            "\n\nDecisão registrada para aprendizado futuro.",
+            "Autorizado", JOptionPane.INFORMATION_MESSAGE);
+        
+        // Recarregar para atualizar scores
+        carregarDados();
+    }
     
     private void acaoAutorizarTodosPagamentos() {
         if (sugestoesAtuais == null || sugestoesAtuais.isEmpty()) {

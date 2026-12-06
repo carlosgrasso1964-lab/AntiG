@@ -81,7 +81,7 @@ public class ProdutosDAO {
             if (linhas > 0) {
                 JOptionPane.showMessageDialog(null, "Produto atualizado com sucesso!");
             } else {
-                JOptionPane.showMessageDialog(null, "Produto n„o encontrado para atualizaÁ„o.");
+                JOptionPane.showMessageDialog(null, "Produto n„o encontrado para atualiza‡ß‡£o.");
             }
 
         } catch (SQLException e) {
@@ -94,7 +94,7 @@ public class ProdutosDAO {
     public void excluir(int id) throws SQLException {
         int op = JOptionPane.showConfirmDialog(null,
                 "Tem certeza que deseja excluir este produto?",
-                "ConfirmaÁ„o", JOptionPane.YES_NO_OPTION);
+                "Confirma‡ß‡£o", JOptionPane.YES_NO_OPTION);
 
         if (op == JOptionPane.YES_OPTION) {
             String sql = "DELETE FROM tb_produtos WHERE id = ?";
@@ -105,14 +105,14 @@ public class ProdutosDAO {
                 int linhas = ps.executeUpdate();
 
                 if (linhas > 0) {
-                    JOptionPane.showMessageDialog(null, "Produto excluÌdo com sucesso!");
+                    JOptionPane.showMessageDialog(null, "Produto exclu‡≠do com sucesso!");
                 } else {
                     JOptionPane.showMessageDialog(null, "Produto n„o encontrado.");
                 }
 
             } catch (SQLException e) {
                 JOptionPane.showMessageDialog(null,
-                        "N„o foi possÌvel excluir.\nPossivelmente h· vendas/compras vinculadas.",
+                        "n„o foi poss‡≠vel excluir.\nPossivelmente h· vendas/compras vinculadas.",
                         "Erro", JOptionPane.ERROR_MESSAGE);
             }
         }
@@ -299,7 +299,7 @@ public class ProdutosDAO {
         }
     }
 
-    // ==================== C¡LCULO DO PRE«O M…DIO PONDERADO (USADO NAS COMPRAS) ====================
+    // ==================== C‡ÅLCULO DO PRE«O M…DIO PONDERADO (USADO NAS COMPRAS) ====================
     public double calcularPrecoMedioCusto(int produtoId, double qtdEntrada, double subtotal) throws SQLException {
         String sql = "SELECT qtd_estoque, precoMedioCusto FROM tb_produtos WHERE id = ?";
 
@@ -325,7 +325,7 @@ public class ProdutosDAO {
         }
     }
 
-    // ==================== ADICIONAR ESTOQUE COM PRE«O M…DIO (COM CONEX√O EXTERNA) ====================
+    // ==================== ADICIONAR ESTOQUE COM PRE«O M…DIO (COM CONEX‡ÉO EXTERNA) ====================
     public void adicionarEstoque(Connection con, int produtoId, double qtdEntrada, double novoPrecoMedio) throws SQLException {
         String sql = """
             UPDATE tb_produtos 
@@ -342,7 +342,7 @@ public class ProdutosDAO {
         }
     }
 
-    // ==================== BUSCAR DESCRI«√O POR ID (PDV) ====================
+    // ==================== BUSCAR DESCRI‡á‡ÉO POR ID (PDV) ====================
     public String buscarDescricaoPorId(int id) throws SQLException {
         String sql = "SELECT descricao FROM tb_produtos WHERE id = ?";
         try (Connection con = Conexao.faz_conexao(); PreparedStatement ps = con.prepareStatement(sql)) {
@@ -353,7 +353,7 @@ public class ProdutosDAO {
                 }
             }
         }
-        return "PRODUTO N√O ENCONTRADO";
+        return "PRODUTO N‡ÉO ENCONTRADO";
     }
 
     // BAIXA ESTOQUE COM CONNECTION (TRANSACAO SEGURA)

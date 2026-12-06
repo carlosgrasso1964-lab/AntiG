@@ -22,7 +22,7 @@ public class VParcelCart extends javax.swing.JInternalFrame {
 
     CarregarCbx re = new CarregarCbx(); //Carrega combobox de Favorecidos
     CarregarCbx2 r2 = new CarregarCbx2(); //Carrega combobox de Recursos
-    CarregarCbx3 r3 = new CarregarCbx3(); //Carrega combobox de ClassificaÃ§Ã£o por Conta
+    CarregarCbx3 r3 = new CarregarCbx3(); //Carrega combobox de classificação por Conta
 
     /**
      * Creates new form VParcelCart

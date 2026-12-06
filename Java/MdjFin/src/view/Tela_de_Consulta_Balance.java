@@ -85,7 +85,7 @@ public class Tela_de_Consulta_Balance extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Principal", "Grupo", "Cabeça", "Conta", "Nome", "Total", "Acumulado"
+                "Principal", "Grupo", "Conta", "Nome", "Total", "Acumulado"
             }
         ));
         jTablePesquisa.setSelectionBackground(new java.awt.Color(255, 255, 204));
@@ -111,9 +111,11 @@ public class Tela_de_Consulta_Balance extends javax.swing.JFrame {
 
         buttonGroupRegime.add(jRadioButtonEmissao);
         jRadioButtonEmissao.setText("Emissão");
+        jRadioButtonEmissao.setToolTipText("");
 
         buttonGroupRegime.add(jRadioButtonApresent);
         jRadioButtonApresent.setText("Apresentação");
+        jRadioButtonApresent.setToolTipText("");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -228,6 +230,7 @@ public class Tela_de_Consulta_Balance extends javax.swing.JFrame {
         jLabel5.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel5.setText("CONSULTA  -  BALANÇO");
+        jLabel5.setToolTipText("");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -291,7 +294,7 @@ public class Tela_de_Consulta_Balance extends javax.swing.JFrame {
                 String dataIniStr = jFormattedTextFieldDataIni.getText().trim();
                 String dataFimStr = jFormattedTextFieldDataFim.getText().trim();
 
-                // Validação básica das datas (evita ParseException inesperado)
+                // Validação bÃ¡sica das datas (evita ParseException inesperado)
                 if (dataIniStr.length() != 10 || dataFimStr.length() != 10) {
                     JOptionPane.showMessageDialog(null, "Datas devem estar no formato dd/MM/yyyy");
                     return;
@@ -318,18 +321,18 @@ public class Tela_de_Consulta_Balance extends javax.swing.JFrame {
                         nome_P AS Princ,
                         nome_S AS Sub,
                         CASE
-                            WHEN UPPER(TRIM(nome_C)) LIKE '%CONTAS À RECEBER%' THEN 'Contas à Receber'
-                            WHEN UPPER(TRIM(nomebco)) = 'CONTAS À RECEBER' AND UPPER(TRIM(nome_C)) = 'BANCOS' THEN 'Contas à Receber'
+                            WHEN UPPER(TRIM(nome_C)) LIKE '%CONTAS à€ RECEBER%' THEN 'Contas à Receber'
+                            WHEN UPPER(TRIM(nomebco)) = 'CONTAS à€ RECEBER' AND UPPER(TRIM(nome_C)) = 'BANCOS' THEN 'Contas à Receber'
                             ELSE nome_C
                         END AS Conta,
                         CASE
-                            WHEN UPPER(TRIM(nomebco)) = 'CONTAS À RECEBER' THEN 'CONTAS À RECEBER'
-                            WHEN UPPER(TRIM(nome_C)) LIKE '%CONTAS À RECEBER%' THEN 'CONTAS À RECEBER'
+                            WHEN UPPER(TRIM(nomebco)) = 'CONTAS à€ RECEBER' THEN 'CONTAS à€ RECEBER'
+                            WHEN UPPER(TRIM(nome_C)) LIKE '%CONTAS à€ RECEBER%' THEN 'CONTAS à€ RECEBER'
                             ELSE nomebco
                         END AS Nome,
                         CASE
-                            WHEN UPPER(TRIM(nome_C)) LIKE '%CONTAS À RECEBER%' THEN '1.002.001'
-                            WHEN UPPER(TRIM(nomebco)) = 'CONTAS À RECEBER' AND UPPER(TRIM(nome_C)) = 'BANCOS' THEN '1.002.001'
+                            WHEN UPPER(TRIM(nome_C)) LIKE '%CONTAS à€ RECEBER%' THEN '1.002.001'
+                            WHEN UPPER(TRIM(nomebco)) = 'CONTAS à€ RECEBER' AND UPPER(TRIM(nome_C)) = 'BANCOS' THEN '1.002.001'
                             ELSE vrecurso
                         END AS vrecurso,
                         recurso,
@@ -337,18 +340,18 @@ public class Tela_de_Consulta_Balance extends javax.swing.JFrame {
                     FROM view_movimento
                     WHERE COALESCE(Prev, '') <> 'F'
                       AND dtlancto <= ?
-                      -- ALTERAÇÃO AQUI: Excluímos a lógica complexa de datas e forçamos a saída da conta
+                      -- ALTERAà‡àƒO AQUI: ExcluÃ­mos a Lógica complexa de datas e forçamos a saída da conta
                       AND TRIM(nome_C) <> 'Contas à Pagar'
                       AND NOT (nomebco = 'CONTAS À PAGAR' AND nome_C NOT IN ('Contas à Pagar'))
                     GROUP BY
                         1, 2, 3, 4, 5, 6
                     ORDER BY
                         CAST(SUBSTRING(
-                            CASE WHEN UPPER(TRIM(nome_C)) LIKE '%CONTAS À RECEBER%' THEN '1.002.001'
-                                 WHEN UPPER(TRIM(nomebco)) = 'CONTAS À RECEBER' AND UPPER(TRIM(nome_C)) = 'BANCOS' THEN '1.002.001'
+                            CASE WHEN UPPER(TRIM(nome_C)) LIKE '%CONTAS à€ RECEBER%' THEN '1.002.001'
+                                 WHEN UPPER(TRIM(nomebco)) = 'CONTAS à€ RECEBER' AND UPPER(TRIM(nome_C)) = 'BANCOS' THEN '1.002.001'
                                  ELSE vrecurso END, 1, 1) AS UNSIGNED),
-                        CASE WHEN UPPER(TRIM(nome_C)) LIKE '%CONTAS À RECEBER%' THEN '1.002.001'
-                             WHEN UPPER(TRIM(nomebco)) = 'CONTAS À RECEBER' AND UPPER(TRIM(nome_C)) = 'BANCOS' THEN '1.002.001'
+                        CASE WHEN UPPER(TRIM(nome_C)) LIKE '%CONTAS à€ RECEBER%' THEN '1.002.001'
+                             WHEN UPPER(TRIM(nomebco)) = 'CONTAS à€ RECEBER' AND UPPER(TRIM(nome_C)) = 'BANCOS' THEN '1.002.001'
                              ELSE vrecurso END
                     """;
 
@@ -486,7 +489,7 @@ public class Tela_de_Consulta_Balance extends javax.swing.JFrame {
                 rsCP = stmtCP.executeQuery();
                 double saldoContasPagarCorreto = 0.0;
 
-                contaTotais.put("CONTAS_À_PAGAR", saldoContasPagarCorreto);
+                contaTotais.put("CONTAS À PAGAR", saldoContasPagarCorreto);
                 if (rsCP.next()) {
                     saldoContasPagarCorreto = Math.round(rsCP.getDouble("TotalCP") * 100.0) / 100.0;
                 }
@@ -504,8 +507,8 @@ public class Tela_de_Consulta_Balance extends javax.swing.JFrame {
                 modelo.addRow(new Object[]{"", "", "", "", "TOTAL DA CONTA Contas à Pagar", df.format(saldoContasPagarCorreto), df.format(sa)});
                 //modelo.addRow(new Object[]{"", "", "", "", "", "", ""}); // Linha em branco para separar
 
-                // 4. Salva no HashMap para as Análises (Fleuriet/ROE/ROA)
-                contaTotais.put("CONTAS_À_PAGAR", saldoContasPagarCorreto);
+                // 4. Salva no HashMap para as análises (Fleuriet/ROE/ROA)
+                contaTotais.put("CONTAS À PAGAR", saldoContasPagarCorreto);
 
                 // 5. FECHAMENTOS DE GRUPO (Agora com os valores somados corretamente)
                 // Fechamento do Grupo (PASSIVO CIRCULANTE)
@@ -534,12 +537,12 @@ public class Tela_de_Consulta_Balance extends javax.swing.JFrame {
                     Despesas = rs2.getDouble("TotalDespesas");
                 }
 
-                // Cálculos Finais usando suas variáveis
+                // cálculos Finais usando suas variáveis
                 Resultado = -(Receitas + Despesas);
                 SubPassivo = -Ativo;
                 PatrLiq = -(sa);
 
-                // Exibição Final (PL e Resultados)
+                // ExibiÃ§Ã£o Final (PL e Resultados)
                 modelo.addRow(new Object[]{"", "", "", "", "", "", ""});
                 modelo.addRow(new Object[]{"", "PATRIMÔNIO_LÍQUIDO", "", "Patrimônio_Acumulado", "", df.format(PatrLiq), ""});
                 modelo.addRow(new Object[]{"", "", "", "", "", "", ""});
@@ -559,7 +562,7 @@ public class Tela_de_Consulta_Balance extends javax.swing.JFrame {
                 double pnCiclico = PatrLiq;
                 double paErratico = contaTotais.getOrDefault("EMPR.OBTIDOS_CURTO_PRAZO", 0.0);
 
-                // Bloco de Análises (Usando os nomes que você já tinha)
+                // Bloco de análises (Usando os nomes que você já tinha)
                 double atCiclico = contaTotais.getOrDefault("CONTAS_À_RECEBER", 0.0);
                 double atErratico = subTotais.getOrDefault("ATIVO CIRCULANTE", 0.0) - contaTotais.getOrDefault("CONTAS_À_RECEBER", 0.0);
                 double pasCiclico = subTotais.getOrDefault("PASSIVO CIRCULANTE", 0.0);
@@ -590,10 +593,10 @@ public class Tela_de_Consulta_Balance extends javax.swing.JFrame {
                 modelo.addRow(new Object[]{"", "ROE(Return on Common Equity)", "", "RETORNO SOBRE CAPITAL PRÓPRIO", "Resultado(Lucro ou Prejuízo)/Patrimônio Liq.", "", dp.format((Resultado / PatrLiq))});
                 modelo.addRow(new Object[]{"", "ROA(Rentab.Op.do Ativo ou TIR))", "", "RETORNO SOBRE O ATIVO", "Resultado/Ativo Total", "", dp.format((Resultado / (SubPassivo + subPrincipal)))});
                 modelo.addRow(new Object[]{"", "CONSUMO SOBRE A RECEITA", "", "TAXA DE CONSUMO", "Despesas/Receitas", "", consumo});
-                modelo.addRow(new Object[]{"", "USO DO CAPITAL DE TERCEIROS", "", "PCT-PARTICIPAÇÃO DO CAPITAL DE TERCEIROS", "Passivo Circulante e não Circulante/Passivo Total", "", pct});
+                modelo.addRow(new Object[]{"", "USO DO CAPITAL DE TERCEIROS", "", "PCT-PARTICIPAà‡àƒO DO CAPITAL DE TERCEIROS", "Passivo Circulante e não Circulante/Passivo Total", "", pct});
                 modelo.addRow(new Object[]{"", "", "", "", "", "", ""});
-                modelo.addRow(new Object[]{"", "ATIVO E PASSIVO CÍCLICO", "", "AC - ATIVO CÍCLICO", "Ctas.à Receber + Empréstimos C.Prazo", "", df.format(atCiclico)});
-                modelo.addRow(new Object[]{"", "", "", "PC - PASSIVO CÍCLICO", "Ctas.à Pagar + Cartões + Fornecedores", "", df.format(-pasCiclico)});
+                modelo.addRow(new Object[]{"", "ATIVO E PASSIVO CÍCLICO", "", "AC - ATIVO CÍCLICO", "Ctas.à  Receber + Empréstimos C.Prazo", "", df.format(atCiclico)});
+                modelo.addRow(new Object[]{"", "", "", "PC - PASSIVO CÍCLICO", "Ctas.à  Pagar + Cartões + Fornecedores", "", df.format(-pasCiclico)});
                 modelo.addRow(new Object[]{"", "", "", "", "", "", ""});
                 modelo.addRow(new Object[]{"", "ATIVO E PASSIVO NÃO CÍCLICOS", "", "ANC - ATIVO NÃO CÍCLICO", "Realiz. Longo Prazo + Imobilizado", "", df.format(anCiclico)});
                 modelo.addRow(new Object[]{"", "", "", "PNC - PASSIVO NÃO CÍCLICO", "Financ.Longo Prazo + Capital Social", "", df.format(-pnCiclico)});
@@ -641,25 +644,25 @@ public class Tela_de_Consulta_Balance extends javax.swing.JFrame {
                     }
                 });
 
-                // === QUADRO DE DIAGNÓSTICO E CONSULTORIA FINANCEIRA ===
+                // === QUADRO DE DIAGNà“STICO E CONSULTORIA FINANCEIRA ===
                 modelo.addRow(new Object[]{"", "", "", "", "", "", ""});
                 modelo.addRow(new Object[]{"", " D I A G N Ó S T I C O   D O   S I S T E M A ", "", "", "", "", ""});
                 modelo.addRow(new Object[]{"", "-----------------------------------------", "", "", "", "", ""});
                 modelo.addRow(new Object[]{"", "", "", "--- Análise Consultiva ---", "", "", ""});
 
-                // 1. Diagnóstico de Liquidez (já está bom, só ajustei ordem das colunas para ficar consistente)
+                // 1. Diagnóstico de Liquidez (já está bom, Só ajustei ordem das colunas para ficar consistente)
                 double liqValor = 0; // ? substitua pelo cálculo real
                 String labelLiq = "";
                 String descLiq = "";
                 if (liqValor > 1.5) {
                     labelLiq = "EXCELENTE:";
-                    descLiq = "Você tem forte folga financeira para honrar compromissos.";
+                    descLiq = "você tem forte folga financeira para honrar compromissos.";
                 } else if (liqValor >= 1.0) {
                     labelLiq = "BOM:";
                     descLiq = "Seus recursos cobrem suas dívidas, mas sem grande margem.";
                 } else {
                     labelLiq = "CRÍTICO:";
-                    descLiq = "Você pode precisar de crédito para pagar contas imediatas.";
+                    descLiq = "você pode precisar de crédito para pagar contas imediatas.";
                 }
                 modelo.addRow(new Object[]{"", "SAÚDE FINANCEIRA:", "", labelLiq, descLiq, "", ""});
 
@@ -668,10 +671,10 @@ public class Tela_de_Consulta_Balance extends javax.swing.JFrame {
                 String descCG = "";
                 if (CDG >= 0 && ST >= 0) {
                     labelCG = "ESTRATÉGIA:";
-                    descCG = "Posição sólida. Momento ideal para investimentos ou novos aportes.";
+                    descCG = "Posição Sólida. Momento ideal para investimentos ou novos aportes.";
                 } else if (ST < 0) {
                     labelCG = "ATENÇÃO:";
-                    descCG = "Sua tesouraria está negativa. Cuidado com juros de cheque especial/cartão.";
+                    descCG = "Sua tesouraria está negativa. Cuidado com juros de cheque especial/Cartão.";
                 } else {
                     labelCG = "REVISÃO:";
                     descCG = "Verifique se seus prazos de pagamento estão muito curtos em relação aos recebimentos.";
@@ -689,10 +692,10 @@ public class Tela_de_Consulta_Balance extends javax.swing.JFrame {
                 String descPoup = "";
                 if (poupValor > 20) {
                     labelPoup = "ALTA PERFORMANCE:";
-                    descPoup = "Você retém uma excelente fatia da sua receita.";
+                    descPoup = "você retém uma excelente fatia da sua receita.";
                 } else if (poupValor >= 10) {
                     labelPoup = "DENTRO DA META:";
-                    descPoup = "Sua taxa de poupança está saudável (acima de 10%).";
+                    descPoup = "Sua taxa de Poupança está saudável (acima de 10%).";
                 } else {
                     labelPoup = "RISCO:";
                     descPoup = "Margem de sobra muito baixa. Qualquer imprevisto pode gerar endividamento.";
@@ -700,7 +703,7 @@ public class Tela_de_Consulta_Balance extends javax.swing.JFrame {
                 modelo.addRow(new Object[]{"", "CAPACIDADE DE ACÚMULO:", "", labelPoup, descPoup, "", ""});
 
                 // 4. Dica de Gestão (Baseado no Endividamento)
-                // Aqui tem só duas situações, então fica mais simples
+                // Aqui tem Só duas situações, então fica mais simples
                 double endivValor = 0;
                 try {
                     endivValor = Double.parseDouble(endividamento.replace(",", "."));
@@ -775,7 +778,7 @@ public class Tela_de_Consulta_Balance extends javax.swing.JFrame {
         if (cdg.equals("-") && ncg.equals("-") && st.equals("+")) {
             return "Alto Risco";
         }
-        return "Não Classificada";
+        return "não Classificada";
     }
 
     private void jButtonPLimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonPLimparActionPerformed
@@ -793,10 +796,10 @@ public class Tela_de_Consulta_Balance extends javax.swing.JFrame {
         String dataInicial = jFormattedTextFieldDataIni.getText();
         String dataFinal = jFormattedTextFieldDataFim.getText();
 
-        // Título padrão para o arquivo
-        String tituloPadrao = "Balanço Patrimonial";
+        // título padrão para o arquivo
+        String tituloPadrao = "balanço Patrimonial";
 
-         // Cabeçalho com as datas do período
+         // Cabeçalho com as datas do Período
         MessageFormat cabecalho = new MessageFormat(
                 tituloPadrao + " - Período: " + dataInicial + " a " + dataFinal
         );
@@ -804,7 +807,7 @@ public class Tela_de_Consulta_Balance extends javax.swing.JFrame {
         MessageFormat rodape = new MessageFormat("Página {0,number,integer}" + " - Impressão: " + infDt
         );
         
-        // Formatando o cabeçalho com o título padrão e a data/hora
+        // Formatando o Cabeçalho com o título padrão e a data/hora
         //MessageFormat cabecalho = new MessageFormat(tituloPadrao + " - " + infDt);
         //MessageFormat rodape = new MessageFormat("Página {0,number,integer}");
 

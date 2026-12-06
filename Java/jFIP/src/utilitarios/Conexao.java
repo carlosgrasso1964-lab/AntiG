@@ -45,7 +45,7 @@ public class Conexao {
     
 //    public static String tipoDeConexao = "L"; // Default para Local
 //    
-//    // Configurar o tipo de conexão baseado na escolha do usuário
+//    // Configurar o tipo de conexão baseado na escolha do usu\u00e1rio
 //    public static Connection faz_conexao() throws SQLException {
 //        Connection conectado = null;
 //        try {
@@ -67,9 +67,9 @@ public class Conexao {
 //                password = System.getenv("DB_PASSWORD");
 //            }
 //
-//            // Verifique se as variáveis de ambiente estão definidas
+//            // Verifique se as Variáveis de ambiente est\u00e3o definidas
 //            if (url == null || user == null || password == null) {
-//                throw new SQLException("Uma ou mais variáveis de ambiente estão faltando.");
+//                throw new SQLException("Uma ou mais Variáveis de ambiente est\u00e3o faltando.");
 //            }
 //
 //            Class.forName("com.mysql.cj.jdbc.Driver");

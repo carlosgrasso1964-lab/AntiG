@@ -189,9 +189,9 @@ public class ContaSaldo {
      * Para considerar limite, use getDisponivelParaPagamento().
      */
     public boolean podeCobrir(double valor) {
-            // valor pode ser negativo (pagamento) -> usar valor absoluto
-            return saldoLivreProjetado >= Math.abs(valor) - 0.01; // tolerância de centavo
-        }
+        // valor pode ser negativo (pagamento) -> usar valor absoluto
+        return saldoLivreProjetado >= Math.abs(valor) - 0.01; // tolerância de centavo
+    }
 
     /**
      * Retorna o valor disponível para pagamento (saldo livre projetado).

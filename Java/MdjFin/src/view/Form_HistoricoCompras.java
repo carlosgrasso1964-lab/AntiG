@@ -52,7 +52,7 @@ public class Form_HistoricoCompras extends javax.swing.JFrame {
      * Creates new form FormularioHistorico
      */
     private Conexao conexao;
-    private ComprasDAO comprasDAO; // Mantenha a referência do DAO
+    private ComprasDAO comprasDAO; // Mantenha a Referência do DAO
 
     public Form_HistoricoCompras() throws SQLException, ParseException {
         //super(parent, modal);
@@ -69,7 +69,7 @@ public class Form_HistoricoCompras extends javax.swing.JFrame {
         try {
             carregarCompras();
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Erro ao carregar histórico.");
+            JOptionPane.showMessageDialog(this, "Erro ao carregar Histórico.");
         }
     }
 
@@ -104,6 +104,7 @@ public class Form_HistoricoCompras extends javax.swing.JFrame {
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Histórico de Compras");
+        jLabel1.setToolTipText("");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -193,6 +194,7 @@ public class Form_HistoricoCompras extends javax.swing.JFrame {
         jScrollPane.setViewportView(tabela);
 
         btn_GerarComprasNoPeriodo.setText("Imprime Compras no Período");
+        btn_GerarComprasNoPeriodo.setToolTipText("");
         btn_GerarComprasNoPeriodo.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btn_GerarComprasNoPeriodoActionPerformed(evt);
@@ -261,7 +263,7 @@ public class Form_HistoricoCompras extends javax.swing.JFrame {
 
             if (lista.isEmpty()) {
                 JOptionPane.showMessageDialog(this,
-                        "Nenhuma compra encontrada no período informado.",
+                        "Nenhuma compra encontrada no Período informado.",
                         "Resultado", JOptionPane.INFORMATION_MESSAGE);
             } else {
                 for (Compras c : lista) {
@@ -287,13 +289,13 @@ public class Form_HistoricoCompras extends javax.swing.JFrame {
                 }
 
                 JOptionPane.showMessageDialog(this,
-                        "Pesquisa concluída!\n" + lista.size() + " compra(s) encontrada(s).\nTotal no período: " + nf.format(acumulado),
+                        "Pesquisa concluÃ­da!\n" + lista.size() + " compra(s) encontrada(s).\nTotal no Período: " + nf.format(acumulado),
                         "Sucesso!", JOptionPane.INFORMATION_MESSAGE);
             }
 
         } catch (DateTimeParseException ex) {
             JOptionPane.showMessageDialog(this,
-                    "Data inválida!\nUse o formato: dd/MM/yyyy\nExemplo: 01/10/2025",
+                    "Data Inválida\nUse o formato: dd/MM/yyyy\nExemplo: 01/10/2025",
                     "Formato Inválido", JOptionPane.WARNING_MESSAGE);
         } catch (SQLException ex) {
             ex.printStackTrace();
@@ -312,7 +314,7 @@ public class Form_HistoricoCompras extends javax.swing.JFrame {
 //
 //        Form_DetalheCompras fdc = new Form_DetalheCompras();
 //
-//        // Preenche os campos de cabeçalho
+//        // Preenche os campos de Cabeçalho
 //        fdc.txtIdCompra.setText(String.valueOf(idCompra));
 //        fdc.txtFornecedor.setText(tabela.getValueAt(tabela.getSelectedRow(), 1).toString());
 //        fdc.txtDataCompra.setText(tabela.getValueAt(tabela.getSelectedRow(), 2).toString());
@@ -323,7 +325,7 @@ public class Form_HistoricoCompras extends javax.swing.JFrame {
 //            ItensComprasDAO dao = new ItensComprasDAO();
 //            List<ItensCompras> itens = dao.listarPorCompra(idCompra);
 //
-//            // CHAMA O MÉTODO PÚBLICO ? TUDO FUNCIONA!
+//            // CHAMA O MÉTODO PàšBLICO ? TUDO FUNCIONA!
 //            //fdc.carregarItensCompra(itens);
 //
 //            fdc.setLocationRelativeTo(null);
@@ -381,11 +383,11 @@ public class Form_HistoricoCompras extends javax.swing.JFrame {
             // Cria a conexão com o banco de dados
             Connection con = new Conexao().faz_conexao();
 
-            // Recupera o histórico de compras no intervalo de datas
+            // Recupera o Histórico de compras no intervalo de datas
             ComprasDAO dao = new ComprasDAO(con);
             List<Compras> lista = dao.historicoCompras(dataInicio, dataFim);
 
-            // Atualiza a tabela com os dados do histórico
+            // Atualiza a tabela com os dados do Histórico
             DefaultTableModel modelo = (DefaultTableModel) tabela.getModel();
             modelo.setRowCount(0); // Limpa a tabela antes de preencher
 
@@ -421,12 +423,12 @@ public class Form_HistoricoCompras extends javax.swing.JFrame {
                 });
             }
 
-            // Chama o método para gerar o relatório PDF
+            // Chama o método para gerar o Relatório PDF
             String caminhoArquivo = "relatorio_compras.pdf";
             gerarRelatorioComprasPDF(lista, caminhoArquivo);
 
         } catch (SQLException e) {
-            JOptionPane.showMessageDialog(this, "Erro ao gerar o histórico de compras: " + e.getMessage());
+            JOptionPane.showMessageDialog(this, "Erro ao gerar o Histórico de compras: " + e.getMessage());
         } catch (BadElementException | IOException ex) {
             Logger.getLogger(Form_HistoricoCompras.class.getName()).log(Level.SEVERE, null, ex);
         }
@@ -442,10 +444,10 @@ public class Form_HistoricoCompras extends javax.swing.JFrame {
             fileChooser.setDialogTitle("Salvar Relatório");
             fileChooser.setCurrentDirectory(new File(desktopPath)); // Define a Área de Trabalho como diretório inicial
 
-            // Exibe a janela para o usuário escolher o local e nome do arquivo
+            // Exibe a janela para o Usuário escolher o local e nome do arquivo
             int escolha = fileChooser.showSaveDialog(null);
             if (escolha != JFileChooser.APPROVE_OPTION) {
-                return; // Sai do método se o usuário cancelar a operação
+                return; // Sai do método se o Usuário cancelar a operação
             }
 
             // Recupera o arquivo selecionado e garante a extensão .pdf
@@ -470,7 +472,7 @@ public class Form_HistoricoCompras extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(null, "Imagem não encontrada: " + e.getMessage());
             }
 
-            // Adiciona o título com o período
+            // Adiciona o título com o Período
             Font fonteTitulo = new Font(Font.FontFamily.HELVETICA, 16, Font.BOLD);
 
             // Adiciona o título
@@ -487,19 +489,19 @@ public class Form_HistoricoCompras extends javax.swing.JFrame {
             LocalDate inicioDate = LocalDate.parse(txtInicio.getText(), formatter);
             LocalDate fimDate = LocalDate.parse(txtFim.getText(), formatter);
 
-            // Adiciona o período abaixo do título
+            // Adiciona o Período abaixo do título
             Paragraph periodo = new Paragraph(
-                    "Referente ao período de: "
+                    "Referente ao Período de: "
                     + inicioDate.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + " até "
                     + fimDate.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")),
                     FontFactory.getFont(FontFactory.HELVETICA_BOLD, 12)
             );
             periodo.setAlignment(Element.ALIGN_CENTER);
-            periodo.setSpacingAfter(20f); // Espaçamento após o período
+            periodo.setSpacingAfter(20f); // espaçamento após o Período
             document.add(periodo);
 
-            // Tabela do relatório
-            PdfPTable tabela = new PdfPTable(5); // Número de colunas
+            // Tabela do Relatório
+            PdfPTable tabela = new PdfPTable(5); // número de colunas
             tabela.setWidths(new float[]{1, 3, 2, 2, 3}); // Proporções das colunas
             tabela.setWidthPercentage(100);
 
@@ -520,7 +522,7 @@ public class Form_HistoricoCompras extends javax.swing.JFrame {
             nf.setMinimumFractionDigits(2);
             nf.setMaximumFractionDigits(2);
 
-            double somaTotal = 0.0; // Variável para acumular os totais
+            double somaTotal = 0.0; // variável para acumular os totais
 
             if (listaCompras != null && !listaCompras.isEmpty()) {
                 for (Compras c : listaCompras) {
@@ -546,7 +548,7 @@ public class Form_HistoricoCompras extends javax.swing.JFrame {
                     String totalCompraFormatado = nf.format(totalCompra);
                     tabela.addCell(new PdfPCell(new Phrase(totalCompraFormatado, fonteConteudo)));
 
-                    // Adiciona observações
+                    // Adiciona Observações
                     tabela.addCell(new PdfPCell(new Phrase(c.getObservacoes(), fonteConteudo)));
                 }
 
@@ -569,9 +571,9 @@ public class Form_HistoricoCompras extends javax.swing.JFrame {
                 @Override
                 public void onEndPage(PdfWriter writer, Document document) {
                     String footerText = "Gerado em " + LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))
-                            + " - Pág. " + writer.getPageNumber();
+                            + " - PÃ¡g. " + writer.getPageNumber();
                     ColumnText.showTextAligned(writer.getDirectContent(), Element.ALIGN_RIGHT, new Phrase(footerText),
-                            document.right() - 30, document.bottom() - 10, 0); // Ajusta o rodapé à direita
+                            document.right() - 30, document.bottom() - 10, 0); // Ajusta o rodapé à  direita
                 }
             });
 
@@ -586,7 +588,7 @@ public class Form_HistoricoCompras extends javax.swing.JFrame {
             Desktop.getDesktop().open(arquivo);
 
         } catch (DocumentException | HeadlessException | FileNotFoundException e) {
-            JOptionPane.showMessageDialog(null, "Erro ao gerar o relatório: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Erro ao gerar o Relatório: " + e.getMessage());
         }
     }
 
@@ -606,7 +608,7 @@ public class Form_HistoricoCompras extends javax.swing.JFrame {
             for (Compras c : lista) {
                 acumulado += c.getTotalCompra();
 
-                // CONVERSÃO PERFEITA DE TIMESTAMP ? String dd/MM/yyyy
+                // CONVERSàƒO PERFEITA DE TIMESTAMP ? String dd/MM/yyyy
                 String dataFormatada = "Data inválida";
                 if (c.getDataCompra() != null) {
                     LocalDate data = c.getDataCompra()
@@ -629,7 +631,7 @@ public class Form_HistoricoCompras extends javax.swing.JFrame {
         } catch (SQLException ex) {
             ex.printStackTrace();
             JOptionPane.showMessageDialog(this,
-                    "Erro ao carregar histórico de compras:\n" + ex.getMessage(),
+                    "Erro ao carregar Histórico de compras:\n" + ex.getMessage(),
                     "Erro", JOptionPane.ERROR_MESSAGE);
         }
     }

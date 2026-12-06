@@ -41,7 +41,7 @@ public class Tela_ImportarSQL extends javax.swing.JFileChooser {
         File arquivo = getSelectedFile();
         if (!arquivo.exists()) {
             JOptionPane.showMessageDialog(parent,
-                "Arquivo n\u00e3o encontrado: " + arquivo.getAbsolutePath(),
+                "Arquivo não encontrado: " + arquivo.getAbsolutePath(),
                 "Erro", JOptionPane.ERROR_MESSAGE);
             return;
         }
@@ -52,17 +52,17 @@ public class Tela_ImportarSQL extends javax.swing.JFileChooser {
 
             if (statements.isEmpty()) {
                 JOptionPane.showMessageDialog(parent,
-                    "Nenhuma instru\u00e7\u00e3o SQL encontrada no arquivo.",
+                    "Nenhuma instrução SQL encontrada no arquivo.",
                     "Aviso", JOptionPane.WARNING_MESSAGE);
                 return;
             }
 
             // Show confirmation
             int confirmacao = JOptionPane.showConfirmDialog(parent,
-                "Encontradas " + statements.size() + " instru\u00e7\u00e3o(\u00f5es) SQL.\n"
+                "Encontradas " + statements.size() + " instrução(ões) SQL.\n"
                 + "Deseja importar para o banco de dados?\n\n"
                 + "Arquivo: " + arquivo.getName(),
-                "Confirmar Importa\u00e7\u00e3o",
+                "Confirmar importação",
                 JOptionPane.YES_NO_OPTION,
                 JOptionPane.QUESTION_MESSAGE);
 
@@ -99,7 +99,7 @@ public class Tela_ImportarSQL extends javax.swing.JFileChooser {
                 }
 
                 // Show results
-                String mensagem = "Importa\u00e7\u00e3o conclu\u00edda!\n\n"
+                String mensagem = "importação concluída!\n\n"
                     + "? Inseridos: " + inseridos;
 
                 if (erros > 0) {
@@ -109,7 +109,7 @@ public class Tela_ImportarSQL extends javax.swing.JFileChooser {
 
                 JOptionPane.showMessageDialog(parent,
                     mensagem,
-                    erros > 0 ? "Importa\u00e7\u00e3o com Erros" : "Sucesso",
+                    erros > 0 ? "importação com Erros" : "Sucesso",
                     erros > 0 ? JOptionPane.WARNING_MESSAGE : JOptionPane.INFORMATION_MESSAGE);
 
             } catch (Exception e) {

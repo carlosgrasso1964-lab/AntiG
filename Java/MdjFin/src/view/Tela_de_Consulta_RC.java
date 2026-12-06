@@ -149,6 +149,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
                 "Contas", "janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro", "Total"
             }
         ));
+        jTablePesquisa.setToolTipText("");
         jTablePesquisa.setSelectionBackground(new java.awt.Color(255, 255, 204));
         jTablePesquisa.setSelectionForeground(new java.awt.Color(51, 51, 51));
         jScrollPane1.setViewportView(jTablePesquisa);
@@ -372,7 +373,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
 
     private void jButtonPesquisarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonPesquisarActionPerformed
 
-        // === VALIDAÇÃO DOS CAMPOS DE DATA ===
+        // === VALIDAà‡àƒO DOS CAMPOS DE DATA ===
         if (jFormattedTextFieldDataIni.getText().trim().length() == 4) {
             JOptionPane.showMessageDialog(null, "Atenção! Favor preencher o campo de data inicial.");
             return;
@@ -428,7 +429,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
             cal.add(Calendar.DAY_OF_MONTH, -1);
             String dataDiaAnterior = formatoSaida.format(cal.getTime());
 
-            // Variáveis que vão receber os saldos transportados
+            // variáveis que vão receber os saldos transportados
             double saldoCaixaBancoAnterior = 0.0;     // Saldo LIMPO (sem empréstimo)
             double saldoEmprestimoAnterior = 0.0;     // Passivo de empréstimo (negativo)
 
@@ -468,7 +469,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
                 }
 
             } else {
-                // === PERÍODO ATUAL OU FUTURO: projeção confirmada + empréstimos até o dia anterior ===
+                // === PERÍODO ATUAL OU FUTURO: Projeção confirmada + empréstimos até o dia anterior ===
 
                 // C1 - Saldo efetivo consolidado (caixa/banco + parcelas recebidas)
                 String sqlC1 = "SELECT COALESCE(SUM(Valor), 0) AS saldo "
@@ -478,7 +479,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
                         + "  AND dtApr IS NOT NULL AND TRIM(COALESCE(dtApr,'')) <> '' "
                         + "  AND recurso NOT IN ('0079','0022');";
 
-                // C2 - Projeções confirmadas (Prev='V') com vencimento até dia anterior
+                // C2 - ProjeÃ§àµes confirmadas (Prev='V') com vencimento até dia anterior
                 String sqlC2 = "SELECT COALESCE(SUM(Valor), 0) AS saldo "
                         + "FROM tbmovimento "
                         + "WHERE vrecurso IN ('1.002.001','2.001.002','2.001.003') "
@@ -529,7 +530,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
             saldoInicialPeriodo = saldoCaixaBancoAnterior;     // Saldo LIMPO
             saldoInicialEmprestimo = saldoEmprestimoAnterior;     // Saldo de empréstimo (geralmente negativo)
 
-            // Atualiza também o transporte (caso esteja abrindo o mesmo período novamente)
+            // Atualiza também o transporte (caso esteja abrindo o mesmo Período novamente)
             // === 2. CONSULTA PRINCIPAL (CONTAS) ===
             String sql = "SELECT nome_C AS Contas, "
                     + "SUM(CASE WHEN MONTH(dtVcto) = '01' THEN Valor ELSE 0 END) AS janeiro, "
@@ -699,7 +700,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
 
             // === CÁLCULO ACUMULATIVO ===
             // A base de cálculo para o Saldo de Caixa/Banco (Limpo) e o Saldo de Empréstimo (Passivo)
-            // foram carregadas no bloco anterior (período contínuo/futuro) através das variáveis de transporte.
+            // foram carregadas no bloco anterior (Período contÃ­nuo/futuro) através das variáveis de transporte.
             int mesFim = Integer.parseInt(dataFimFormatada.substring(5, 7));
             int mesInicio = Integer.parseInt(dataIniFormatada.substring(5, 7));
 
@@ -709,7 +710,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
             double[] saldoAcumuladoEmprestimo = new double[12];
             double totalResultadoFinal = 0;
             // Define o passivo inicial de empréstimo (Ex: -600.00)
-            // Este é o valor vindo do período anterior, que será usado UMA VEZ no primeiro mês.
+            // Este é o valor vindo do Período anterior, que será usado UMA VEZ no primeiro mês.
             double saldoBaseEmprestimo = saldoInicialEmprestimo; // ? Usa o Saldo de Empréstimo Transportado
 
             double[] saldosIniciais = new double[12];
@@ -725,7 +726,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
                     // CALCULA SALDO CAIXA/BANCO (Limpo)
                     saldosIniciais[i] = (mesAtual == mesInicio) ? saldoInicialCaixaBanco : saldosFinais[i - 1]; // Inicia com R$ 233,40
 
-                    double resultadoMes = totaisReceitas[i] + totaisDespesas[i]; // Fluxo de Caixa Mês
+                    double resultadoMes = totaisReceitas[i] + totaisDespesas[i]; // Fluxo de Caixa mês
                     saldosFinais[i] = saldosIniciais[i] + resultadoMes; // SOMA APENAS COM RESULTADO DE CAIXA/BANCO
 
                     // ?? CÁLCULO DO SALDO DE EMPRÉSTIMO ACUMULADO
@@ -740,7 +741,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
                     }
 
                     // FIM DOS CÁLCULOS
-                    saldoFinalMensal[i] = saldosFinais[i]; // Mantém o Saldo de Caixa/Banco
+                    saldoFinalMensal[i] = saldosFinais[i]; // mantém o Saldo de Caixa/Banco
 
                 } else {
                     saldosIniciais[i] = saldosFinais[i] = 0.0;
@@ -775,7 +776,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
             Object[] linhaSaldoAnt = new Object[14];
             linhaSaldoAnt[0] = "Saldo Anterior(Cx/Bcos/Poup)S/Empr.";
 
-            double saldoAnteriorTotal = saldoInicialPeriodo; // + saldoInicialEmprestimo; // ? soma limpo + dívida
+            double saldoAnteriorTotal = saldoInicialPeriodo; // + saldoInicialEmprestimo; // ? soma limpo + dÃ­vida
 
             for (int i = 0; i < 12; i++) {
                 int mesAtual = i + 1;
@@ -783,7 +784,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
                     if (mesAtual == mesInicio) {
                         linhaSaldoAnt[i + 1] = dfCurrency.format(saldoAnteriorTotal);
                     } else {
-                        // Mostra o acumulado até o mês anterior (limpo + dívida)
+                        // Mostra o acumulado até o mês anterior (limpo + dÃ­vida)
                         linhaSaldoAnt[i + 1] = dfCurrency.format(saldosFinais[i - 1] + saldoAcumuladoEmprestimo[i - 1]);
 
                     }
@@ -927,7 +928,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
             Object[] linhaSaldoFinal = new Object[14];
             // ATENÇÃO: Mudando o nome da linha para refletir a variável 'saldosFinais' (sem empréstimo)
             linhaSaldoFinal[0] = "Saldo Final (Cx/Bcos/Poup)S/Empréstimos";
-            double saldoFinalTotalComEmprestimo = 0.0; // Variável para guardar o saldo TOTAL do último mês
+            double saldoFinalTotalComEmprestimo = 0.0; // variável para guardar o saldo TOTAL do último mês
 
             for (int i = 0; i < 12; i++) {
                 int mesAtual = i + 1;
@@ -936,12 +937,12 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
                     // 1. Linha do Saldo Limpo (Caixa/Banco)
                     linhaSaldoFinal[i + 1] = dfCurrency.format(saldosFinais[i]); // ? Usa o array de Saldo Limpo
 
-                    // 2. Cálculo do Saldo TOTAL (Caixa/Banco Limpo + Empréstimo Acumulado)
+                    // 2. cálculo do Saldo TOTAL (Caixa/Banco Limpo + Empréstimo Acumulado)
                     // O saldo final total de cada mês é a soma dos dois acumulados:
                     //saldoFinalTotalComEmprestimo = saldosFinais[i] + saldoAcumuladoEmprestimo[i];
                     // 3. TRANSPORTE: O valor FINAL que será transportado é o TOTAL (com empréstimo)
                     // Isso deve ser feito APENAS para o último mês do loop, mas vamos calcular 
-                    // em cada iteração e o último valor prevalecerá.
+                    // em cada iteração e o último valor prevalecerÃ¡.
                     //pegaSaldoFinal = saldoFinalTotalComEmprestimo;
                     //saldoTransportado = pegaSaldoFinal;
                 } else {
@@ -949,11 +950,11 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
                 }
             }
 
-            // O total é o Saldo Final Total LIMPO do último mês do período calculado
+            // O total é o Saldo Final Total LIMPO do último mês do Período calculado
             linhaSaldoFinal[13] = dfCurrency.format(saldosFinais[mesFim - 1]);
             modelo.addRow(linhaSaldoFinal);
 
-            // === SALDO TOTAL DISPONÍVEL (com efeito dos empréstimos) ===
+            // === SALDO TOTAL DISPONàVEL (com efeito dos empréstimos) ===
             Object[] linhaSaldoTotal = new Object[14];
             linhaSaldoTotal[0] = "Saldo Total Disponível(C/Empréstimos)";
 
@@ -969,12 +970,12 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
             linhaSaldoTotal[13] = dfCurrency.format(saldosFinais[mesFim - 1] + saldoAcumuladoEmprestimo[mesFim - 1]);
             modelo.addRow(linhaSaldoTotal);
 
-            // TRANSPORTE CORRETO PARA O PRÓXIMO PERÍODO
+            // TRANSPORTE CORRETO PARA O PRà“XIMO PERÍODO
             double saldoTotalFinal = saldosFinais[mesFim - 1] + saldoAcumuladoEmprestimo[mesFim - 1];
 
             // === TRANSPORTE CORRETO (APENAS O SALDO PRÓPRIO) ===
-            saldoTransportado = saldosFinais[mesFim - 1];                    // ? 233,40  (só o que é realmente seu)
-            saldoTransportadoEmprestimo = saldoAcumuladoEmprestimo[mesFim - 1]; // ? ?600,00 (só para mostrar na tela)
+            saldoTransportado = saldosFinais[mesFim - 1];                    // ? 233,40  (Só o que é realmente seu)
+            saldoTransportadoEmprestimo = saldoAcumuladoEmprestimo[mesFim - 1]; // ? ?600,00 (Só para mostrar na tela)
 
             // === CORES NA TABELA ===
             ColorearTabla colorearTabla = new ColorearTabla();
@@ -1046,12 +1047,12 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
         symbols.setGroupingSeparator('.');
         DecimalFormat dfCurrency = new DecimalFormat("#,##0.00", symbols);
 
-        double valorExibir = (valor <= 0) ? valor : -valor;  // força negativo
+        double valorExibir = (valor <= 0) ? valor : -valor;  // Força negativo
 
         String formatado = dfCurrency.format(valorExibir);
         // Se quiser em vermelho (funciona com JTable + HTML)
         //return "<html><font color=" + (valorExibir < 0 ? "red" : "green") + ">" + formatado + "</font></html>";
-        // Ou sem cor (só negativo):
+        // Ou sem cor (Só negativo):
         return dfCurrency.format(valorExibir);
     }
     
@@ -1068,7 +1069,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
         DecimalFormat dfCurrency = new DecimalFormat("#,##0.00", symbols);
         DecimalFormat dfNumero = new DecimalFormat("#,##0.00", br);
         double valorExibir = inverterSinal ? -valor : valor;
-        return dfNumero.format(valorExibir);  // ? só retorna " -1.300,00 " ou " 700,00 "
+        return dfNumero.format(valorExibir);  // ? Só retorna " -1.300,00 " ou " 700,00 "
     }
     
     private void jButtonPLimparActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonPLimparActionPerformed
@@ -1089,7 +1090,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
         PrintRequestAttributeSet set = new HashPrintRequestAttributeSet();
         set.add(OrientationRequested.LANDSCAPE);
         
-        // Cabeçalho com as datas do período
+        // Cabeçalho com as datas do Período
         MessageFormat cabecalho = new MessageFormat(
                 "Referência Cruzada - Período: " + dataInicial + " a " + dataFinal
         );
@@ -1119,7 +1120,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
             if (temDados) {
                 XYLineChart graf = new XYLineChart(receitasMensais, despesasMensais, resultadosMensais);
             } else {
-                JOptionPane.showMessageDialog(this, "Não há dados para exibir no gráfico.");
+                JOptionPane.showMessageDialog(this, "não há dados para exibir no gráfico.");
             }
         } catch (Exception ex) {
             Logger.getLogger(Tela_de_Consulta_RC.class.getName()).log(Level.SEVERE, null, ex);
@@ -1176,13 +1177,13 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
 
         // 2. Agora, vamos salvar os dados na tb_plano_diretor
         double inflacao = Double.parseDouble(inflacaoStr.replace(",", "."));
-        // Usa o ano da data inicial do filtro (perÃ­odo de vencimentos), nÃ£o o ano corrente do sistema
+        // Usa o ano da data inicial do filtro (período de vencimentos), Não o ano corrente do sistema
         java.text.SimpleDateFormat formatoEntrada = new java.text.SimpleDateFormat("dd/MM/yyyy");
         java.util.Date dataIni;
         try {
             dataIni = formatoEntrada.parse(jFormattedTextFieldDataIni.getText().trim());
         } catch (java.text.ParseException e) {
-            JOptionPane.showMessageDialog(this, "Data inicial invÃ¡lida: " + e.getMessage());
+            JOptionPane.showMessageDialog(this, "Data inicial inválida: " + e.getMessage());
             return;
         }
         java.util.Calendar cal = java.util.Calendar.getInstance();
@@ -1245,7 +1246,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
                 }
 
                 pst.executeBatch();
-                JOptionPane.showMessageDialog(null, "Snapshot salvo com sucesso para análise da Lia!");
+                JOptionPane.showMessageDialog(null, "Snapshot salvo com sucesso para Análise da Lia!");
 
             } catch (Exception e) {
                 e.printStackTrace(); // Mostra o erro detalhado no console do NetBeans
@@ -1253,12 +1254,12 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
             }
 
             pst.executeBatch(); // Executa tudo de uma vez
-            JOptionPane.showMessageDialog(null, "Snapshot salvo com sucesso no banco de dados para análise da Lia!");
+            JOptionPane.showMessageDialog(null, "Snapshot salvo com sucesso no banco de dados para Análise da Lia!");
 
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, "Erro ao salvar snapshot no banco: " + e.getMessage());
         } finally {
-            // Fechar conexões (ajuste conforme seus métodos de fechar)
+            // Fechar conexàµes (ajuste conforme seus métodos de fechar)
             try {
                 if (conn != null) {
                     conn.close();
@@ -1432,13 +1433,9 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanelStatus;
     private javax.swing.JPanel jPanelStatus2;
-    private javax.swing.JRadioButton jRadioButtonConf;
     private javax.swing.JRadioButton jRadioButtonConf2;
-    private javax.swing.JRadioButton jRadioButtonPrev;
     private javax.swing.JRadioButton jRadioButtonPrev2;
-    private javax.swing.JRadioButton jRadioButtonTodos;
     private javax.swing.JRadioButton jRadioButtonTodos2;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTablePesquisa;
@@ -1452,7 +1449,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
         double[] resultadosMensais;
 
         public XYLineChart(double[] receitasMensais, double[] despesasMensais, double[] resultadosMensais) throws ParseException, SQLException {
-            super("Gráfico de Resultados");
+            super("gráfico de Resultados");
             setSize(800, 600);
             setLayout(null);
             setResizable(false);
@@ -1482,7 +1479,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
             // Suponha que os meses sejam representados por números inteiros de 1 a 12
             for (int i = 0; i < 12; i++) {
                 int mes = i + 1; // Adicionando 1 para representar os meses de 1 a 12
-                // Adicionar o ponto (mês, valor formatado da receita) à série
+                // Adicionar o ponto (mês, valor formatado da receita) à  série
                 seriesReceitas.add(mes, receitasMensais[i]);
                 seriesDespesas.add(mes, despesasMensais[i] * -1);
                 seriesResultados.add(mes, resultadosMensais[i]);

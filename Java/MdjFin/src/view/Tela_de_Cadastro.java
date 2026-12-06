@@ -350,7 +350,7 @@ public class Tela_de_Cadastro extends javax.swing.JFrame {
 
     private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
         if (tfId.getText().equals("")) {
-            JOptionPane.showMessageDialog(null, "Informe o registro(id) à ser excluído.");
+            JOptionPane.showMessageDialog(null, "Informe o registro(id) à ser excluído.");
         } else {
             try {
                 Connection con = Conexao.faz_conexao();

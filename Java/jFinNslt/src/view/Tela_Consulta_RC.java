@@ -525,11 +525,19 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
             if (periodoNoPassado) {
 
                 // === PERÍODO NO PASSADO: usa apenas movimentos efetivados (dtApr não nulo) ===
+//                String sqlSaldoCaixa
+//                        = "SELECT COALESCE(SUM(Valor), 0) AS saldo "
+//                        + "FROM tbmovimento "
+//                        + "WHERE dtlancto <= ? "
+//                        + "  AND vrecurso IN ('1.001.001', '1.001.002', '1.003.001') "
+//                        + "  AND recurso NOT IN ('0079', '0022') "
+//                        + "  AND dtApr IS NOT NULL AND TRIM(COALESCE(dtApr,'')) <> '';";
+
                 String sqlSaldoCaixa
                         = "SELECT COALESCE(SUM(Valor), 0) AS saldo "
                         + "FROM tbmovimento "
                         + "WHERE dtlancto <= ? "
-                        + "  AND vrecurso IN ('1.001.001', '1.001.002', '1.003.001') "
+                        + "  AND vrecurso > '1.001.000' AND vrecurso < '1.004.000' "
                         + "  AND recurso NOT IN ('0079', '0022') "
                         + "  AND dtApr IS NOT NULL AND TRIM(COALESCE(dtApr,'')) <> '';";
 
@@ -570,12 +578,20 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
                 // === PERÍODO ATUAL OU FUTURO: projeção confirmada + empréstimos até o dia anterior ===
                 // C1 - Saldo efetivo consolidado (caixa/banco + parcelas recebidas)
+//                String sqlC1 = "SELECT COALESCE(SUM(Valor), 0) AS saldo "
+//                        + "FROM tbmovimento "
+//                        //+ "WHERE vrecurso IN ('1.001.001','1.001.002','1.003.001','2.001.004') "
+//                        + "WHERE vrecurso IN ('1.001.001','1.001.002','1.003.001', '1.003.003', '1.003.004', '1.003.005', '1.003.006', '1.003.007', '1.003.008', '1.003.009', '2.001.004') "
+//                        + "  AND dtlancto <= ? "
+//                        + "  AND dtApr IS NOT NULL AND TRIM(COALESCE(dtApr,'')) <> '' "
+//                        + "  AND recurso NOT IN ('0079','0022');";
                 String sqlC1 = "SELECT COALESCE(SUM(Valor), 0) AS saldo "
                         + "FROM tbmovimento "
-                        + "WHERE vrecurso IN ('1.001.001','1.001.002','1.003.001','2.001.004') "
+                        + "WHERE (vrecurso IN ('1.001.001', '1.001.002', '1.003.001', '2.001.004') "
+                        + "       OR vrecurso BETWEEN '1.003.003' AND '1.003.009') "
                         + "  AND dtlancto <= ? "
-                        + "  AND dtApr IS NOT NULL AND TRIM(COALESCE(dtApr,'')) <> '' "
-                        + "  AND recurso NOT IN ('0079','0022');";
+                        + "  AND dtApr IS NOT NULL AND TRIM(COALESCE(dtApr, '')) <> '' "
+                        + "  AND recurso NOT IN ('0079', '0022');";
 
                 // C2 - Projeções confirmadas (Prev='V') com vencimento até dia anterior
                 String sqlC2 = "SELECT COALESCE(SUM(Valor), 0) AS saldo "
@@ -1546,19 +1562,19 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
         gerarPDFSnapshot(inflacaoStr);
 
         // 2. Agora, vamos salvar os dados na tb_plano_diretor
-                double inflacao = Double.parseDouble(inflacaoStr.replace(",", "."));
-                // Usa o ano da data inicial do filtro (perÃ­odo de vencimentos), não o ano corrente do sistema
-                java.text.SimpleDateFormat formatoEntrada = new java.text.SimpleDateFormat("dd/MM/yyyy");
-                java.util.Date dataIni;
-                try {
-                    dataIni = formatoEntrada.parse(jFormattedTextFieldDataIni.getText().trim());
-                } catch (java.text.ParseException e) {
-                    JOptionPane.showMessageDialog(this, "Data inicial invÃ¡lida: " + e.getMessage());
-                    return;
-                }
-                java.util.Calendar cal = java.util.Calendar.getInstance();
-                cal.setTime(dataIni);
-                int anoAtual = cal.get(java.util.Calendar.YEAR);
+        double inflacao = Double.parseDouble(inflacaoStr.replace(",", "."));
+        // Usa o ano da data inicial do filtro (perÃ­odo de vencimentos), não o ano corrente do sistema
+        java.text.SimpleDateFormat formatoEntrada = new java.text.SimpleDateFormat("dd/MM/yyyy");
+        java.util.Date dataIni;
+        try {
+            dataIni = formatoEntrada.parse(jFormattedTextFieldDataIni.getText().trim());
+        } catch (java.text.ParseException e) {
+            JOptionPane.showMessageDialog(this, "Data inicial invÃ¡lida: " + e.getMessage());
+            return;
+        }
+        java.util.Calendar cal = java.util.Calendar.getInstance();
+        cal.setTime(dataIni);
+        int anoAtual = cal.get(java.util.Calendar.YEAR);
 
         Connection conn = null;
         PreparedStatement pst = null;

@@ -90,7 +90,7 @@ public class ItensComprasDAO {
         }
     }
 
-    // ==================== (BÔNUS) CALCULAR TOTAL DA COMPRA ====================
+    // ==================== (Bà”NUS) CALCULAR TOTAL DA COMPRA ====================
     public double calcularTotalCompra(int compraId) throws SQLException {
         String sql = "SELECT COALESCE(SUM(subtotal), 0) AS total FROM tb_itenscompras WHERE compra_id = ?";
 

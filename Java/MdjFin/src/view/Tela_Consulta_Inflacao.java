@@ -86,9 +86,11 @@ public class Tela_Consulta_Inflacao extends javax.swing.JFrame {
         jLabelTitulo.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         jLabelTitulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabelTitulo.setText("CONSULTA - INFLAÇÃO NO PERÍODO");
+        jLabelTitulo.setToolTipText("");
 
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel2.setText("   PERÍODO DE PESQUISA - de :  ");
+        jLabel2.setToolTipText("");
         jLabel2.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
 
         try {
@@ -103,6 +105,7 @@ public class Tela_Consulta_Inflacao extends javax.swing.JFrame {
         });
 
         jLabel3.setText("até");
+        jLabel3.setToolTipText("");
 
         try {
             jFormattedTextFieldDataFim.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("##/##/####")));
@@ -126,6 +129,7 @@ public class Tela_Consulta_Inflacao extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
+        tabelaInflacao.setToolTipText("");
         tabelaInflacao.setSelectionBackground(new java.awt.Color(255, 255, 204));
         tabelaInflacao.setSelectionForeground(new java.awt.Color(51, 51, 51));
         jScrollPane1.setViewportView(tabelaInflacao);
@@ -133,6 +137,7 @@ public class Tela_Consulta_Inflacao extends javax.swing.JFrame {
         rbCaixa.setText("Regime de Caixa");
 
         rbCompetencia.setText("Regime de Competência");
+        rbCompetencia.setToolTipText("");
 
         rbVcto.setText("Vencimento");
 
@@ -211,7 +216,8 @@ public class Tela_Consulta_Inflacao extends javax.swing.JFrame {
             }
         });
 
-        jButtonGrafico.setText("Gráfico Inflação");
+        jButtonGrafico.setText("Gráf. Inflação");
+        jButtonGrafico.setToolTipText("");
         jButtonGrafico.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButtonGrafico.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -326,7 +332,7 @@ public class Tela_Consulta_Inflacao extends javax.swing.JFrame {
             return;
         }
 
-        // Calcular período anterior: MESMO PERÍODO DO ANO ANTERIOR (subtrai 1 ano)
+        // Calcular Período anterior: MESMO PERÍODO DO ANO ANTERIOR (subtrai 1 ano)
         java.time.LocalDate dataIniAtual = data_i_atual.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
         java.time.LocalDate dataFimAtual = data_f_atual.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
 
@@ -444,7 +450,7 @@ public class Tela_Consulta_Inflacao extends javax.swing.JFrame {
 
             DefaultTableModel modelo = new DefaultTableModel(
                     new Object[]{"CATEGORIA", "GRUPO", "GASTO ANTERIOR", "GASTO ATUAL",
-                        "PESO (%)", "VARIAÇÃO (%)", "CONTRIBUIÇÃO (%)"},
+                        "PESO (%)", "VARIAà‡àƒO (%)", "CONTRIBUIà‡àƒO (%)"},
                     0
             );
             tabelaInflacao.setModel(modelo);
@@ -472,7 +478,7 @@ public class Tela_Consulta_Inflacao extends javax.swing.JFrame {
             // Adicionar linha de resumo
             modelo.addRow(new Object[]{"", "", "", "", "", "", ""});
             modelo.addRow(new Object[]{"", "", "", "", "",
-                "INFLAÇÃO:", dp.format(inflacaoTotal) + "%"});
+                "INFLAà‡àƒO:", dp.format(inflacaoTotal) + "%"});
 
             // Configurar largura das colunas
             tabelaInflacao.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
@@ -481,11 +487,11 @@ public class Tela_Consulta_Inflacao extends javax.swing.JFrame {
             tabelaInflacao.getColumn("GASTO ANTERIOR").setPreferredWidth(130);
             tabelaInflacao.getColumn("GASTO ATUAL").setPreferredWidth(130);
             tabelaInflacao.getColumn("PESO (%)").setPreferredWidth(80);
-            tabelaInflacao.getColumn("VARIAÇÃO (%)").setPreferredWidth(100);
-            tabelaInflacao.getColumn("CONTRIBUIÇÃO (%)").setPreferredWidth(130);
+            tabelaInflacao.getColumn("VARIAà‡àƒO (%)").setPreferredWidth(100);
+            tabelaInflacao.getColumn("CONTRIBUIà‡àƒO (%)").setPreferredWidth(130);
 
             JOptionPane.showMessageDialog(null,
-                    "Sua inflação pessoal no período foi de: " + dp.format(inflacaoTotal) + "%\n\n"
+                    "Sua inflação pessoal no Período foi de: " + dp.format(inflacaoTotal) + "%\n\n"
                     + "Período atual: " + dataTextoi + " a " + dataTextof + "\n"
                     + "Período anterior (ano passado): "
                     + formato_data.format(java.util.Date.from(dataIniAnterior.atStartOfDay(ZoneId.systemDefault()).toInstant()))
@@ -526,7 +532,7 @@ public class Tela_Consulta_Inflacao extends javax.swing.JFrame {
         PrintRequestAttributeSet set = new HashPrintRequestAttributeSet();
         set.add(OrientationRequested.LANDSCAPE);
 
-        // Cabeçalho com as datas do período
+        // Cabeçalho com as datas do Período
         MessageFormat cabecalho = new MessageFormat(
                 "Inflação Pessoal - Período: " + dataInicial + " a " + dataFinal
         );
@@ -605,7 +611,7 @@ public class Tela_Consulta_Inflacao extends javax.swing.JFrame {
         JFreeChart chart;
 
         public BarChartInflacao() throws ParseException {
-            super("Gráfico de Inflação Pessoal - Comparativo por Categoria");
+            super("gráfico de Inflação Pessoal - Comparativo por Categoria");
             setSize(1200, 800);
             setLayout(null);
             setResizable(false);
@@ -624,7 +630,7 @@ public class Tela_Consulta_Inflacao extends javax.swing.JFrame {
             // Dataset para barras agrupadas
             DefaultCategoryDataset dataset = new DefaultCategoryDataset();
 
-            // Pegar apenas as top 15 categorias com maior contribuição absoluta
+            // Pegar apenas as top 15 categorias com maior contribuiÃ§Ã£o absoluta
             ArrayList<String> categorias = new ArrayList<>();
             ArrayList<Double> gastosAnteriores = new ArrayList<>();
             ArrayList<Double> gastosAtuais = new ArrayList<>();
@@ -636,7 +642,7 @@ public class Tela_Consulta_Inflacao extends javax.swing.JFrame {
                 Object catObj = tabelaInflacao.getValueAt(i, 0); // Categoria
                 Object gastoAntObj = tabelaInflacao.getValueAt(i, 2); // Gasto Anterior
                 Object gastoAtualObj = tabelaInflacao.getValueAt(i, 3); // Gasto Atual
-                Object contribObj = tabelaInflacao.getValueAt(i, 6); // Contribuição
+                Object contribObj = tabelaInflacao.getValueAt(i, 6); // ContribuiÃ§Ã£o
 
                 // Parar quando chegar nas linhas vazias/resumo
                 if (catObj == null || catObj.toString().trim().isEmpty()) {
@@ -653,19 +659,19 @@ public class Tela_Consulta_Inflacao extends javax.swing.JFrame {
                     gastosAnteriores.add(df.parse(gastoAntStr).doubleValue());
                     gastosAtuais.add(df.parse(gastoAtualStr).doubleValue());
 
-                    // Pegar contribuição em valor absoluto para ordenar
+                    // Pegar contribuiÃ§Ã£o em valor absoluto para ordenar
                     double contrib = Math.abs(df.parse(contribStr).doubleValue());
                     contribuicoes.add(contrib);
                 }
             }
 
-            // Ordenar por contribuição (pegar as 15 mais relevantes)
+            // Ordenar por contribuiÃ§Ã£o (pegar as 15 mais relevantes)
             ArrayList<Integer> indices = new ArrayList<>();
             for (int i = 0; i < contribuicoes.size(); i++) {
                 indices.add(i);
             }
 
-            // Ordenar índices por contribuição decrescente
+            // Ordenar Ã­ndices por contribuiÃ§Ã£o decrescente
             indices.sort((i1, i2) -> Double.compare(contribuicoes.get(i2), contribuicoes.get(i1)));
 
             // Pegar apenas top 15 (ou menos se não houver 15)
@@ -686,7 +692,7 @@ public class Tela_Consulta_Inflacao extends javax.swing.JFrame {
 
             // Criar gráfico de barras
             chart = ChartFactory.createBarChart(
-                    "Comparativo de Gastos - Top 15 Categorias", // Título
+                    "Comparativo de Gastos - Top 15 Categorias", // título
                     "Categorias", // Eixo X
                     "Valor (R$)", // Eixo Y
                     dataset, // Dados
@@ -708,8 +714,8 @@ public class Tela_Consulta_Inflacao extends javax.swing.JFrame {
 
             // Cores das barras
             BarRenderer renderer = (BarRenderer) plot.getRenderer();
-            renderer.setSeriesPaint(0, new Color(70, 130, 180)); // Azul para período anterior
-            renderer.setSeriesPaint(1, new Color(220, 20, 60)); // Vermelho para período atual
+            renderer.setSeriesPaint(0, new Color(70, 130, 180)); // Azul para Período anterior
+            renderer.setSeriesPaint(1, new Color(220, 20, 60)); // Vermelho para Período atual
 
             // Rotacionar labels do eixo X para caber melhor
             CategoryAxis domainAxis = plot.getDomainAxis();

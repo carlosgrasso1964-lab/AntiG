@@ -84,6 +84,7 @@
             </Property>
             <Property name="horizontalAlignment" type="int" value="0"/>
             <Property name="text" type="java.lang.String" value="Hist&#xf3;rico de Compras"/>
+            <Property name="toolTipText" type="java.lang.String" value=""/>
           </Properties>
         </Component>
       </SubComponents>
@@ -224,6 +225,7 @@
     <Component class="javax.swing.JButton" name="btn_GerarComprasNoPeriodo">
       <Properties>
         <Property name="text" type="java.lang.String" value="Imprime Compras no Per&#xed;odo"/>
+        <Property name="toolTipText" type="java.lang.String" value=""/>
       </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btn_GerarComprasNoPeriodoActionPerformed"/>

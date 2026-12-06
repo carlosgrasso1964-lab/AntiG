@@ -80,6 +80,7 @@ public class Form_TotalDoDiaCompras extends javax.swing.JDialog {
         );
 
         jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder("Posição do dia"));
+        jPanel2.setName(""); // NOI18N
 
         jLabel2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel2.setText("Data");
@@ -177,7 +178,7 @@ public class Form_TotalDoDiaCompras extends javax.swing.JDialog {
 
         } catch (DateTimeParseException ex) {
             JOptionPane.showMessageDialog(this,
-                "Data inválida!\nUse o formato: dd/MM/yyyy\nExemplo: 20/11/2025",
+                "Data Inválida\nUse o formato: dd/MM/yyyy\nExemplo: 20/11/2025",
                 "Formato Inválido", JOptionPane.WARNING_MESSAGE);
             txtData.requestFocus();
             txtData.selectAll();

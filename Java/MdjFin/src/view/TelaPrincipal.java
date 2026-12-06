@@ -47,12 +47,12 @@ public class TelaPrincipal extends JFrame {
 
         initComponents();
 
-        // Configura lblfondo como fundo (sem ícone fixo!)
+        // Configura lblfondo como fundo (sem àƒÃ‚Â­cone fixo!)
         lblfondo.setHorizontalAlignment(JLabel.CENTER);
         lblfondo.setVerticalAlignment(JLabel.CENTER);
         lblfondo.setOpaque(false);  // permite ver os componentes por cima
 
-        // Adiciona como fundo (índice 0)
+        // Adiciona como fundo (àƒÃ‚Â­ndice 0)
         getContentPane().add(lblfondo, 0);
 
         // Recupera do banco e aplica
@@ -72,7 +72,7 @@ public class TelaPrincipal extends JFrame {
 
         setVisible(true);
 
-        // ? Aqui: agenda a primeira atualização DEPOIS da tela aparecer
+        // ? Aqui: agenda a primeira atualizaàƒÃ‚Â§àƒÃ‚Â£o DEPOIS da tela aparecer
         SwingUtilities.invokeLater(() -> {
             atualizarImagemDeFundo();
         });
@@ -107,7 +107,7 @@ public class TelaPrincipal extends JFrame {
         }
     }
 
-    // Método chamado pela ConfTelaPrincipal após copiar nova imagem
+    // MàƒÃ‚Â©todo chamado pela ConfTelaPrincipal apàƒÃ‚Â³s copiar nova imagem
     public void definirTelaPrincipal(String caminhoSelecionado, String destinoPath) {
         try {
             // Copia para o caminho fixo que usamos sempre
@@ -174,7 +174,6 @@ public class TelaPrincipal extends JFrame {
         jMenuManutencao = new javax.swing.JMenu();
         jMenuItemBackups = new javax.swing.JMenuItem();
         jMenuItemConfTela = new javax.swing.JMenuItem();
-        jMenuItemImportarSQL = new javax.swing.JMenuItem();
         jMenu2 = new javax.swing.JMenu();
         jMenuPCadastros = new javax.swing.JMenu();
         jMenuItemProjetos = new javax.swing.JMenuItem();
@@ -420,7 +419,7 @@ public class TelaPrincipal extends JFrame {
         jMenuConsultas.add(jMenuItemRD);
 
         jMenuItemRC.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jMenuItemRC.setText("Referência Cruzada");
+        jMenuItemRC.setText("Referência Cruzada\n");
         jMenuItemRC.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jMenuItemRCActionPerformed(evt);
@@ -519,15 +518,6 @@ public class TelaPrincipal extends JFrame {
         });
         jMenuManutencao.add(jMenuItemConfTela);
 
-        jMenuItemImportarSQL.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jMenuItemImportarSQL.setText("Importar SQL (FinAS)");
-        jMenuItemImportarSQL.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jMenuItemImportarSQLActionPerformed(evt);
-            }
-        });
-        jMenuManutencao.add(jMenuItemImportarSQL);
-
         jMenuBar1.add(jMenuManutencao);
 
         jMenu2.setText("Projetos");
@@ -537,7 +527,7 @@ public class TelaPrincipal extends JFrame {
         jMenuPCadastros.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
 
         jMenuItemProjetos.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jMenuItemProjetos.setText("Formulário Projetos");
+        jMenuItemProjetos.setText("Formulários Projetos");
         jMenuItemProjetos.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jMenuItemProjetosActionPerformed(evt);
@@ -770,7 +760,7 @@ public class TelaPrincipal extends JFrame {
     private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
         Object[] options = {"Sim", "Não"};
         int i = JOptionPane.showOptionDialog(null, "Deseja sair do Sistema? !!", "Encerrar Sistema", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
-        if (i == JOptionPane.YES_OPTION) { //opçao SIM selecionada !!}
+        if (i == JOptionPane.YES_OPTION) { //opàƒÃ‚Â§ao SIM selecionada !!}
             Deslogado();
             System.exit(0);
         }
@@ -823,7 +813,7 @@ public class TelaPrincipal extends JFrame {
 
     private void jMenuItemRelPlanoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemRelPlanoActionPerformed
         RelPlano gen = new RelPlano();
-        JOptionPane.showMessageDialog(null, "Relatório Plano de Contas gerado com sucesso!");
+        JOptionPane.showMessageDialog(null, "RelatàƒÃ‚Â³rio Plano de Contas gerado com sucesso!");
         dispose();
         try {
             new TelaPrincipal().setVisible(true);
@@ -834,7 +824,7 @@ public class TelaPrincipal extends JFrame {
 
     private void jMenuItemRelRecursoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemRelRecursoActionPerformed
         RelRecursos recur = new RelRecursos();
-        JOptionPane.showMessageDialog(null, "Relatório de Recursos gerado com sucesso!");
+        JOptionPane.showMessageDialog(null, "RelatàƒÃ‚Â³rio de Recursos gerado com sucesso!");
         dispose();
         try {
             new TelaPrincipal().setVisible(true);
@@ -849,7 +839,7 @@ public class TelaPrincipal extends JFrame {
         } catch (FileNotFoundException ex) {
             Logger.getLogger(TelaPrincipal.class.getName()).log(Level.SEVERE, null, ex);
         }
-        JOptionPane.showMessageDialog(null, "Relatório de Favorecidos gerado com sucesso!");
+        JOptionPane.showMessageDialog(null, "RelatàƒÃ‚Â³rio de Favorecidos gerado com sucesso!");
         dispose();
         try {
             new TelaPrincipal().setVisible(true);
@@ -860,7 +850,7 @@ public class TelaPrincipal extends JFrame {
 
     private void jMenuItemRelUsuariosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemRelUsuariosActionPerformed
         RelUsers usu = new RelUsers();
-        JOptionPane.showMessageDialog(null, "Relatório de Favorecidos gerado com sucesso!");
+        JOptionPane.showMessageDialog(null, "RelatàƒÃ‚Â³rio de Favorecidos gerado com sucesso!");
         dispose();
         try {
             new TelaPrincipal().setVisible(true);
@@ -1115,7 +1105,7 @@ public class TelaPrincipal extends JFrame {
 
     private void jMenuItemFCategActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemFCategActionPerformed
         Form_Categoria fc = new Form_Categoria();
-        fc.setVisible(true);  // Exibe o formulário de forma não modal        // TODO add your handling code here:
+        fc.setVisible(true);  // Exibe o formulàƒÃ‚Â¡rio de forma Não modal        // TODO add your handling code here:
     }//GEN-LAST:event_jMenuItemFCategActionPerformed
 
     private void jMenuItemFProdsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemFProdsActionPerformed
@@ -1230,7 +1220,7 @@ public class TelaPrincipal extends JFrame {
         setVisible(false);
     }//GEN-LAST:event_jMenuItemAuditoriaActionPerformed
 
-    // Método para carregar uma imagem de fundo na JLabel lblfondo
+    // MàƒÃ‚Â©todo para carregar uma imagem de fundo na JLabel lblfondo
 
     public void carregarImagemFundo(String imagePath) {
     try {
@@ -1337,7 +1327,6 @@ public class TelaPrincipal extends JFrame {
     private javax.swing.JMenuItem jMenuItemCEstq;
     private javax.swing.JMenuItem jMenuItemCalendario;
     private javax.swing.JMenuItem jMenuItemConfTela;
-    private javax.swing.JMenuItem jMenuItemImportarSQL;
     private javax.swing.JMenuItem jMenuItemConsClassificacao;
     private javax.swing.JMenuItem jMenuItemConsRecursos;
     private javax.swing.JMenuItem jMenuItemEtapas;

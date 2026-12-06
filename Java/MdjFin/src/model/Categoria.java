@@ -3,14 +3,14 @@ package model;
 
 /**
  *
- * @author Usuário
+ * @author usuário
  */
 public class Categoria {
     private int id;
     private String nome;
     private Double multiplicador;
    
-    // Construtor sem parâmetros
+    // Construtor sem parà¢metros
     public Categoria() {
     }
 

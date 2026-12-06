@@ -66,7 +66,7 @@ public class Tela_de_CliFor extends javax.swing.JFrame {
     }
 
     private void adicionarListeners() {
-        // Sugere código automático ao mudar tipo (só quando Não está editando)
+        // Sugere Código automÃ¡tico ao mudar tipo (Só quando não está editando)
         jCbxTipo.addItemListener(e -> {
             if (e.getStateChange() == 1 && editingCodCliFor == null) {
                 String tipo = (String) jCbxTipo.getSelectedItem();
@@ -267,6 +267,7 @@ public class Tela_de_CliFor extends javax.swing.JFrame {
         jLabel6.setText("Contato");
 
         jLabel7.setText("Observação:");
+        jLabel7.setToolTipText("");
 
         jLabel4.setText("Vinculo");
 
@@ -310,8 +311,10 @@ public class Tela_de_CliFor extends javax.swing.JFrame {
         }
 
         jLabel13.setText("Endereço:");
+        jLabel13.setToolTipText("");
 
         jLabel14.setText("Número:");
+        jLabel14.setToolTipText("");
 
         jLabel15.setText("Bairro :");
 
@@ -591,7 +594,7 @@ public class Tela_de_CliFor extends javax.swing.JFrame {
 
     private void btSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btSalvarActionPerformed
         if (tfCodCliFor.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Código obrigatório!");
+            JOptionPane.showMessageDialog(this, "Código obrigatÃ³rio!");
             return;
         }
 
@@ -616,7 +619,7 @@ public class Tela_de_CliFor extends javax.swing.JFrame {
     private void btAbrirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btAbrirActionPerformed
         String cod = tfBusca.getText().trim();
         if (cod.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Digite um código para buscar.");
+            JOptionPane.showMessageDialog(this, "Digite um Código para buscar.");
             return;
         }
         try {
@@ -675,7 +678,7 @@ public class Tela_de_CliFor extends javax.swing.JFrame {
         if (resp == JOptionPane.YES_OPTION) {
             try {
                 dao.excluir(editingCodCliFor);
-                JOptionPane.showMessageDialog(this, "Excluído com sucesso!");
+                JOptionPane.showMessageDialog(this, "excluído com sucesso!");
                 limparCampos();
                 listar();
             } catch (SQLException ex) {

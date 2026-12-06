@@ -7,13 +7,13 @@ package model;
 public class ItensCompras {
 
     private int produtoId;
-    private String descricao;  // Novo campo para a descrição do produto
+    private String descricao;  // Novo campo para a descrià§à£o do produto
     private double qtd;
     private double precoCompra;
     private double subtotal;
     private int compraId;  // <--- COLE ESSA LINHA (dentro da classe, junto com os outros atributos)
 
-    // Construtor padrão
+    // Construtor padrà£o
     public ItensCompras(int produtoId1, double qtd1, double preco, double qtdAtual, double precoAtual) {
         this.produtoId = 0;
         this.descricao = "";
@@ -22,7 +22,7 @@ public class ItensCompras {
         this.subtotal = 0.0;
     }
 
-    // Construtor com todos os parâmetros, incluindo descricao
+    // Construtor com todos os parà¢metros, incluindo descricao
     public ItensCompras(int produtoId, String descricao, double qtd, double precoCompra) {
         this.produtoId = produtoId;
         this.descricao = descricao;
@@ -35,7 +35,7 @@ public class ItensCompras {
     public ItensCompras() {
     }
 
-    // Outros construtores conforme necessário...
+    // Outros construtores conforme necessà¡rio...
     public int getProdutoId() {
         return produtoId;
     }
@@ -73,7 +73,7 @@ public class ItensCompras {
     }
 
     public void setSubtotal(double subtotal) {
-        this.subtotal = subtotal;  // Permite definir o subtotal manualmente, se necessário
+        this.subtotal = subtotal;  // Permite definir o subtotal manualmente, se necessà¡rio
     }
     
         public int getCompraId() {

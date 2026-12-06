@@ -167,7 +167,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
         jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder("Ações"));
 
         btSalvar.setText("Salvar");
-        btSalvar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btSalvar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btSalvar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btSalvarActionPerformed(evt);
@@ -175,7 +175,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
         });
 
         btnAtualizar.setText("Atualizar");
-        btnAtualizar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnAtualizar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnAtualizar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnAtualizarActionPerformed(evt);
@@ -183,7 +183,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
         });
 
         btnExcluir.setText("Excluir");
-        btnExcluir.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnExcluir.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnExcluir.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnExcluirActionPerformed(evt);
@@ -191,7 +191,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
         });
 
         btnFechar.setText("Fechar");
-        btnFechar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnFechar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnFechar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnFecharActionPerformed(evt);
@@ -199,7 +199,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
         });
 
         btnListarDados.setText("Listar Dados");
-        btnListarDados.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btnListarDados.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btnListarDados.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnListarDadosActionPerformed(evt);
@@ -210,7 +210,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
         jButtonReceb.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
         jButtonReceb.setForeground(new java.awt.Color(51, 51, 255));
         jButtonReceb.setText("Recebimentos");
-        jButtonReceb.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jButtonReceb.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         jButtonReceb.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButtonRecebActionPerformed(evt);
@@ -221,7 +221,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
         jButtonPag.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
         jButtonPag.setForeground(new java.awt.Color(255, 255, 51));
         jButtonPag.setText("Pagamentos");
-        jButtonPag.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jButtonPag.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         jButtonPag.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButtonPagActionPerformed(evt);
@@ -229,7 +229,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
         });
 
         jButtonLimpar.setText("Limpar");
-        jButtonLimpar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jButtonLimpar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         jButtonLimpar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButtonLimparActionPerformed(evt);
@@ -278,7 +278,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
         jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder("Abrir Dados"));
 
         btAbrir.setText("Abrir");
-        btAbrir.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        btAbrir.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         btAbrir.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btAbrirActionPerformed(evt);
@@ -333,6 +333,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
         jLabel6.setText("Emissão");
 
         jLabel7.setText("Descrição");
+        jLabel7.setToolTipText("");
 
         cbxClass.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Selecione" }));
         cbxClass.addActionListener(new java.awt.event.ActionListener() {
@@ -537,6 +538,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
         jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel5.setText("M O V I M E N T A Ç Ã O");
+        jLabel5.setToolTipText("");
         setJMenuBar(jMenuBar1);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -695,9 +697,9 @@ public class Tela_de_Mov extends javax.swing.JFrame {
         //Compara se o tipo é Cartões "2.001.003"
         String Comparar = tfRecurso.getText();
         if (Comparar.equals("2.001.003")) {
-            //Se o tipo é i­gual a Cartões
+            //Se o tipo é igual a Cartões
             try {
-                //Lança à Pagar
+                //Lança à  Pagar
                 Connection con;
                 con = Conexao.faz_conexao();
                 String sql = "INSERT INTO tbmovimento(recurso,vrecurso,clifor,vCliFor,dtlancto,dtEmi,dtVcto,documento,classif,Descr,valor,dtApr,statusMov,Prev) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
@@ -876,7 +878,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
                 new Tela_de_Mov().show();
                 dispose();
                 ListaDados();
-                JOptionPane.showMessageDialog(null, "Cartão de Crédito lançado com sucesso!");
+                JOptionPane.showMessageDialog(null, "Cartão de Crédito Lançado com sucesso!");
                 //Limpar dados dos campos
                 tfRegistro.setText("");
                 //tfNrRecurso.setText("");
@@ -899,7 +901,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
                 Logger.getLogger(Tela_de_Mov.class.getName()).log(Level.SEVERE, null, ex);
             }
         } else {
-            //Faz um lançamento Simples  
+            //Faz um Lançamento Simples  
             try {
                 Connection con;
                 con = Conexao.faz_conexao();
@@ -961,7 +963,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
                     Logger.getLogger(Tela_de_Mov.class.getName()).log(Level.SEVERE, null, ex);
                 }
                 con.close();
-                JOptionPane.showMessageDialog(null, "Movimentação lançada com sucesso!");
+                JOptionPane.showMessageDialog(null, "Movimentação Lançada com sucesso!");
                 //Limpar dados dos campos
                 tfRegistro.setText("");
                 //tfNrRecurso.setText("");
@@ -990,9 +992,9 @@ public class Tela_de_Mov extends javax.swing.JFrame {
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
 
         if (tfBusca.getText().equals("")) {
-            JOptionPane.showMessageDialog(null, "Informe um código válido...");
+            JOptionPane.showMessageDialog(null, "Informe um Código válido...");
         } else {
-            try ( // CÃ³digo para pesquisar um usuario
+            try ( // Código para pesquisar um usuario
                     Connection con = Conexao.faz_conexao()) {
                 String sql = "SELECT * FROM tbmovimento WHERE idMov=?";
                 PreparedStatement stmt = con.prepareStatement(sql);
@@ -1073,7 +1075,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
                     String valorSemMilhar = tfValor.getText().replace(".", "").replace(",", ".");
                     double valor = Double.parseDouble(valorSemMilhar);
 
-                    // Define o valor no campo de texto formatado para exibição
+                    // Define o valor no campo de texto formatado para exibiÃ§Ã£o
                     DecimalFormat df = new DecimalFormat("###,##0.00");
                     String valorFormatado = df.format(valor);
                     tfValor.setText(valorFormatado);
@@ -1126,12 +1128,12 @@ public class Tela_de_Mov extends javax.swing.JFrame {
 
     @SuppressWarnings("deprecation")
     private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
-//        Object[] options = {"Sim", "Não"};
+//        Object[] options = {"Sim", "não"};
 //        int i = JOptionPane.showOptionDialog(null, "Deseja Excluir o Registro?", "Exclusão", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
-//        if (i == JOptionPane.YES_OPTION) { //opçao SIM selecionada !!}
+//        if (i == JOptionPane.YES_OPTION) { //opÃ§ao SIM selecionada !!}
 //            //if (JOptionPane.showConfirmDialog(null, "Deseja Excluir o Registro?", "Exclusão", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE) == JOptionPane.YES_OPTION) {
 //            if (tfRegistro.getText().equals("")) {
-//                JOptionPane.showMessageDialog(null, "Informe o registro do movimento à ser excluí­do.");
+//                JOptionPane.showMessageDialog(null, "Informe o registro do movimento à  ser excluído.");
 //            } else {
 //                try {
 //                    try ( // TODO add your handling code here:
@@ -1175,7 +1177,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
 
         int rowCount = rows.length;
 
-        Object[] options = {"Sim", "Não"};
+        Object[] options = {"Sim", "não"};
 
         String message;
 
@@ -1349,7 +1351,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
 
         // 2. Só faz o recorte se a string tiver pelo menos 14 caracteres
         if (textoLength >= 14) {
-            // Pega os últimos 14 caracteres
+            // Pega os último 14 caracteres
             String parteFinal = selectedValue.substring(textoLength - 14);
 
             // 3. Garante que a 'parteFinal' tem tamanho suficiente para os próximos substrings
@@ -1413,7 +1415,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
                     tfSaldoAnterior.setText(String.valueOf(somaval));
                     DefaultTableModel modelo = (DefaultTableModel) tbDadosMov.getModel();
                     modelo.setNumRows(0);
-                    tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no tÃ­tulo da coluna
+                    tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no título da coluna
                     tbDadosMov.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
                     tbDadosMov.getColumn(tbDadosMov.getColumnName(0)).setPreferredWidth(40); //idMov
                     tbDadosMov.getColumn(tbDadosMov.getColumnName(1)).setPreferredWidth(60); //recurso
@@ -1476,7 +1478,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
                     tfSaldoAnterior.setText(String.valueOf(somaval));
                     DefaultTableModel modelo = (DefaultTableModel) tbDadosMov.getModel();
                     modelo.setNumRows(0);
-                    tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no tÃ­tulo da coluna
+                    tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no título da coluna
                     tbDadosMov.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
                     tbDadosMov.getColumn(tbDadosMov.getColumnName(0)).setPreferredWidth(40); //idMov
                     tbDadosMov.getColumn(tbDadosMov.getColumnName(1)).setPreferredWidth(60); //recurso
@@ -1540,7 +1542,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
                     tfSaldoAnterior.setText(String.valueOf(somaval));
                     DefaultTableModel modelo = (DefaultTableModel) tbDadosMov.getModel();
                     modelo.setNumRows(0);
-                    tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no tÃ­tulo da coluna
+                    tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no título da coluna
                     tbDadosMov.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
                     tbDadosMov.getColumn(tbDadosMov.getColumnName(0)).setPreferredWidth(40); //idMov
                     tbDadosMov.getColumn(tbDadosMov.getColumnName(1)).setPreferredWidth(60); //recurso
@@ -1666,7 +1668,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
 //            popupTimer.start();
 //        }
 
-        // Se o usuário apertar SHIFT+TAB, deixa o Swing navegar para trás normalmente
+        // Se o Usuário apertar SHIFT+TAB, deixa o Swing navegar para trás normalmente
         if (evt.getKeyCode() == KeyEvent.VK_TAB && evt.isShiftDown()) {
             tfDescricao.transferFocusBackward();
             return;
@@ -1786,7 +1788,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(null, "Selecione o registro do movimento a ser Pago");
             return;
         }
-        // Validação da data de apresentação
+        // Validação da data de Apresentação
         String dataApresentacao = tfApresentacao.getText().trim();
         if (dataApresentacao.isEmpty() || dataApresentacao.equals("/  /")) {
             JOptionPane.showMessageDialog(null, "Atenção! Favor preencher o campo data de Apresentação.");
@@ -2090,7 +2092,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
             ResultSet rs = stmt.executeQuery();
             DefaultTableModel modelo = (DefaultTableModel) tbDadosMov.getModel();
             modelo.setNumRows(0);
-            tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no tÃ­tulo da coluna
+            tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no título da coluna
             double sa = 0.00;
             tbDadosMov.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
             tbDadosMov.getColumn(tbDadosMov.getColumnName(0)).setPreferredWidth(40); //idMov
@@ -2174,7 +2176,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
             //----------------------
 
             //----------------------
-            tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no tÃ­tulo da coluna
+            tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no título da coluna
             tbDadosMov.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
             tbDadosMov.getColumn(tbDadosMov.getColumnName(0)).setPreferredWidth(40); //idMov
             tbDadosMov.getColumn(tbDadosMov.getColumnName(1)).setPreferredWidth(60); //recurso
@@ -2330,13 +2332,13 @@ public class Tela_de_Mov extends javax.swing.JFrame {
                     return;
                 }
 
-                // Não permite mais de uma vírgula ou ponto no texto
+                // não permite mais de uma vírgula ou ponto no texto
                 if ((c == '.' || c == ',') && (textoAtual.contains(".") || textoAtual.contains(","))) {
                     e.consume();
                     return;
                 }
 
-                // Não permite o sinal de negativo em posições diferentes do início
+                // não permite o sinal de negativo em posições diferentes do início
                 if (c == '-' && !textoAtual.isEmpty()) {
                     e.consume();
                 }
@@ -2350,7 +2352,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
         if (!texto.equals("") && !texto.equals("RC") && !texto.equals("PG") && !texto.equals("TO")
                 && !texto.equals("TD") && !texto.equals("rc") && !texto.equals("pg") && !texto.equals("to")
                 && !texto.equals("td")) {
-            JOptionPane.showMessageDialog(null, "Entrada inválida! Por favor, insira 'RC' ou 'PG'.", "Erro", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, "Entrada Inválida Por favor, insira 'RC' ou 'PG'.", "Erro", JOptionPane.ERROR_MESSAGE);
             tfStatusMov.setText("");
             tfStatusMov.requestFocus();
         } else if (texto.equals("rc") || texto.equals("pg") || texto.equals("to") || texto.equals("td")) {
@@ -2361,7 +2363,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
     private void validarPrevisto() {
         String texto = tfPrev.getText().trim();
         if (!texto.equals("V") && !texto.equals("F") && !texto.equals("v") && !texto.equals("f")) {
-            JOptionPane.showMessageDialog(null, "Entrada inválida! Por favor, insira 'V' ou 'F'.", "Erro", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, "Entrada Inválida Por favor, insira 'V' ou 'F'.", "Erro", JOptionPane.ERROR_MESSAGE);
             tfPrev.setText("");
             tfPrev.requestFocus();
         } else if (texto.equals("v") || texto.equals("f")) {
@@ -2466,7 +2468,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
                     tfSaldoAnterior.setText(String.valueOf(somaval));
                     DefaultTableModel modelo = (DefaultTableModel) tbDadosMov.getModel();
                     modelo.setNumRows(0);
-                    //tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no tí­tulo da coluna
+                    //tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no tÃ­Ã‚Â­tulo da coluna
                     tbDadosMov.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
                     tbDadosMov.getColumn(tbDadosMov.getColumnName(0)).setPreferredWidth(40); //idMov
                     tbDadosMov.getColumn(tbDadosMov.getColumnName(1)).setPreferredWidth(60); //recurso
@@ -2529,7 +2531,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
                     tfSaldoAnterior.setText(String.valueOf(somaval));
                     DefaultTableModel modelo = (DefaultTableModel) tbDadosMov.getModel();
                     modelo.setNumRows(0);
-                    //tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no tÃ­tulo da coluna
+                    //tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no título da coluna
                     tbDadosMov.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
                     tbDadosMov.getColumn(tbDadosMov.getColumnName(0)).setPreferredWidth(40); //idMov
                     tbDadosMov.getColumn(tbDadosMov.getColumnName(1)).setPreferredWidth(60); //recurso
@@ -2593,7 +2595,7 @@ public class Tela_de_Mov extends javax.swing.JFrame {
                     tfSaldoAnterior.setText(String.valueOf(somaval));
                     DefaultTableModel modelo = (DefaultTableModel) tbDadosMov.getModel();
                     modelo.setNumRows(0);
-                    //tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no tÃ­tulo da coluna
+                    //tbDadosMov.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no título da coluna
                     tbDadosMov.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
                     tbDadosMov.getColumn(tbDadosMov.getColumnName(0)).setPreferredWidth(40); //idMov
                     tbDadosMov.getColumn(tbDadosMov.getColumnName(1)).setPreferredWidth(60); //recurso

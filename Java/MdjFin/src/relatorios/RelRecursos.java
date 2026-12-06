@@ -31,7 +31,7 @@ public class RelRecursos {
             if (userSelection == JFileChooser.APPROVE_OPTION) {
                 String file_name = fileChooser.getSelectedFile().getAbsolutePath();
 
-                // Adiciona a extensão .pdf se o usuário não o fizer
+                // Adiciona a extensão .pdf se o Usuário não o fizer
                 if (!file_name.toLowerCase().endsWith(".pdf")) {
                     file_name += ".pdf";
                 }

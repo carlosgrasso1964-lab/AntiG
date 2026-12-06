@@ -102,6 +102,7 @@ public class Tela_de_Consulta_Fornecedores extends javax.swing.JFrame {
                 "Reg.", "Recurso", "vRecurso", "Favorecido", "vFavorecido", "Lançto.", "Emissão", "Vencimento", "Documento", "Classif.", "Descrição", "Valor", "Apresent.", "Status", "Prev.", "Saldo"
             }
         ));
+        jTablePesquisa.setToolTipText("");
         jTablePesquisa.setSelectionBackground(new java.awt.Color(255, 255, 204));
         jTablePesquisa.setSelectionForeground(new java.awt.Color(51, 51, 51));
         jScrollPane1.setViewportView(jTablePesquisa);
@@ -342,7 +343,7 @@ public class Tela_de_Consulta_Fornecedores extends javax.swing.JFrame {
                 try (ResultSet rs = stmt.executeQuery()) {
                     DefaultTableModel modelo = (DefaultTableModel) jTablePesquisa.getModel();
                     modelo.setNumRows(0);
-                    jTablePesquisa.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no tÃ­tulo da coluna
+                    jTablePesquisa.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no título da coluna
                     jTablePesquisa.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
                     jTablePesquisa.getColumn(jTablePesquisa.getColumnName(0)).setPreferredWidth(40); //idMov
                     jTablePesquisa.getColumn(jTablePesquisa.getColumnName(1)).setPreferredWidth(60); //recurso

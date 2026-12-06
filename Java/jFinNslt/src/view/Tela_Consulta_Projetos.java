@@ -955,7 +955,7 @@ public class Tela_Consulta_Projetos extends javax.swing.JFrame {
 
 //
 
-//                // Cabeçalho: Informa\\u00e7\ões do Projeto
+//                // Cabeçalho: Informa\\u00e7\\u00f5es do Projeto
 
 //                document.add(new Paragraph("Projeto: " + nomeProjeto, boldFont));
 
@@ -971,7 +971,7 @@ public class Tela_Consulta_Projetos extends javax.swing.JFrame {
 
 //
 
-//                // Corpo: Informa\\u00e7\ões da Etapa
+//                // Corpo: Informa\\u00e7\\u00f5es da Etapa
 
 //                String nomeEtapa = (String) etapa[0];
 

@@ -74,12 +74,14 @@
         </Property>
         <Property name="horizontalAlignment" type="int" value="0"/>
         <Property name="text" type="java.lang.String" value="CONSULTA - INFLA&#xc7;&#xc3;O NO PER&#xcd;ODO"/>
+        <Property name="toolTipText" type="java.lang.String" value=""/>
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="jLabel2">
       <Properties>
         <Property name="horizontalAlignment" type="int" value="4"/>
         <Property name="text" type="java.lang.String" value="   PER&#xcd;ODO DE PESQUISA - de :  "/>
+        <Property name="toolTipText" type="java.lang.String" value=""/>
         <Property name="horizontalTextPosition" type="int" value="4"/>
       </Properties>
     </Component>
@@ -96,6 +98,7 @@
     <Component class="javax.swing.JLabel" name="jLabel3">
       <Properties>
         <Property name="text" type="java.lang.String" value="at&#xe9;"/>
+        <Property name="toolTipText" type="java.lang.String" value=""/>
       </Properties>
     </Component>
     <Component class="javax.swing.JFormattedTextField" name="jFormattedTextFieldDataFim">
@@ -150,6 +153,7 @@
                     <Column editable="false" title="CONTRIBUI&#xc7;&#xc3;O P/ INFLA&#xc7;&#xc3;O (%)" type="java.lang.Object"/>
                   </Table>
                 </Property>
+                <Property name="toolTipText" type="java.lang.String" value=""/>
                 <Property name="selectionBackground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="cc" green="ff" red="ff" type="rgb"/>
                 </Property>
@@ -199,6 +203,7 @@
             <Component class="javax.swing.JRadioButton" name="rbCompetencia">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Regime de Compet&#xea;ncia"/>
+                <Property name="toolTipText" type="java.lang.String" value=""/>
               </Properties>
             </Component>
             <Component class="javax.swing.JRadioButton" name="rbVcto">
@@ -296,7 +301,8 @@
         </Component>
         <Component class="javax.swing.JButton" name="jButtonGrafico">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Gr&#xe1;fico Infla&#xe7;&#xe3;o"/>
+            <Property name="text" type="java.lang.String" value="Gr&#xe1;f. Infla&#xe7;&#xe3;o"/>
+            <Property name="toolTipText" type="java.lang.String" value=""/>
             <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
               <Color id="Hand Cursor"/>
             </Property>

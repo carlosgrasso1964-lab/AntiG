@@ -51,7 +51,7 @@ import javax.swing.JFileChooser;
  */
 public class Form_HistoricoVendas extends javax.swing.JDialog {
 
-    // Declarações no início da classe
+    // DeclaraÃ§àµes no início da classe
     Conexao conexao = new Conexao();
     private VendasDAO vendasDAO;
 
@@ -73,8 +73,8 @@ public class Form_HistoricoVendas extends javax.swing.JDialog {
         // Render bonito na tabela
         tabela.setDefaultRenderer(Object.class, new CustomTableCellRendererFat());
 
-        // === DESABILITA EDIÇÃO DA TABELA PARA O DUPLO CLIQUE FUNCIONAR ===
-        tabela.setDefaultEditor(Object.class, null);  // Impede edição de qualquer célula
+        // === DESABILITA EDIà‡àƒO DA TABELA PARA O DUPLO CLIQUE FUNCIONAR ===
+        tabela.setDefaultEditor(Object.class, null);  // Impede ediÃ§Ã£o de qualquer célula
         tabela.setCellSelectionEnabled(false);
         tabela.setRowSelectionAllowed(true);
         tabela.setColumnSelectionAllowed(false);
@@ -117,6 +117,7 @@ public class Form_HistoricoVendas extends javax.swing.JDialog {
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Histórico de Vendas");
+        jLabel1.setToolTipText("");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -205,7 +206,8 @@ public class Form_HistoricoVendas extends javax.swing.JDialog {
         });
         jScrollPane1.setViewportView(tabela);
 
-        btnGerarRelatorio.setText("Gerar Relatório  de Faturamento");
+        btnGerarRelatorio.setText("Gerar Relatório de Faturamento");
+        btnGerarRelatorio.setToolTipText("");
         btnGerarRelatorio.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnGerarRelatorioActionPerformed(evt);
@@ -213,6 +215,7 @@ public class Form_HistoricoVendas extends javax.swing.JDialog {
         });
 
         btnApurarLucro.setText("Apurar Lucro no Período");
+        btnApurarLucro.setToolTipText("");
         btnApurarLucro.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnApurarLucroActionPerformed(evt);
@@ -311,7 +314,7 @@ public class Form_HistoricoVendas extends javax.swing.JDialog {
             List<Vendas> lista = new VendasDAO().historicoVendas(inicio, fim);
 
             if (lista.isEmpty()) {
-                JOptionPane.showMessageDialog(this, "Nenhuma venda encontrada no período!");
+                JOptionPane.showMessageDialog(this, "Nenhuma venda encontrada no Período!");
                 return;
             }
 
@@ -320,7 +323,7 @@ public class Form_HistoricoVendas extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(this, "Relatório gerado com sucesso na Área de Trabalho!");
 
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Erro ao gerar relatório: " + e.getMessage());
+            JOptionPane.showMessageDialog(this, "Erro ao gerar Relatório: " + e.getMessage());
         }
     }//GEN-LAST:event_btnGerarRelatorioActionPerformed
 
@@ -370,7 +373,7 @@ public class Form_HistoricoVendas extends javax.swing.JDialog {
         PdfWriter.getInstance(doc, new FileOutputStream(caminho));
         doc.open();
 
-        // Título
+        // título
         Paragraph titulo = new Paragraph("RELATÓRIO DE VENDAS",
                 FontFactory.getFont(FontFactory.HELVETICA_BOLD, 16));
         titulo.setAlignment(Element.ALIGN_CENTER);

@@ -17,7 +17,7 @@ public class ItensVendasDAO {
     // ==================== SALVAR ITEM DA VENDA ====================
     public void salvar(ItensVendas item) throws SQLException {
         if (item.getProdutos() == null || item.getProdutos().getId() <= 0) {
-            throw new IllegalArgumentException("Produto inválido!");
+            throw new IllegalArgumentException("Produto invà¡lido!");
         }
         if (item.getVendas() == null || item.getVendas().getId() <= 0) {
             throw new IllegalArgumentException("Venda não informada!");
@@ -58,7 +58,7 @@ public class ItensVendasDAO {
         SELECT
             p.id,
             p.descricao,
-            i.preco_venda,           -- PREÇO UNITÁRIO DA ÉPOCA DA VENDA
+            i.preco_venda,           -- PREÇO UNITàRIO DA ÉPOCA DA VENDA
             i.precoMedioCusto,       -- CUSTO MÉDIO PONDERADO DA ÉPOCA DA VENDA
             i.qtd,
             i.subtotal
@@ -76,8 +76,8 @@ public class ItensVendasDAO {
                     Produtos produto = new Produtos();
                     produto.setId(rs.getInt("id"));
                     produto.setDescricao(rs.getString("descricao"));
-                    // NÃO PRECISA setar preço nem custo médio aqui no produto!
-                    // (ou se quiser, pode setar o preço atual, mas não vamos usar)
+                    // NàƒO PRECISA setar preà§o nem custo médio aqui no produto!
+                    // (ou se quiser, pode setar o preà§o atual, mas não vamos usar)
 
                     ItensVendas item = new ItensVendas();
                     item.setProdutos(produto);

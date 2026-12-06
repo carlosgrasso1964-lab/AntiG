@@ -38,7 +38,7 @@ public class VendasDAO {
                 if (rs.next()) {
                     int idGerado = rs.getInt(1);
                     JOptionPane.showMessageDialog(null,
-                            "Venda realizada com sucesso! N∫ " + idGerado,
+                            "Venda realizada com sucesso! N‡É√Ç¬Ç‡Ç√Ç¬∫ " + idGerado,
                             "Sucesso", JOptionPane.INFORMATION_MESSAGE);
                     return idGerado;
                 }
@@ -52,7 +52,7 @@ public class VendasDAO {
         return 0;
     }
 
-    // ==================== RETORNAR ⁄LTIMO ID DE VENDA ====================
+    // ==================== RETORNAR ‡öLTIMO ID DE VENDA ====================
     public int getUltimoIdVenda() throws SQLException {
         String sql = "SELECT MAX(id) AS id FROM tb_vendas";
 
@@ -65,7 +65,7 @@ public class VendasDAO {
         return 0;
     }
 
-    // ==================== HIST”RICO DE VENDAS POR PERÕODO ====================
+    // ==================== HIST‡ìRICO DE VENDAS POR PER‡çODO ====================
     public List<Vendas> historicoVendas(LocalDate dataInicio, LocalDate dataFim) throws SQLException {
         List<Vendas> lista = new ArrayList<>();
 
@@ -206,7 +206,7 @@ public class VendasDAO {
         }
     }
 
-    // RETORNA O ⁄LTIMO ID (CASO PRECISE FORA DA TRANSACAO)
+    // RETORNA O ‡öLTIMO ID (CASO PRECISE FORA DA TRANSACAO)
     public int retornaUltimoIdVenda(Connection con) throws SQLException {
         String sql = "SELECT MAX(id) FROM tb_vendas";
         try (PreparedStatement ps = con.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {

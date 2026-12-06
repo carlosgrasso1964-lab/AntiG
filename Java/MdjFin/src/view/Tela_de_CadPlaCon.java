@@ -60,10 +60,12 @@ public class Tela_de_CadPlaCon extends javax.swing.JFrame {
         setResizable(false);
 
         jLabel2.setText("Código Geral");
+        jLabel2.setToolTipText("");
 
         jLabel3.setText("Conta Principal");
 
         jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder("Ações"));
+        jPanel1.setName(""); // NOI18N
 
         btSalvar.setText("Salvar");
         btSalvar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
@@ -180,6 +182,7 @@ public class Tela_de_CadPlaCon extends javax.swing.JFrame {
         jScrollPane1.setViewportView(jScrollPane2);
 
         jLabel4.setText("Conta Secundária");
+        jLabel4.setToolTipText("");
 
         jLabel5.setText("Conta Movimento");
 
@@ -260,7 +263,7 @@ public class Tela_de_CadPlaCon extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btSalvarActionPerformed
-        // Inserir novo usuÃ¡rio na tablea dados_senha
+        // Inserir novo usuário na tabela dados_senha
         if (tfContaPrincipal.getText().equals("") || tfCodPrin.getText().equals("")) {
             JOptionPane.showMessageDialog(null, "Código ou nome da Conta Principal em branco!");
         } else {
@@ -296,7 +299,7 @@ public class Tela_de_CadPlaCon extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(null, "Informe Código Geral válido...");
         } else {
             try {
-                try ( // CÃ³digo para pesquisar um usuario
+                try ( // Código para pesquisar um usuario
                         Connection con = Conexao.faz_conexao()) {
                     String sql = "SELECT * FROM gpprincipal WHERE cod_Geral =?";
                     PreparedStatement stmt = con.prepareStatement(sql);
@@ -382,7 +385,7 @@ public class Tela_de_CadPlaCon extends javax.swing.JFrame {
 
     private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
         if (tfCodPrin.getText().equals("")) {
-            JOptionPane.showMessageDialog(null, "Informe o Código Principal à ser excluí­do.");
+            JOptionPane.showMessageDialog(null, "Informe o Código Principal à  ser excluído.");
         } else {
             try {
                 // TODO add your handling code here:
@@ -395,7 +398,7 @@ public class Tela_de_CadPlaCon extends javax.swing.JFrame {
                 stmt.execute();
                 stmt.close();
                 con.close();
-                JOptionPane.showMessageDialog(null, "Conta excluí­da com sucesso!");
+                JOptionPane.showMessageDialog(null, "Conta excluída com sucesso!");
                 // Limpando os dados
                 tfCodPrin.setText("");
                 tfContaPrincipal.setText("");

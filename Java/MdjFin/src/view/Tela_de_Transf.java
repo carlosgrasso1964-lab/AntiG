@@ -257,12 +257,12 @@ public class Tela_de_Transf extends javax.swing.JFrame {
         try {
             con = Conexao.faz_conexao();
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Erro ao fechar a conexão em Transferência Saí­da! " + ex);
+            JOptionPane.showMessageDialog(null, "Erro ao fechar a conexão em Transferência Saída! " + ex);
         }
         String sql = "INSERT INTO tbmovimento(recurso,vrecurso,clifor,vCliFor,dtlancto,dtEmi,dtVcto,documento,classif,Descr,valor,dtApr,statusMov,Prev) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
         SimpleDateFormat formato_data = new SimpleDateFormat("dd/MM/yyyy");
         String Descr;
-        // Iní­cio do Lançamento de Pagamento +Entrada+ (Fornecedor)
+        // Início do Lançamento de Pagamento +Entrada+ (Fornecedor)
         try (PreparedStatement stmt = con.prepareStatement(sql)) {
             stmt.setString(1, jTextFieldOnr.getText());
             stmt.setString(2, jTextFieldOclass.getText());
@@ -289,9 +289,9 @@ public class Tela_de_Transf extends javax.swing.JFrame {
         } catch (SQLException | ParseException ex) {
             Logger.getLogger(Tela_de_Transf.class.getName()).log(Level.SEVERE, null, ex);
         }
-        //fim Transferência Origem - lançamento 1 - Saí­da
+        //fim Transferência Origem - Lançamento 1 - Saída
 
-        //Inicio Transferência Destino - lançamento2 - Entrada
+        //Inicio Transferência Destino - Lançamento2 - Entrada
         try {
             String sql2 = "INSERT INTO tbmovimento(recurso,vrecurso,clifor,vCliFor,dtlancto,dtEmi,dtVcto,documento,classif,Descr,valor,dtApr,statusMov,Prev) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
             String Descr2;

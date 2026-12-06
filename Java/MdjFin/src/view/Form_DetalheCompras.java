@@ -28,7 +28,7 @@ public class Form_DetalheCompras extends javax.swing.JDialog {
      * Creates new form FormularioDetalheVenda
      */
     public Form_DetalheCompras(java.awt.Component owner, boolean modal) {
-        //super(JOptionPane.getRootFrame(), modal);   // ? FORÇA USAR A JANELA PRINCIPAL
+        //super(JOptionPane.getRootFrame(), modal);   // ? FORà‡A USAR A JANELA PRINCIPAL
         initComponents();
         setTitle("Detalhes da Compra");
         //setLocationRelativeTo(owner);
@@ -102,6 +102,7 @@ public class Form_DetalheCompras extends javax.swing.JDialog {
         jLabel5.setText("Total da Compra");
 
         jLabel6.setText("Observações");
+        jLabel6.setToolTipText("");
 
         txtIdCompra.setEnabled(false);
         txtIdCompra.addActionListener(new java.awt.event.ActionListener() {
@@ -244,7 +245,7 @@ public class Form_DetalheCompras extends javax.swing.JDialog {
         int userSelection = fileChooser.showSaveDialog(null);
         if (userSelection == JFileChooser.APPROVE_OPTION) {
             String file_name = fileChooser.getSelectedFile().getAbsolutePath();
-            // Adiciona a extensão .pdf se o usuário não o fizer
+            // Adiciona a extensão .pdf se o Usuário não o fizer
             if (!file_name.toLowerCase().endsWith(".pdf")) {
                 file_name += ".pdf";
             }
@@ -266,7 +267,7 @@ public class Form_DetalheCompras extends javax.swing.JDialog {
                     JOptionPane.showMessageDialog(null, "Imagem não encontrada: " + e.getMessage());
                 }
 
-                // Adiciona informações da venda
+                // Adiciona informaÃ§àµes da venda
                 document.add(new Paragraph("********************************"));
                 document.add(new Paragraph("  Detalhes da Compra  ", FontFactory.getFont(FontFactory.HELVETICA_BOLD, 12)));
                 document.add(new Paragraph("********************************"));
@@ -279,18 +280,18 @@ public class Form_DetalheCompras extends javax.swing.JDialog {
                 document.add(new Paragraph("-------------------------------------------------------------------------------------"));
 
                 // Configura a tabela
-                PdfPTable tabela = new PdfPTable(5); // Número de colunas
-                tabela.setWidthPercentage(60); // % da Largura total da página
+                PdfPTable tabela = new PdfPTable(5); // número de colunas
+                tabela.setWidthPercentage(60); // % da Largura total da Página
                 tabela.setSpacingBefore(1f); //Acima
                 tabela.setSpacingAfter(1f);  //Abaixo
-                tabela.setWidths(new float[]{1f, 4f, 1.5f, 2f, 2f}); // Largura de cada coluna (fração da largura da página)
-                tabela.setHorizontalAlignment(Element.ALIGN_LEFT); // Alinha a tabela à esquerda
+                tabela.setWidths(new float[]{1f, 4f, 1.5f, 2f, 2f}); // Largura de cada coluna (fração da largura da Página)
+                tabela.setHorizontalAlignment(Element.ALIGN_LEFT); // Alinha a tabela à  esquerda
 
                 // Cabeçalho da tabela
                 tabela.addCell(getCell("Cod", PdfPCell.ALIGN_LEFT));
                 tabela.addCell(getCell("Produto", PdfPCell.ALIGN_LEFT));
                 tabela.addCell(getCell("Qtd", PdfPCell.ALIGN_CENTER));
-                tabela.addCell(getCell("Preço", PdfPCell.ALIGN_CENTER));
+                tabela.addCell(getCell("preço", PdfPCell.ALIGN_CENTER));
                 tabela.addCell(getCell("SubTotal", PdfPCell.ALIGN_CENTER));
 
                 // Adiciona os itens da Compra
@@ -305,7 +306,7 @@ public class Form_DetalheCompras extends javax.swing.JDialog {
                     String quantidadeFormatada = String.format("%.3f", quantidade);
                     tabela.addCell(getCell(quantidadeFormatada, PdfPCell.ALIGN_CENTER)); // Qtd
 
-                    tabela.addCell(getCell(model.getValueAt(i, 3).toString(), PdfPCell.ALIGN_CENTER)); // Preço
+                    tabela.addCell(getCell(model.getValueAt(i, 3).toString(), PdfPCell.ALIGN_CENTER)); // preço
                     tabela.addCell(getCell(model.getValueAt(i, 4).toString(), PdfPCell.ALIGN_CENTER)); // SubTotal 
                 }
 

@@ -80,7 +80,7 @@ public class Form_Compra extends javax.swing.JDialog {
         // Criação do novo item
         ItensCompras novoItem = new ItensCompras(produtoId, qtd, preco, qtdAtual, precoAtual);
 
-        // Adiciona o item à lista
+        // Adiciona o item à  lista
         itensCompras.add(novoItem);
 
         // Log para confirmar que o item foi adicionado
@@ -259,10 +259,12 @@ public class Form_Compra extends javax.swing.JDialog {
         painel_produto.setBorder(javax.swing.BorderFactory.createTitledBorder("Produto"));
 
         jLabelCodProd.setText("Código:");
+        jLabelCodProd.setToolTipText("");
 
         jLabelProdProd.setText("Produto:");
 
         jLabelPrecoProd.setText("Preço:");
+        jLabelPrecoProd.setToolTipText("");
 
         jLabelEstoqueProd.setText("Estoque:");
 
@@ -612,7 +614,7 @@ public class Form_Compra extends javax.swing.JDialog {
                 if (obj.getId() != 0) {
                     txtCodigo.setText(String.valueOf(obj.getId()));
                     txtProduto.setText(obj.getDescricao());
-                    txtPreco.setText(String.valueOf(obj.getPrecoMedioCusto())); //Alterado para pegar Preço Médio
+                    txtPreco.setText(String.valueOf(obj.getPrecoMedioCusto())); //Alterado para pegar preço Médio
 
                     // Obtém a quantidade do estoque e formata como double com 3 casas decimais
                     String estoqueFormatado = String.format("%.3f", obj.getQtd_estoque());
@@ -683,7 +685,7 @@ public class Form_Compra extends javax.swing.JDialog {
                 dados.addRow(new Object[]{
                     p.getId(),
                     p.getDescricao(),
-                    precoFormatado, // Preço formatado
+                    precoFormatado, // preço formatado
                     estoqueFormatado, // Quantidade formatada
                     p.getCliFor().getNomeCliFor()
                 });
@@ -706,7 +708,7 @@ public class Form_Compra extends javax.swing.JDialog {
                 return;
             }
             if (precoCompra <= 0) {
-                JOptionPane.showMessageDialog(this, "Preço de compra deve ser maior que zero!");
+                JOptionPane.showMessageDialog(this, "preço de compra deve ser maior que zero!");
                 return;
             }
 
@@ -805,10 +807,10 @@ public class Form_Compra extends javax.swing.JDialog {
 
             // AQUI É O SEGREDO: COMMIT SÓ DEPOIS DE TUDO!!!
             con.commit();
-            //System.out.println("TRANSAÇÃO COMMITADA COM SUCESSO! COMPRA Nº " + idCompra);
+            //System.out.println("TRANSAÇÃO COMMITADA COM SUCESSO! COMPRA NÃ‚Âº " + idCompra);
 
             JOptionPane.showMessageDialog(this,
-                    "COMPRA FINALIZADA COM SUCESSO!\nNº da Compra: " + idCompra + "\nTotal: R$ " + String.format("%.2f", total),
+                    "COMPRA FINALIZADA COM SUCESSO!\nNÃ‚Âº da Compra: " + idCompra + "\nTotal: R$ " + String.format("%.2f", total),
                     "PARABÉNS, REI!", JOptionPane.INFORMATION_MESSAGE);
 
             // LIMPA TUDO
@@ -845,7 +847,7 @@ public class Form_Compra extends javax.swing.JDialog {
         List<ItensCompras> itens = new ArrayList<>();
 
         try {
-            //System.out.println("=== Início da Extração de Itens do Carrinho ===");
+            //System.out.println("=== início da Extração de Itens do Carrinho ===");
             for (int i = 0; i < Carrinho.getRowCount(); i++) {
                 try {
                     // Obtendo dados da tabela
@@ -867,15 +869,15 @@ public class Form_Compra extends javax.swing.JDialog {
                     // Logs dos valores capturados
                     //System.out.println("Linha " + i + " - Código (String): " + codigoStr);
                     //System.out.println("Linha " + i + " - Quantidade (String): " + qtdStr);
-                    //System.out.println("Linha " + i + " - Preço (String): " + precoStr);
-                    // Conversões para os tipos corretos
+                    //System.out.println("Linha " + i + " - preço (String): " + precoStr);
+                    // Conversàµes para os tipos corretos
                     int produtoId = Integer.parseInt(codigoStr);
                     double quantidade = Double.parseDouble(qtdStr.replace(",", "."));
                     double precoCompra = Double.parseDouble(precoStr.replace(".", "").replace(",", "."));
 
                     // Validação
                     if (produtoId <= 0 || quantidade <= 0 || precoCompra <= 0) {
-                        //System.out.println("Valores inválidos na linha " + i + ". ProdutoID: " + produtoId + ", Quantidade: " + quantidade + ", Preço: " + precoCompra);
+                        //System.out.println("Valores inválidos na linha " + i + ". ProdutoID: " + produtoId + ", Quantidade: " + quantidade + ", preço: " + precoCompra);
                         continue; // Ignora esta linha
                     }
 
@@ -885,12 +887,12 @@ public class Form_Compra extends javax.swing.JDialog {
                     item.setQtd(quantidade);
                     item.setPrecoCompra(precoCompra);
 
-                    // Adiciona à lista
+                    // Adiciona à  lista
                     itens.add(item);
 
-                    //System.out.println("Linha " + i + " adicionada com sucesso! ProdutoID: " + produtoId + ", Quantidade: " + quantidade + ", Preço: " + precoCompra);
+                    //System.out.println("Linha " + i + " adicionada com sucesso! ProdutoID: " + produtoId + ", Quantidade: " + quantidade + ", preço: " + precoCompra);
                 } catch (NumberFormatException e) {
-                    System.out.println("Erro de conversão na linha " + i + ". Valores: Código, Qtd ou Preço podem estar em formato inválido.");
+                    System.out.println("Erro de conversão na linha " + i + ". Valores: Código, Qtd ou preço podem estar em formato inválido.");
                     e.printStackTrace();
                 }
             }
@@ -948,7 +950,7 @@ public class Form_Compra extends javax.swing.JDialog {
 
         public void CarregarCbx(String tabela, String valor, JComboBox<String> combo) {
             combo.removeAllItems();
-            combo.addItem("Selecione um fornecedor..."); // ? ITEM PADRÃO
+            combo.addItem("Selecione um fornecedor..."); // ? ITEM PADRàƒO
 
             String sql = "SELECT codCliFor, nomeCliFor FROM " + tabela + " WHERE Tipo = 'FOR' ORDER BY nomeCliFor";
             try (Connection con = Conexao.faz_conexao(); PreparedStatement stmt = con.prepareStatement(sql); ResultSet rs = stmt.executeQuery()) {

@@ -107,7 +107,7 @@ public class Form_Categoria extends JFrame {
             Categoria categoria = new Categoria();
             categoria.setNome(nome);
             categoria.setMultiplicador(multiplicador);
-            // ID n„o precisa setar ? o banco gera autom·tico
+            // ID n„o precisa setar ? o banco gera autom√°tico
 
             dao.salvar(categoria);
 

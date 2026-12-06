@@ -81,10 +81,10 @@ public class Form_DetalheVenda extends javax.swing.JDialog {
                         i.getProdutos().getId(),
                         i.getProdutos().getDescricao(),
                         String.format("%.3f", i.getQtd()),
-                        nf.format(i.getPrecoVenda()), // Preço unitário da época
+                        nf.format(i.getPrecoVenda()), // preço unitário da época
                         nf.format(i.getSubtotal()), // Subtotal do item
                         nf.format(acumulado), // ? ACUMULADO (pro cliente no PDF)
-                        nf.format(i.getPrecoMedioCusto()) // ? CUSTO MÉDIO (só pra você na tela!)
+                        nf.format(i.getPrecoMedioCusto()) // ? CUSTO MÉDIO (Só pra você na tela!)
                     });
                 }
             }
@@ -155,6 +155,7 @@ public class Form_DetalheVenda extends javax.swing.JDialog {
         jLabel5.setText("Total de Venda");
 
         jLabel6.setText("Observações");
+        jLabel6.setToolTipText("");
 
         txtIdVenda.setEnabled(false);
         txtIdVenda.addActionListener(new java.awt.event.ActionListener() {
@@ -290,7 +291,7 @@ public class Form_DetalheVenda extends javax.swing.JDialog {
 
     public void gerarCupomPDF() {
         JFileChooser fileChooser = new JFileChooser();
-        fileChooser.setDialogTitle("Salvar Cupom Não Fiscal");
+        fileChooser.setDialogTitle("Salvar Cupom não Fiscal");
         fileChooser.setFileFilter(new FileNameExtensionFilter("PDF Files", "pdf"));
         int userSelection = fileChooser.showSaveDialog(null);
 
@@ -309,7 +310,7 @@ public class Form_DetalheVenda extends javax.swing.JDialog {
 
                 // Cabeçalho do cupom (igual antes)
                 document.add(new Paragraph("********************************"));
-                document.add(new Paragraph(" Cupom Não Fiscal ", FontFactory.getFont(FontFactory.HELVETICA_BOLD, 12)));
+                document.add(new Paragraph(" Cupom não Fiscal ", FontFactory.getFont(FontFactory.HELVETICA_BOLD, 12)));
                 document.add(new Paragraph("********************************"));
                 document.add(new Paragraph("ID Venda: " + txtIdVenda.getText()));
                 document.add(new Paragraph("Total : " + txtTotalVenda.getText()));
@@ -328,7 +329,7 @@ public class Form_DetalheVenda extends javax.swing.JDialog {
                 tabela.addCell(getCell("Cod", PdfPCell.ALIGN_LEFT));
                 tabela.addCell(getCell("Produto", PdfPCell.ALIGN_LEFT));
                 tabela.addCell(getCell("Qtd", PdfPCell.ALIGN_CENTER));
-                tabela.addCell(getCell("Preço", PdfPCell.ALIGN_RIGHT));
+                tabela.addCell(getCell("preço", PdfPCell.ALIGN_RIGHT));
                 tabela.addCell(getCell("Subtotal", PdfPCell.ALIGN_RIGHT));
                 tabela.addCell(getCell("Acumulado", PdfPCell.ALIGN_RIGHT));
 
@@ -341,7 +342,7 @@ public class Form_DetalheVenda extends javax.swing.JDialog {
                     tabela.addCell(getCell(model.getValueAt(row, 0).toString(), PdfPCell.ALIGN_LEFT));     // Código
                     tabela.addCell(getCell(model.getValueAt(row, 1).toString(), PdfPCell.ALIGN_LEFT));     // Produto
                     tabela.addCell(getCell(model.getValueAt(row, 2).toString(), PdfPCell.ALIGN_CENTER));   // Qtd
-                    tabela.addCell(getCell(model.getValueAt(row, 3).toString(), PdfPCell.ALIGN_RIGHT));    // Preço Unit.
+                    tabela.addCell(getCell(model.getValueAt(row, 3).toString(), PdfPCell.ALIGN_RIGHT));    // preço Unit.
                     tabela.addCell(getCell(model.getValueAt(row, 4).toString(), PdfPCell.ALIGN_RIGHT));    // Subtotal
 
                     // === CÁLCULO SEGURO DO ACUMULADO ===
@@ -376,7 +377,7 @@ public class Form_DetalheVenda extends javax.swing.JDialog {
         String limpo = valor
                 .replace("R$", "")
                 .replace(" ", "")
-                .replace(" ", "") // esse espaço invisível maldito!
+                .replace("Ã‚Â ", "") // esse espaço invisível maldito!
                 .replace(".", "")
                 .replace(",", ".")
                 .trim();

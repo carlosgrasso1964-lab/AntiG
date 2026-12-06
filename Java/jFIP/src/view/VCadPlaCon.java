@@ -244,7 +244,7 @@ public class VCadPlaCon extends javax.swing.JInternalFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btSalvarActionPerformed
-        // Inserir novo usu√°rio na tablea dados_senha
+        // Inserir novo usu·rio na tablea dados_senha
         if (tfContaPrincipal.getText().equals("") || tfCodPrin.getText().equals("")) {
             JOptionPane.showMessageDialog(null, "CÛdigo ou nome da Conta Principal em branco!");
         } else {

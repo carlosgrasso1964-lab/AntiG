@@ -527,9 +527,9 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
             // Variáveis que vão receber os saldos transportados
 
-            double saldoCaixaBancoAnterior = 0.0;     // Saldo LIMPO (sem Empr�stimo)
+            double saldoCaixaBancoAnterior = 0.0;     // Saldo LIMPO (sem empréstimo)
 
-            double saldoEmprestimoAnterior = 0.0;     // Passivo de Empr�stimo (negativo)
+            double saldoEmprestimoAnterior = 0.0;     // Passivo de empréstimo (negativo)
 
 
 
@@ -605,7 +605,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
             } else {
 
-                // === PERÍODO ATUAL OU FUTURO: projeção confirmada + Empr�stimos até o dia anterior ===
+                // === PERÍODO ATUAL OU FUTURO: projeção confirmada + empréstimos até o dia anterior ===
 
 
 
@@ -637,7 +637,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-                // C4 - Empr�stimos obtidos (recurso 0080)
+                // C4 - Empréstimos obtidos (recurso 0080)
 
                 String sqlC4 = "SELECT COALESCE(SUM(Valor), 0) AS saldo FROM tbmovimento WHERE recurso = '0080' AND dtlancto <= ?;";
 
@@ -687,7 +687,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-                // Executa C4 - Empr�stimos
+                // Executa C4 - Empréstimos
 
                 stmtSaldo = con.prepareStatement(sqlC4);
 
@@ -699,15 +699,15 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
                     saldoEmprestimoAnterior = rsSaldo.getDouble("saldo");
 
-                    //System.out.println("Saldo Empr�stimos: " + saldoEmprestimoAnterior);
+                    //System.out.println("Saldo Empréstimos: " + saldoEmprestimoAnterior);
 
                     saldoEmprestimoAnterior = saldoEmprestimoAnterior * -1;
 
-                    //System.out.println("Mudando sinal Empr�stimos: " + saldoEmprestimoAnterior);
+                    //System.out.println("Mudando sinal Empréstimos: " + saldoEmprestimoAnterior);
 
                     saldoCaixaBancoAnterior += rsSaldo.getDouble("saldo");
 
-                    //System.out.println("Saldo Caixa deduzido Empr�stimos: " + saldoCaixaBancoAnterior);
+                    //System.out.println("Saldo Caixa deduzido Empréstimos: " + saldoCaixaBancoAnterior);
 
 
 
@@ -721,7 +721,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
             saldoInicialPeriodo = saldoCaixaBancoAnterior;     // Saldo LIMPO
 
-            saldoInicialEmprestimo = saldoEmprestimoAnterior;     // Saldo de Empr�stimo (geralmente negativo)
+            saldoInicialEmprestimo = saldoEmprestimoAnterior;     // Saldo de empréstimo (geralmente negativo)
 
 
 
@@ -1061,7 +1061,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
             // === CÁLCULO ACUMULATIVO ===
 
-            // A base de cálculo para o Saldo de Caixa/Banco (Limpo) e o Saldo de Empr�stimo (Passivo)
+            // A base de cálculo para o Saldo de Caixa/Banco (Limpo) e o Saldo de Empréstimo (Passivo)
 
             // foram carregadas no bloco anterior (período contínuo/futuro) através das variáveis de transporte.
 
@@ -1081,11 +1081,11 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
             double totalResultadoFinal = 0;
 
-            // Define o passivo inicial de Empr�stimo (Ex: -600.00)
+            // Define o passivo inicial de empréstimo (Ex: -600.00)
 
             // Este é o valor vindo do período anterior, que ser� usado UMA VEZ no primeiro mês.
 
-            double saldoBaseEmprestimo = saldoInicialEmprestimo; // ? Usa o Saldo de Empr�stimo Transportado
+            double saldoBaseEmprestimo = saldoInicialEmprestimo; // ? Usa o Saldo de Empréstimo Transportado
 
 
 
@@ -1135,7 +1135,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
                     } else {
 
-                        // Transporta o saldo final do mês anterior de Empr�stimo
+                        // Transporta o saldo final do mês anterior de empréstimo
 
                         saldoAcumuladoEmprestimo[i] = saldoAcumuladoEmprestimo[i - 1] + emprestimoMes;
 
@@ -1183,7 +1183,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-                // 2. Transporta o Empr�stimo Passivo
+                // 2. Transporta o Empréstimo Passivo
 
                 saldoTransportadoEmprestimo = saldoAcumuladoEmprestimo[indiceFinal];
 
@@ -1197,7 +1197,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-                // 2. Transporta o Empr�stimo Passivo (Fallback)
+                // 2. Transporta o Empréstimo Passivo (Fallback)
 
                 saldoTransportadoEmprestimo = saldoInicialEmprestimo;
 
@@ -1207,7 +1207,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-            // === SALDO ANTERIOR CORRETO (com efeito dos Empr�stimos) ===
+            // === SALDO ANTERIOR CORRETO (com efeito dos empréstimos) ===
 
             Object[] linhaSaldoAnt = new Object[14];
 
@@ -1377,7 +1377,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
             Object[] linhaSaldoEmprestimo = new Object[14];
 
-            linhaSaldoEmprestimo[0] = "Saldo Inicial Empr�stimo";
+            linhaSaldoEmprestimo[0] = "Saldo Inicial Empréstimo";
 
 
 
@@ -1477,7 +1477,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
             modelo.addRow(new Object[]{
 
-                "Saldo Empr�stimos C.Prazo",
+                "Saldo Empréstimos C.Prazo",
 
                 formatarNegativo(saldoAcumuladoEmprestimo[0]),
 
@@ -1515,9 +1515,9 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
             Object[] linhaSaldoFinal = new Object[14];
 
-            // ATENÇÃO: Mudando o nome da linha para refletir a variável 'saldosFinais' (sem Empr�stimo)
+            // ATENÇÃO: Mudando o nome da linha para refletir a variável 'saldosFinais' (sem empréstimo)
 
-            linhaSaldoFinal[0] = "Saldo Final (Cx/Bcos/Poup)S/Empr�stimos";
+            linhaSaldoFinal[0] = "Saldo Final (Cx/Bcos/Poup)S/Empréstimos";
 
             double saldoFinalTotalComEmprestimo = 0.0; // Variável para guardar o saldo TOTAL do último mês
 
@@ -1537,13 +1537,13 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-                    // 2. Cálculo do Saldo TOTAL (Caixa/Banco Limpo + Empr�stimo Acumulado)
+                    // 2. Cálculo do Saldo TOTAL (Caixa/Banco Limpo + Empréstimo Acumulado)
 
                     // O saldo final total de cada mês é a soma dos dois acumulados:
 
                     //saldoFinalTotalComEmprestimo = saldosFinais[i] + saldoAcumuladoEmprestimo[i];
 
-                    // 3. TRANSPORTE: O valor FINAL que ser� transportado é o TOTAL (com Empr�stimo)
+                    // 3. TRANSPORTE: O valor FINAL que ser� transportado é o TOTAL (com empréstimo)
 
                     // Isso deve ser feito APENAS para o último mês do loop, mas vamos calcular 
 
@@ -1571,11 +1571,11 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-            // === SALDO TOTAL DISPONÍVEL (com efeito dos Empr�stimos) ===
+            // === SALDO TOTAL DISPONÍVEL (com efeito dos empréstimos) ===
 
             Object[] linhaSaldoTotal = new Object[14];
 
-            linhaSaldoTotal[0] = "Saldo Total Dispon�vel(C/Empr�stimos)";
+            linhaSaldoTotal[0] = "Saldo Total Dispon�vel(C/Empréstimos)";
 
 
 
@@ -1763,7 +1763,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-    // Só para deixar os Empr�stimos com sinal invertido na tela
+    // Só para deixar os empréstimos com sinal invertido na tela
 
     private String formatarEmprestimoVisual(double valor, boolean inverterSinal) {
 

@@ -173,9 +173,9 @@ public class Form_Produtos extends javax.swing.JDialog {
                 quantidadeFormat.format(p.getQtd_estoque()), // Qtd. Estoque
                 p.getCliFor().getNomeCliFor(), // Fornecedor
                 quantidadeFormat.format(p.getQtd_estoqueMinimo()), // Est. Mínimo
-                quantidadeFormat.format(p.getQtd_estoqueMaximo()), // Est. Máximo
-                moedaFormat.format(p.getPrecoMedioCusto()), // Preço Médio Custo
-                moedaFormat.format(p.getPrecoVenda()), // Preço Venda
+                quantidadeFormat.format(p.getQtd_estoqueMaximo()), // Est. MÃ¡ximo
+                moedaFormat.format(p.getPrecoMedioCusto()), // preço Médio Custo
+                moedaFormat.format(p.getPrecoVenda()), // preço Venda
                 p.getCategoria().getId() // Categoria ID
             });
         }
@@ -257,11 +257,13 @@ public class Form_Produtos extends javax.swing.JDialog {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jLabel2.setText("Código: ");
+        jLabel2.setText("Código:");
+        jLabel2.setToolTipText("");
 
         txtCodigo.setEditable(false);
 
         jLabel3.setText("Descrição");
+        jLabel3.setToolTipText("");
 
         txtDescricao.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -280,6 +282,7 @@ public class Form_Produtos extends javax.swing.JDialog {
         });
 
         jLabel4.setText("Custo Médio");
+        jLabel4.setToolTipText("");
 
         jLabel9.setText("Qtd. Estoque: ");
 
@@ -307,12 +310,14 @@ public class Form_Produtos extends javax.swing.JDialog {
         jLabel16.setText("Fornecedor");
 
         jLabel10.setText("Estoque Mínimo");
+        jLabel10.setToolTipText("");
 
         jLabel11.setText("Estoque Máximo");
 
         jLabel5.setText("Categoria");
 
         jLabel6.setText("Preço Venda");
+        jLabel6.setToolTipText("");
 
         javax.swing.GroupLayout painel_dados_pessoaisLayout = new javax.swing.GroupLayout(painel_dados_pessoais);
         painel_dados_pessoais.setLayout(painel_dados_pessoaisLayout);
@@ -404,7 +409,8 @@ public class Form_Produtos extends javax.swing.JDialog {
 
         painel_guias.addTab("Dados do produto", painel_dados_pessoais);
 
-        jLabel15.setText("Descrição: ");
+        jLabel15.setText("Descrição:");
+        jLabel15.setToolTipText("");
 
         txtPesquisaDescricao.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -429,7 +435,7 @@ public class Form_Produtos extends javax.swing.JDialog {
 
             },
             new String [] {
-                "codigo", "descrição", "qtd. estoque", "fornecedor", "est.Minimo", "est.Máximo", "preço médio cst", "preço venda", "categoria id"
+                "codigo", "descrição", "qtd. estoque", "fornecedor", "est.Mínimo", "est.Máximo", "preço médio cst", "preço venda", "categoria id"
             }
         ));
         tabela.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -539,7 +545,7 @@ public class Form_Produtos extends javax.swing.JDialog {
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(painel_guias, javax.swing.GroupLayout.DEFAULT_SIZE, 323, Short.MAX_VALUE)
+                .addComponent(painel_guias)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 17, Short.MAX_VALUE)
@@ -566,10 +572,10 @@ public class Form_Produtos extends javax.swing.JDialog {
                 return;
             }
 
-            // Preço de custo
+            // preço de custo
             double precoCusto = parseMoeda(txtPreco.getText());
             if (precoCusto <= 0) {
-                JOptionPane.showMessageDialog(this, "Preço de custo inválido!");
+                JOptionPane.showMessageDialog(this, "preço de custo inválido!");
                 txtPreco.requestFocus();
                 return;
             }
@@ -592,7 +598,7 @@ public class Form_Produtos extends javax.swing.JDialog {
             String nomeCat = (String) cbCategorias.getSelectedItem();
             Categoria categoria = new CategoriaDAO().buscarPorNome(nomeCat);
             if (categoria == null) {
-                JOptionPane.showMessageDialog(this, "Categoria inválida!");
+                JOptionPane.showMessageDialog(this, "Categoria Inválida");
                 return;
             }
             obj.setCategoria(categoria);
@@ -606,7 +612,7 @@ public class Form_Produtos extends javax.swing.JDialog {
             // Salva no banco
             new ProdutosDAO().salvar(obj);
 
-            JOptionPane.showMessageDialog(this, "Produto cadastrado com sucesso!\nPreço de Venda: " + formatarMoeda(obj.getPrecoVenda()));
+            JOptionPane.showMessageDialog(this, "Produto cadastrado com sucesso!\npreço de Venda: " + formatarMoeda(obj.getPrecoVenda()));
             new LimpaTela().LimpaTela(painel_dados_pessoais);
             listar();
 
@@ -825,7 +831,7 @@ public class Form_Produtos extends javax.swing.JDialog {
             // PREÇO DE CUSTO
             double precoCusto = parseMoeda(txtPreco.getText());
             if (precoCusto <= 0) {
-                JOptionPane.showMessageDialog(this, "Preço de custo inválido!");
+                JOptionPane.showMessageDialog(this, "preço de custo inválido!");
                 txtPreco.requestFocus();
                 return;
             }
@@ -848,14 +854,14 @@ public class Form_Produtos extends javax.swing.JDialog {
             String nomeCat = (String) cbCategorias.getSelectedItem();
             Categoria categoria = new CategoriaDAO().buscarPorNome(nomeCat);
             if (categoria == null) {
-                JOptionPane.showMessageDialog(this, "Categoria inválida!");
+                JOptionPane.showMessageDialog(this, "Categoria Inválida");
                 return;
             }
             obj.setCategoria(categoria);
 
             // AQUI É O SEGREDO: VOCÊ PODE ESCOLHER ENTRE:
             // 1. Usar preço de venda MANUAL (do txtPrecoVd) ? prioridade
-            // 2. Se estiver vazio ou zero ? calcular automático
+            // 2. Se estiver vazio ou zero ? calcular automÃ¡tico
 //            double precoVendaManual = parseMoeda(txtPrecoVd.getText());
 //
 //            if (precoVendaManual > 0) {
@@ -874,7 +880,7 @@ public class Form_Produtos extends javax.swing.JDialog {
                 obj.setPrecoVenda(precoVendaDigitado);
                 txtPrecoVd.setText(formatarMoeda(precoVendaDigitado)); // formata bonitinho
             } else {
-                // Campo vazio ou inválido ? calcula automático
+                // Campo vazio ou inválido ? calcula automÃ¡tico
                 obj.calcularPrecoVenda();
                 txtPrecoVd.setText(formatarMoeda(obj.getPrecoVenda()));
             }
@@ -883,7 +889,7 @@ public class Form_Produtos extends javax.swing.JDialog {
             new ProdutosDAO().atualizar(obj);
 
             JOptionPane.showMessageDialog(this,
-                    "Produto atualizado com sucesso!\nPreço de Venda: " + formatarMoeda(obj.getPrecoVenda()),
+                    "Produto atualizado com sucesso!\npreço de Venda: " + formatarMoeda(obj.getPrecoVenda()),
                     "Sucesso", JOptionPane.INFORMATION_MESSAGE);
 
             new LimpaTela().LimpaTela(painel_dados_pessoais);
@@ -916,7 +922,7 @@ public class Form_Produtos extends javax.swing.JDialog {
         try {
             ProdutosDAO dao = new ProdutosDAO();
 
-            // Busca descrição só pra confirmar na mensagem
+            // Busca Descrição Só pra confirmar na mensagem
             String descricao = dao.buscarDescricaoPorId(id);
 
             int confirma = JOptionPane.showConfirmDialog(this,
@@ -924,7 +930,7 @@ public class Form_Produtos extends javax.swing.JDialog {
                     "Confirmação", JOptionPane.YES_NO_OPTION);
 
             if (confirma == JOptionPane.YES_OPTION) {
-                dao.excluir(id);  // ? CORRIGIDO: agora passa só o ID!
+                dao.excluir(id);  // ? CORRIGIDO: agora passa Só o ID!
 
                 JOptionPane.showMessageDialog(this, "Produto excluído com sucesso!");
                 new LimpaTela().LimpaTela(painel_dados_pessoais);
@@ -961,7 +967,7 @@ public class Form_Produtos extends javax.swing.JDialog {
     private void txtDescricaoKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtDescricaoKeyPressed
 
         if (evt.getKeyCode() == KeyEvent.VK_ENTER) { // Verifica se a tecla ENTER foi pressionada
-            String nome = txtDescricao.getText(); // Obtém o texto digitado no campo descrição
+            String nome = txtDescricao.getText(); // Obtém o texto digitado no campo Descrição
             Produtos obj = new Produtos();
             ProdutosDAO dao;
 
@@ -970,8 +976,8 @@ public class Form_Produtos extends javax.swing.JDialog {
                 obj = dao.buscarPorNome(nome); //BuscarProdutos(nome); // Busca o produto pelo nome
 
                 if (obj.getDescricao() != null) { // Se o produto foi encontrado
-                    txtCodigo.setText(String.valueOf(obj.getId())); // Preenche o campo código
-                    txtDescricao.setText(obj.getDescricao()); // Preenche o campo descrição
+                    txtCodigo.setText(String.valueOf(obj.getId())); // Preenche o campo Código
+                    txtDescricao.setText(obj.getDescricao()); // Preenche o campo Descrição
 
                     // Formata a quantidade em estoque com 3 casas decimais
                     String qtdEstoqueFormatada = String.format("%.3f", obj.getQtd_estoque());
@@ -1020,7 +1026,7 @@ public class Form_Produtos extends javax.swing.JDialog {
     }//GEN-LAST:event_txtPesquisaDescricaoActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        dispose(); // Fecha o formulário
+        dispose(); // Fecha o formulÃ¡rio
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void txtQtdEstoqueActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtQtdEstoqueActionPerformed
@@ -1070,7 +1076,7 @@ public class Form_Produtos extends javax.swing.JDialog {
                 JOptionPane.showMessageDialog(this, "Erro ao carregar imagem: " + e.getMessage(), "Erro de Imagem", JOptionPane.WARNING_MESSAGE);
             }
 
-            // Título
+            // título
             Font fontTitulo = new Font(Font.FontFamily.HELVETICA, 16, Font.BOLD);
             Paragraph titulo = new Paragraph("Listagem de Produtos em Estoque", fontTitulo);
             titulo.setAlignment(Element.ALIGN_CENTER);
@@ -1094,7 +1100,7 @@ public class Form_Produtos extends javax.swing.JDialog {
 
             // Cabeçalhos
             Font fontCabecalho = new Font(Font.FontFamily.HELVETICA, 10, Font.BOLD);
-            String[] colunas = {"Código", "Descrição", "Qtd. Estoque", "Fornecedor", "Est. Mínimo", "Est. Máximo", "Preço Médio Custo", "Preço Venda", "Categoria ID"};
+            String[] colunas = {"Código", "Descrição", "Qtd. Estoque", "Fornecedor", "Est. Mínimo", "Est. Máximo", "preço Médio Custo", "preço Venda", "Categoria ID"};
             for (String coluna : colunas) {
                 PdfPCell cell = new PdfPCell(new Phrase(coluna, fontCabecalho));
                 cell.setHorizontalAlignment(Element.ALIGN_CENTER);
@@ -1113,8 +1119,8 @@ public class Form_Produtos extends javax.swing.JDialog {
                 tabela.addCell(p.getCliFor().getNomeCliFor()); // Fornecedor
                 tabela.addCell(quantidadeFormat.format(p.getQtd_estoqueMinimo())); // Est. Mínimo
                 tabela.addCell(quantidadeFormat.format(p.getQtd_estoqueMaximo())); // Est. Máximo
-                tabela.addCell(moedaFormat.format(p.getPrecoMedioCusto())); // Preço Médio Custo
-                tabela.addCell(moedaFormat.format(p.getPrecoVenda())); // Preço Venda
+                tabela.addCell(moedaFormat.format(p.getPrecoMedioCusto())); // preço Médio Custo
+                tabela.addCell(moedaFormat.format(p.getPrecoVenda())); // preço Venda
                 tabela.addCell(String.valueOf(p.getCategoria().getId())); // Categoria ID
             }
 

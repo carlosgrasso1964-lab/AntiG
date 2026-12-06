@@ -126,6 +126,7 @@ public class Form_Pagamentos extends javax.swing.JDialog {
         jLabel6.setText("Total");
 
         jLabel7.setText("Observações");
+        jLabel7.setToolTipText("");
 
         txtDinheiro.setHorizontalAlignment(javax.swing.JTextField.CENTER);
 
@@ -264,7 +265,7 @@ public class Form_Pagamentos extends javax.swing.JDialog {
 
     public void carregarDados() {
         DefaultTableModel model = new DefaultTableModel(
-                new Object[]{"ID", "Descrição", "Qtd", "Preço Unit.", "Subtotal"}, 0
+                new Object[]{"ID", "Descrição", "Qtd", "preço Unit.", "Subtotal"}, 0
         );
 
         NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.of("pt", "BR"));
@@ -342,7 +343,7 @@ public class Form_Pagamentos extends javax.swing.JDialog {
                 con.commit();
 
                 JOptionPane.showMessageDialog(this,
-                        "VENDA Nº " + v.getId() + " FINALIZADA COM SUCESSO!\n"
+                        "VENDA NÃ‚Âº " + v.getId() + " FINALIZADA COM SUCESSO!\n"
                         + "Troco: R$ " + String.format("%,.2f", totalPago - totalVenda),
                         "SUCESSO!", JOptionPane.INFORMATION_MESSAGE);
 

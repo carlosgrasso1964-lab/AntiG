@@ -98,12 +98,14 @@ public class Tela_de_ParcCart extends javax.swing.JFrame {
         jLabel5.setText("Documento:");
 
         jLabel6.setText("Emissão:");
+        jLabel6.setToolTipText("");
 
         jLabel7.setText("Vencimento:");
 
         jLabel8.setText("Valor da Parcela:");
 
         jLabel9.setText("Descrição:");
+        jLabel9.setToolTipText("");
 
         jLabel10.setText("Status:");
 
@@ -175,6 +177,7 @@ public class Tela_de_ParcCart extends javax.swing.JFrame {
         jLabel1.setFont(new java.awt.Font("Tahoma", 1, 24)); // NOI18N
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("P a r c e l a m e n t o  - C a r t õ e s");
+        jLabel1.setToolTipText("");
 
         buttonGroup1.add(jRadioButtonMensal);
         jRadioButtonMensal.setText("Mensal");
@@ -269,6 +272,7 @@ public class Tela_de_ParcCart extends javax.swing.JFrame {
         );
 
         jLabel12.setText("Classificação:");
+        jLabel12.setToolTipText("");
 
         jComboBoxClass.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Selecione a Classificação" }));
         jComboBoxClass.addActionListener(new java.awt.event.ActionListener() {
@@ -521,7 +525,7 @@ public class Tela_de_ParcCart extends javax.swing.JFrame {
 
     private void jButtonGerarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonGerarActionPerformed
 
-        int Parcelas = Integer.parseInt(jTextFieldParcelas.getText());  //Número de Parcelas
+        int Parcelas = Integer.parseInt(jTextFieldParcelas.getText());  //número de Parcelas
         BigDecimal Princ = BigDecimal.ZERO;
         BigDecimal LiqParc = BigDecimal.ZERO;
         BigDecimal difer = BigDecimal.ZERO;
@@ -534,7 +538,7 @@ public class Tela_de_ParcCart extends javax.swing.JFrame {
             LiqParc = vrParcela;
         } else {
             Princ = new BigDecimal(jTextFieldVrCompra.getText().replaceAll(",", "."));
-            BigDecimal meValor = Princ.divide(new BigDecimal(Parcelas), 10, RoundingMode.HALF_UP); // Divisão com precisão extra
+            BigDecimal meValor = Princ.divide(new BigDecimal(Parcelas), 10, RoundingMode.HALF_UP); // divisão com precisão extra
             BigDecimal Valor = meValor.setScale(2, RoundingMode.FLOOR);
             LiqParc = Valor;
 
@@ -545,8 +549,8 @@ public class Tela_de_ParcCart extends javax.swing.JFrame {
 
             // Verifica se há diferença (positiva ou negativa)
             if (difer.compareTo(BigDecimal.ZERO) != 0) {
-                String msg = "Diferença de " + difer + " encontrada.\n"
-                        + "Em qual parcela (1 a " + Parcelas + ") deseja lançar?";
+                String msg = "diferença de " + difer + " encontrada.\n"
+                        + "Em qual parcela (1 a " + Parcelas + ") deseja Lançar?";
 
                 String escolha = JOptionPane.showInputDialog(null, msg);
 
@@ -556,31 +560,31 @@ public class Tela_de_ParcCart extends javax.swing.JFrame {
 
                         // Valida se o número digitado está dentro do intervalo real
                         if (idsc < 1 || idsc > Parcelas) {
-                            idsc = 1; // Padrão caso digite fora do range
-                            JOptionPane.showMessageDialog(null, "Parcela inválida! A diferença será lançada na parcela 1.");
+                            idsc = 1; // padrão caso digite fora do range
+                            JOptionPane.showMessageDialog(null, "Parcela Inválida! A diferença será Lançada na parcela 1.");
                         }
                     } else {
-                        // Se o usuário cancelar ou deixar vazio, assume a primeira parcela
+                        // Se o Usuário cancelar ou deixar vazio, assume a primeira parcela
                         idsc = 1;
                     }
                 } catch (NumberFormatException e) {
-                    // Se o usuário digitar letras em vez de números
+                    // Se o Usuário digitar letras em vez de números
                     idsc = 1;
-                    JOptionPane.showMessageDialog(null, "Entrada inválida. A diferença será lançada na parcela 1.");
+                    JOptionPane.showMessageDialog(null, "Entrada inválida. A diferença será Lançada na parcela 1.");
                 }
             }
         }
 
         String opc = buttonGroup1.getSelection().getActionCommand();
 
-        Object[] options = {"Sim", "Não"};
+        Object[] options = {"Sim", "não"};
         int i1 = JOptionPane.showOptionDialog(null, "Corrige Data da Emissão?", "Corrige Emissão",
                 JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
 
         boolean corrigeEmi = (i1 == JOptionPane.YES_OPTION);
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
 
-        try (Connection con = Conexao.faz_conexao()) { // Uma única conexão para todas as parcelas
+        try (Connection con = Conexao.faz_conexao()) { // Uma Ãºnica conexão para todas as parcelas
 
             // Criamos calendários baseados nos campos de texto ANTES do loop
             Calendar calEmi = Calendar.getInstance();
@@ -621,7 +625,7 @@ public class Tela_de_ParcCart extends javax.swing.JFrame {
                         // Atualiza a data de Vencimento SEMPRE
                         calVcto.add(field, amount);
 
-                        // Atualiza a data de Emissão SOMENTE se o usuário confirmou a correção
+                        // Atualiza a data de Emissão SOMENTE se o Usuário confirmou a correção
                         if (corrigeEmi) {
                             calEmi.add(field, amount);
                         }
@@ -645,7 +649,7 @@ public class Tela_de_ParcCart extends javax.swing.JFrame {
                 con.rollback(); // Desfaz tudo se um único insert falhar
                 throw e;
             }
-            JOptionPane.showMessageDialog(null, "Parcelamento de cartões gerado com sucesso!");
+            JOptionPane.showMessageDialog(null, "Parcelamento de Cartões gerado com sucesso!");
 
             //Limpar dados dos campos
             jTextFieldVrCompra.setText("");
@@ -676,7 +680,7 @@ public class Tela_de_ParcCart extends javax.swing.JFrame {
         String sql = "INSERT INTO tbmovimento(recurso,vrecurso,clifor,vCliFor,dtlancto,dtEmi,dtVcto,documento,classif,Descr,valor,dtApr,statusMov,Prev) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
 
         try (PreparedStatement stmt = con.prepareStatement(sql)) {
-            // 1. Lógica da Diferença: Aplica a diferença apenas na parcela escolhida (idsc)
+            // 1. Lógica da diferença: Aplica a diferença apenas na parcela escolhida (idsc)
             BigDecimal valorFinal = liq;
             if ((i + 1) == idsc) {
                 valorFinal = liq.add(dif);
@@ -684,7 +688,7 @@ public class Tela_de_ParcCart extends javax.swing.JFrame {
 
             valorFinal = valorFinal.abs();
             // 2. Definição de Recurso e Valor (Sinal)
-            // tipoIns: "1" = Recurso (Entrada/Positivo), "2" = Pagamento (Saída/Negativo), "3" = Cartão
+            // tipoIns: "1" = Recurso (Entrada/Positivo), "2" = Pagamento (saída/Negativo), "3" = Cartão
             if (tipoIns.equals("1")) {
                 stmt.setString(1, "0079");
                 stmt.setString(2, "2.001.003");
@@ -718,7 +722,7 @@ public class Tela_de_ParcCart extends javax.swing.JFrame {
             if (tipoIns.equals("3")) {
                 // Cartão não costuma ter data de aprovação imediata no seu modelo
                 stmt.setNull(12, java.sql.Types.DATE);
-                stmt.setString(13, ""); // Status vazio para cartão
+                stmt.setString(13, ""); // Status vazio para Cartão
             } else {
                 // Recurso e Pagamento entram como liquidados (PG)
                 stmt.setDate(12, dataVcto);
@@ -784,7 +788,7 @@ public class Tela_de_ParcCart extends javax.swing.JFrame {
     private void jTextFieldPrevFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTextFieldPrevFocusLost
         String texto = jTextFieldPrev.getText().trim();
         if (!texto.equals("V") && !texto.equals("F") && !texto.equals("v") && !texto.equals("f")) {
-            JOptionPane.showMessageDialog(null, "Entrada inválida! Por favor, insira 'V' ou 'F'.", "Erro", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, "Entrada Inválida Por favor, insira 'V' ou 'F'.", "Erro", JOptionPane.ERROR_MESSAGE);
             jTextFieldPrev.setText("");
             jTextFieldPrev.requestFocus();
         } else if (texto.equals("v") || texto.equals("f")) {

@@ -29,7 +29,7 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
-import modelos.ProjetosEtapasHierarquicoTableModel;
+import model.ProjetosEtapasHierarquicoTableModel;
 import org.jfree.chart.ChartFactory;
 import org.jfree.chart.ChartFrame;
 import org.jfree.chart.JFreeChart;
@@ -54,7 +54,7 @@ import java.util.logging.Logger;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.filechooser.FileNameExtensionFilter;
-import modelos.ProjetoEtapaHierarquico;
+import model.ProjetoEtapaHierarquico;
 import org.jfree.data.time.TimePeriod;
 import org.jfree.chart.ChartFactory;
 import org.jfree.chart.ChartFrame;
@@ -157,6 +157,7 @@ public class Tela_Consulta_Projetos extends javax.swing.JFrame {
         );
 
         btnConcluidos.setText("Concluídos");
+        btnConcluidos.setToolTipText("");
         btnConcluidos.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnConcluidosActionPerformed(evt);
@@ -164,6 +165,7 @@ public class Tela_Consulta_Projetos extends javax.swing.JFrame {
         });
 
         btnNaoConcluidos.setText("Não Concluídos");
+        btnNaoConcluidos.setToolTipText("");
         btnNaoConcluidos.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnNaoConcluidosActionPerformed(evt);
@@ -263,7 +265,7 @@ public class Tela_Consulta_Projetos extends javax.swing.JFrame {
 
         // Criar gráfico
         JFreeChart chart = ChartFactory.createGanttChart(
-                "Gráfico de Gantt - Cronograma de Projetos e Etapas",
+                "gráfico de Gantt - Cronograma de Projetos e Etapas",
                 "Projeto/Etapa",
                 "Tempo",
                 dataset,
@@ -274,12 +276,12 @@ public class Tela_Consulta_Projetos extends javax.swing.JFrame {
 
         CategoryPlot plot = chart.getCategoryPlot();
 
-        // === CONFIGURAÇÃO DO EIXO DE TEMPO ===
+        // === CONFIGURAà‡àƒO DO EIXO DE TEMPO ===
         DateAxis rangeAxis = (DateAxis) plot.getRangeAxis();
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
         rangeAxis.setDateFormatOverride(dateFormat);
 
-        // Reduzir margens para evitar "invasão" visual
+        // Reduzir margens para evitar "invasÃ£o" visual
         rangeAxis.setLowerMargin(0.02);  // 2% no início
         rangeAxis.setUpperMargin(0.05);  // 5% no fim
 
@@ -312,7 +314,7 @@ public class Tela_Consulta_Projetos extends javax.swing.JFrame {
 
         if (minDate != null && maxDate != null) {
             long duration = maxDate.getTime() - minDate.getTime();
-            long margin = duration / 20; // 5% de margem dinâmica
+            long margin = duration / 20; // 5% de margem dinà¢mica
 
             rangeAxis.setRange(
                     new Date(minDate.getTime() - margin),
@@ -327,13 +329,13 @@ public class Tela_Consulta_Projetos extends javax.swing.JFrame {
             legend.setPosition(RectangleEdge.BOTTOM);
         }
 
-        // Aparência geral
+        // aparência geral
         plot.setBackgroundPaint(Color.WHITE);
         plot.setRangeGridlinePaint(Color.LIGHT_GRAY);
         plot.setDomainGridlinePaint(Color.LIGHT_GRAY);
 
         // Exibir
-        ChartFrame frame = new ChartFrame("Gráfico de Gantt", chart);
+        ChartFrame frame = new ChartFrame("gráfico de Gantt", chart);
         frame.pack();
         frame.setVisible(true);
 
@@ -361,12 +363,12 @@ public class Tela_Consulta_Projetos extends javax.swing.JFrame {
 
                 // === LOGS DO PROJETO ===
                 System.out.println("=== PROJETO: " + projeto[1] + " ===");
-                System.out.println("Início Previsto (string): '" + projeto[2] + "'");
+                System.out.println("início Previsto (string): '" + projeto[2] + "'");
                 System.out.println("Fim Previsto (string): '" + projeto[3] + "'");
-                System.out.println("Início Realizado (string): '" + projeto[4] + "'");
+                System.out.println("início Realizado (string): '" + projeto[4] + "'");
                 System.out.println("Fim Realizado (string): '" + projeto[5] + "'");
 
-                // === PROJETO (usa apenas suas próprias datas) ===
+                // === PROJETO (usa apenas suas prÃ³prias datas) ===
                 TaskSeries seriesProjeto = new TaskSeries((String) projeto[1]);
 
                 Date inicioPrev = parseDateSafe((String) projeto[2], dateFormat);
@@ -375,9 +377,9 @@ public class Tela_Consulta_Projetos extends javax.swing.JFrame {
                 Date fimReal = parseDateSafe((String) projeto[5], dateFormat);
 
                 // Logs das datas parseadas do projeto
-                System.out.println("Início Previsto (Date): " + inicioPrev);
+                System.out.println("início Previsto (Date): " + inicioPrev);
                 System.out.println("Fim Previsto (Date): " + fimPrev);
-                System.out.println("Início Realizado (Date): " + inicioReal);
+                System.out.println("início Realizado (Date): " + inicioReal);
                 System.out.println("Fim Realizado (Date): " + fimReal);
 
                 // Adiciona as tasks do projeto
@@ -401,9 +403,9 @@ public class Tela_Consulta_Projetos extends javax.swing.JFrame {
                 System.out.println("--- Etapas do projeto " + projeto[1] + " (total: " + etapas.size() + ") ---");
                 for (Object[] etapa : etapas) {
                     System.out.println("Etapa: " + etapa[0]);
-                    System.out.println("  Início Previsto (string): '" + etapa[3] + "'");
+                    System.out.println("  início Previsto (string): '" + etapa[3] + "'");
                     System.out.println("  Fim Previsto (string): '" + etapa[4] + "'");
-                    System.out.println("  Início Realizado (string): '" + etapa[5] + "'");
+                    System.out.println("  início Realizado (string): '" + etapa[5] + "'");
                     System.out.println("  Fim Realizado (string): '" + etapa[6] + "'");
 
                     TaskSeries seriesEtapa = new TaskSeries("  " + (String) etapa[0]); // indentação
@@ -413,9 +415,9 @@ public class Tela_Consulta_Projetos extends javax.swing.JFrame {
                     Date eInicioReal = parseDateSafe((String) etapa[5], dateFormat);
                     Date eFimReal = parseDateSafe((String) etapa[6], dateFormat);
 
-                    System.out.println("  Início Previsto (Date): " + eInicioPrev);
+                    System.out.println("  início Previsto (Date): " + eInicioPrev);
                     System.out.println("  Fim Previsto (Date): " + eFimPrev);
-                    System.out.println("  Início Realizado (Date): " + eInicioReal);
+                    System.out.println("  início Realizado (Date): " + eInicioReal);
                     System.out.println("  Fim Realizado (Date): " + eFimReal);
 
                     if (eInicioPrev != null && eFimPrev != null) {
@@ -474,8 +476,8 @@ public class Tela_Consulta_Projetos extends javax.swing.JFrame {
     }//GEN-LAST:event_btnFecharActionPerformed
 
     private void btnConcluidosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnConcluidosActionPerformed
-        //tabelaProj.setModel(new ProjetosEtapasTableModel("Concluído"));
-        tabelaProj.setModel(new ProjetosEtapasHierarquicoTableModel("Concluído"));
+        //tabelaProj.setModel(new ProjetosEtapasTableModel("ConcluÃ­do"));
+        tabelaProj.setModel(new ProjetosEtapasHierarquicoTableModel("ConcluÃ­do"));
     }//GEN-LAST:event_btnConcluidosActionPerformed
 
     private void btnNaoConcluidosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNaoConcluidosActionPerformed
@@ -498,13 +500,13 @@ public class Tela_Consulta_Projetos extends javax.swing.JFrame {
             ProjetosEtapasHierarquicoTableModel model = new ProjetosEtapasHierarquicoTableModel(projetoId);
             if (model.getRowCount() == 0) {
                 JOptionPane.showMessageDialog(this, "Projeto com ID " + projetoId + " não encontrado.", "Erro", JOptionPane.ERROR_MESSAGE);
-                tabelaProj.setModel(new ProjetosEtapasHierarquicoTableModel("")); // Volta para a exibição padrão
+                tabelaProj.setModel(new ProjetosEtapasHierarquicoTableModel("")); // Volta para a exibiÃ§Ã£o padrão
             } else {
                 tabelaProj.setModel(model);
             }
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(this, "Por favor, insira um ID válido (número inteiro).", "Erro", JOptionPane.ERROR_MESSAGE);
-            tabelaProj.setModel(new ProjetosEtapasHierarquicoTableModel("")); // Volta para a exibição padrão
+            tabelaProj.setModel(new ProjetosEtapasHierarquicoTableModel("")); // Volta para a exibiÃ§Ã£o padrão
         }        // TODO add your handling code here:
     }//GEN-LAST:event_btn_AbrirActionPerformed
 
@@ -514,7 +516,7 @@ public class Tela_Consulta_Projetos extends javax.swing.JFrame {
             gerarRelatorioPDF();
             JOptionPane.showMessageDialog(this, "Relatório gerado com sucesso!", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Erro ao gerar o relatório: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Erro ao gerar o Relatório: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();
         }
     }//GEN-LAST:event_btnImprimirActionPerformed
@@ -557,7 +559,7 @@ public class Tela_Consulta_Projetos extends javax.swing.JFrame {
 //        Document document = new Document();
 //        PdfWriter writer = PdfWriter.getInstance(document, new FileOutputStream(outputFile));
 //
-//        // Adicionar evento de página para o rodapé
+//        // Adicionar evento de Página para o rodapé
 //        HeaderFooterPageEvent event = new HeaderFooterPageEvent();
 //        writer.setPageEvent(event);
 //
@@ -581,21 +583,21 @@ public class Tela_Consulta_Projetos extends javax.swing.JFrame {
 //            for (int i = 0; i < etapas.size(); i++) {
 //                Object[] etapa = etapas.get(i);
 //
-//                // Título do relatório
+//                // título do Relatório
 //                Paragraph title = new Paragraph("Relatório de Etapa", titleFont);
 //                title.setAlignment(Paragraph.ALIGN_CENTER);
 //                document.add(title);
 //                document.add(new Paragraph(" ", normalFont));
 //
-//                // Cabeçalho: Informações do Projeto
+//                // Cabeçalho: InformaÃ§àµes do Projeto
 //                document.add(new Paragraph("Projeto: " + nomeProjeto, boldFont));
-//                document.add(new Paragraph("Data Início Prev.: " + dataInicioPrevista, normalFont));
+//                document.add(new Paragraph("Data início Prev.: " + dataInicioPrevista, normalFont));
 //                document.add(new Paragraph("Data Fim Prev.: " + dataFimPrevista, normalFont));
-//                document.add(new Paragraph("Data Início Realiz.: " + dataInicioRealizada, normalFont));
+//                document.add(new Paragraph("Data início Realiz.: " + dataInicioRealizada, normalFont));
 //                document.add(new Paragraph("Data Fim Realiz.: " + dataFimRealizada, normalFont));
 //                document.add(new Paragraph(" ", normalFont));
 //
-//                // Corpo: Informações da Etapa
+//                // Corpo: InformaÃ§àµes da Etapa
 //                String nomeEtapa = (String) etapa[0];
 //                String prioridade = etapa[1] != null ? (String) etapa[1] : "N/A";
 //                String responsavel = etapa[2] != null ? (String) etapa[2] : "N/A";
@@ -606,15 +608,15 @@ public class Tela_Consulta_Projetos extends javax.swing.JFrame {
 //                String observacao = etapa[8] != null ? (String) etapa[8] : "N/A";
 //
 //                document.add(new Paragraph("Etapa: " + nomeEtapa, boldFont));
-//                document.add(new Paragraph("Responsável: " + responsavel, normalFont));
+//                document.add(new Paragraph("responsável: " + responsavel, normalFont));
 //                document.add(new Paragraph("Prioridade: " + prioridade, normalFont));
-//                document.add(new Paragraph("Data Início Prev.: " + etapaInicioPrevista, normalFont));
+//                document.add(new Paragraph("Data início Prev.: " + etapaInicioPrevista, normalFont));
 //                document.add(new Paragraph("Data Fim Prev.: " + etapaFimPrevista, normalFont));
-//                document.add(new Paragraph("Data Início Realiz.: " + etapaInicioRealizada, normalFont));
+//                document.add(new Paragraph("Data início Realiz.: " + etapaInicioRealizada, normalFont));
 //                document.add(new Paragraph("Data Fim Realiz.: " + etapaFimRealizada, normalFont));
 //                document.add(new Paragraph("Descrição da Etapa: " + observacao, normalFont));
 //
-//                // Adicionar uma nova página, exceto para a última etapa
+//                // Adicionar uma nova Página, exceto para a última etapa
 //                if (i < etapas.size() - 1) {
 //                    document.newPage();
 //                }
@@ -627,7 +629,7 @@ public class Tela_Consulta_Projetos extends javax.swing.JFrame {
         // Verifica se tem dados na tabela
         TableModel model = tabelaProj.getModel();
         if (!(model instanceof ProjetosEtapasHierarquicoTableModel)) {
-            JOptionPane.showMessageDialog(this, "Nenhum dado carregado para gerar relatório.", "Atenção", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Nenhum dado carregado para gerar Relatório.", "Atenção", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
@@ -635,7 +637,7 @@ public class Tela_Consulta_Projetos extends javax.swing.JFrame {
         List<ProjetoEtapaHierarquico> listaProjetos = hierarquicoModel.getDados();
 
         if (listaProjetos.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Nenhum projeto para gerar relatório.", "Atenção", JOptionPane.WARNING_MESSAGE);
+            JOptionPane.showMessageDialog(this, "Nenhum projeto para gerar Relatório.", "Atenção", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
@@ -686,8 +688,8 @@ public class Tela_Consulta_Projetos extends javax.swing.JFrame {
             tabela.setWidthPercentage(100);
             tabela.setWidths(new float[]{15, 8, 10, 10, 10, 10, 10, 8, 20, 12, 12, 10});
 
-            String[] cabecalho = {"Etapa", "Prioridade", "Responsável", "Início Prev.", "Fim Prev.",
-                "Início Real", "Fim Real", "Status", "Observações",
+            String[] cabecalho = {"Etapa", "Prioridade", "responsável", "início Prev.", "Fim Prev.",
+                "início Real", "Fim Real", "Status", "Observações",
                 "R$ Previsto", "$ Realizado", "% Executado"};
             for (String c : cabecalho) {
                 PdfPCell cell = new PdfPCell(new Phrase(c, negritoFont));
@@ -744,13 +746,13 @@ public class Tela_Consulta_Projetos extends javax.swing.JFrame {
             BigDecimal percentualProjeto = totalPrevisto.compareTo(BigDecimal.ZERO) == 0 ? BigDecimal.ZERO
                     : totalRealizado.divide(totalPrevisto, 4, RoundingMode.HALF_UP);
 
-            addTotalRow(totalTable, "TOTAL ORÇADO:", df.format(totalPrevisto), totalFont);
+            addTotalRow(totalTable, "TOTAL ORà‡ADO:", df.format(totalPrevisto), totalFont);
             addTotalRow(totalTable, "TOTAL REALIZADO:", df.format(totalRealizado), totalFont);
             addTotalRow(totalTable, "PERCENTUAL EXECUTADO:", pf.format(percentualProjeto), totalFont);
 
             documento.add(totalTable);
 
-            // Nova página se não for o último projeto
+            // Nova Página se não for o último projeto
             if (i < listaProjetos.size() - 1) {
                 documento.newPage();
             }
@@ -790,7 +792,7 @@ public class Tela_Consulta_Projetos extends javax.swing.JFrame {
 //                footer.setTotalWidth(document.getPageSize().getWidth() - document.leftMargin() - document.rightMargin());
 //                footer.setLockedWidth(true);
 //
-//                // Data e horário
+//                // Data e horÃ¡rio
 //                String dateTime = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"));
 //                PdfPCell cell = new PdfPCell(new Phrase(dateTime, footerFont));
 //                cell.setHorizontalAlignment(Element.ALIGN_LEFT);

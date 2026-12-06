@@ -43,7 +43,7 @@ public class Form_Vendas extends javax.swing.JDialog {
 
         // Modelo da tabela carrinho
         meus_produtos = new DefaultTableModel(
-                new Object[]{"ID", "Descrição", "Qtd", "Preço Unit.", "Subtotal"}, 0
+                new Object[]{"ID", "Descrição", "Qtd", "preço Unit.", "Subtotal"}, 0
         );
         Carrinho.setModel(meus_produtos);
 
@@ -55,7 +55,7 @@ public class Form_Vendas extends javax.swing.JDialog {
         // Carrega clientes no combo
         new CarregarCbx().CarregarCbx("tbclifor", "nomeCliFor", cbxClientes);
 
-        // Foco no código
+        // Foco no Código
         txtCodigo.requestFocus();
     }
 
@@ -244,10 +244,12 @@ public class Form_Vendas extends javax.swing.JDialog {
         painel_produto.setBorder(javax.swing.BorderFactory.createTitledBorder("Produto"));
 
         jLabel6.setText("Código:");
+        jLabel6.setToolTipText("");
 
         jLabel7.setText("Produto:");
 
         jLabel8.setText("Preço:");
+        jLabel8.setToolTipText("");
 
         jLabel9.setText("Estoque:");
 
@@ -656,7 +658,7 @@ public class Form_Vendas extends javax.swing.JDialog {
                 dados.addRow(new Object[]{
                     p.getId(),
                     p.getDescricao(),
-                    precoFormatado, // Preço formatado
+                    precoFormatado, // preço formatado
                     estoqueFormatado, // Quantidade formatada
                     p.getCliFor().getNomeCliFor()
                 });
@@ -859,10 +861,10 @@ public class Form_Vendas extends javax.swing.JDialog {
 
     private double formatarMoedaParaDouble(String valor) {
         try {
-            // Exibe o valor original para análise
+            // Exibe o valor original para Análise
             //System.out.println("Valor original antes de limpar: " + valor);
 
-            // Remove o símbolo "R$", remove todos os tipos de espaço (incluindo espaços invisíveis), pontos e vírgulas
+            // Remove o símbolo "R$", remove todos os tipos de espaço (incluindo espaços invisÃ­veis), pontos e vírgulas
             String valorLimpo = valor.replace("R$", "").replace("\u00A0", "").trim().replace(".", "").replace(",", ".");
 
             // Exibe o valor limpo antes de converter

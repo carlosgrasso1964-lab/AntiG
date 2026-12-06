@@ -150,7 +150,7 @@ public class Tela_de_Consulta_RD extends javax.swing.JFrame {
             }
         });
 
-        jButtonGraficoDesp.setText("Gráfico Despesas");
+        jButtonGraficoDesp.setText("gráfico Despesas");
         jButtonGraficoDesp.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         jButtonGraficoDesp.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -158,7 +158,7 @@ public class Tela_de_Consulta_RD extends javax.swing.JFrame {
             }
         });
 
-        jButtonGraficoRec.setText("Gráfico Receitas");
+        jButtonGraficoRec.setText("gráfico Receitas");
         jButtonGraficoRec.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         jButtonGraficoRec.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -234,7 +234,7 @@ public class Tela_de_Consulta_RD extends javax.swing.JFrame {
         rbCaixa.setText("Regime de Caixa");
 
         grupoRegime.add(rbCompetencia);
-        rbCompetencia.setText("Regime de Competência");
+        rbCompetencia.setText("Regime de CompetÃªncia");
 
         grupoRegime.add(rbVcto);
         rbVcto.setText("Vencimento");
@@ -337,7 +337,7 @@ public class Tela_de_Consulta_RD extends javax.swing.JFrame {
             return;
         }
 
-        // Variáveis para armazenar os valores das categorias
+        // variáveis para armazenar os valores das categorias
         double receitasOperacionais = 0.0;
         double receitasNaoOperacionais = 0.0;
         double despesasOperacionais = 0.0;
@@ -345,7 +345,7 @@ public class Tela_de_Consulta_RD extends javax.swing.JFrame {
         double totalReceitas = 0.0;
         double totalDespesas = 0.0;
 
-        // Declarações de variáveis de data no escopo do método
+        // DeclaraÃ§àµes de variáveis de data no escopo do método
         SimpleDateFormat formato_data = new SimpleDateFormat("dd/MM/yyyy");
         SimpleDateFormat formatoBanco = new SimpleDateFormat("yyyy-MM-dd");
         String dataTextoi = jFormattedTextFieldDataIni.getText();
@@ -363,7 +363,7 @@ public class Tela_de_Consulta_RD extends javax.swing.JFrame {
         String data_i = formatoBanco.format(data_i2);
         String data_f = formatoBanco.format(data_f2);
 
-        // Determinar o campo de data com base na seleção do usuário
+        // Determinar o campo de data com base na Seleção do Usuário
         String campoData;
         if (rbVcto.isSelected()) {
             campoData = "dtVcto";
@@ -373,7 +373,7 @@ public class Tela_de_Consulta_RD extends javax.swing.JFrame {
             campoData = "dtApr";
         }
 
-        // Consulta para totais do período selecionado
+        // Consulta para totais do Período selecionado
         Connection con2 = null;
         PreparedStatement stmt2 = null;
         ResultSet rs2 = null;
@@ -421,13 +421,13 @@ public class Tela_de_Consulta_RD extends javax.swing.JFrame {
                 if (stmt2 != null) {
                     stmt2.close();
                 }
-                // Não fechar con2 aqui para evitar "database closed"
+                // não fechar con2 aqui para evitar "database closed"
             } catch (SQLException ex) {
                 Logger.getLogger(Tela_de_Consulta_RD.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
 
-        // Mapa para armazenar os percentuais históricos por nome_C
+        // Mapa para armazenar os percentuais Históricos por nome_C
         Map<String, Double> percentuaisHistoricos = new HashMap<>();
         Connection conHist = null;
         PreparedStatement stmtHist = null;
@@ -440,7 +440,7 @@ public class Tela_de_Consulta_RD extends javax.swing.JFrame {
             java.time.LocalDate dataInicioHist = dataFim.minusMonths(24);
             String dataInicioHistStr = formatoBanco.format(java.util.Date.from(dataInicioHist.atStartOfDay(ZoneId.systemDefault()).toInstant()));
 
-            // Consulta para totais históricos por nome_S (últimos 24 meses)
+            // Consulta para totais Históricos por nome_S (último 24 meses)
             String sqlHistTotais = "SELECT nome_S, SUM(Valor) AS Total FROM viewmovrd WHERE nome_P <> 'NULO' AND " + campoData + " >= ? GROUP BY nome_S";
             stmtHist = conHist.prepareStatement(sqlHistTotais);
             stmtHist.setString(1, dataInicioHistStr);
@@ -461,7 +461,7 @@ public class Tela_de_Consulta_RD extends javax.swing.JFrame {
             rsHist.close();
             stmtHist.close();
 
-            // Consulta para totais históricos por nome_C (últimos 24 meses)
+            // Consulta para totais Históricos por nome_C (último 24 meses)
             String sqlHist = "SELECT nome_C, nome_S, SUM(Valor) AS Total FROM viewmovrd WHERE nome_P <> 'NULO' AND " + campoData + " >= ? GROUP BY nome_C, nome_S";
             stmtHist = conHist.prepareStatement(sqlHist);
             stmtHist.setString(1, dataInicioHistStr);
@@ -481,7 +481,7 @@ public class Tela_de_Consulta_RD extends javax.swing.JFrame {
             }
         } catch (SQLException ex) {
             Logger.getLogger(Tela_de_Consulta_RD.class.getName()).log(Level.SEVERE, null, ex);
-            JOptionPane.showMessageDialog(null, "Erro ao consultar históricos: " + ex.getMessage());
+            JOptionPane.showMessageDialog(null, "Erro ao consultar Históricos: " + ex.getMessage());
             return;
         } finally {
             try {
@@ -491,7 +491,7 @@ public class Tela_de_Consulta_RD extends javax.swing.JFrame {
                 if (stmtHist != null) {
                     stmtHist.close();
                 }
-                // Não fechar conHist aqui para evitar "database closed"
+                // não fechar conHist aqui para evitar "database closed"
             } catch (SQLException ex) {
                 Logger.getLogger(Tela_de_Consulta_RD.class.getName()).log(Level.SEVERE, null, ex);
             }
@@ -517,7 +517,7 @@ public class Tela_de_Consulta_RD extends javax.swing.JFrame {
             rs = stmt.executeQuery();
 
             DefaultTableModel modelo = new DefaultTableModel(
-                    new Object[]{"PRINCIPAL", "GRUPO", "CONTA", "TOTAL", "ACUMULADO", "PERCENTUAL", "MÉDIA HISTÓRICA (%)"},
+                    new Object[]{"PRINCIPAL", "GRUPO", "CONTA", "TOTAL", "ACUMULADO", "PERCENTUAL", "MÉDIA HISTà“RICA (%)"},
                     0
             );
             jTablePesquisa.setModel(modelo);
@@ -653,7 +653,7 @@ public class Tela_de_Consulta_RD extends javax.swing.JFrame {
         PrintRequestAttributeSet set = new HashPrintRequestAttributeSet();
         set.add(OrientationRequested.LANDSCAPE);
 
-        // Cabeçalho com as datas do período
+        // Cabeçalho com as datas do Período
         MessageFormat cabecalho = new MessageFormat(
                 "Receitas X Despesas - Período: " + dataInicial + " a " + dataFinal
         );
@@ -789,7 +789,7 @@ public class Tela_de_Consulta_RD extends javax.swing.JFrame {
         JFreeChart chart;
 
         public PieChartDesp() throws ParseException {
-            super("Gráfico Despesas no Período");
+            super("gráfico Despesas no Período");
             setSize(1000, 800);
             setLayout(null);
             setResizable(false);
@@ -818,7 +818,7 @@ public class Tela_de_Consulta_RD extends javax.swing.JFrame {
                 dataset.setValue(labels.get(i), values.get(i));
             }
             chart = ChartFactory.createPieChart(
-                    "Gráfico de Despesas por Período", //Titulo do grafico
+                    "gráfico de Despesas por Período", //Titulo do grafico
                     dataset, //data
                     true, //Legenda
                     true,
@@ -838,7 +838,7 @@ public class Tela_de_Consulta_RD extends javax.swing.JFrame {
         JFreeChart chart;
 
         public PieChartRec() throws ParseException {
-            super("Gráfico Receitas no Período");
+            super("gráfico Receitas no Período");
             setSize(1000, 800);
             setLayout(null);
             setResizable(false);
@@ -867,7 +867,7 @@ public class Tela_de_Consulta_RD extends javax.swing.JFrame {
                 dataset.setValue(labels.get(i), values.get(i));
             }
             chart = ChartFactory.createPieChart(
-                    "Gráfico de Receitas por Período", //Título do Gráfico
+                    "gráfico de Receitas por Período", //título do gráfico
                     dataset, //data
                     true, //Legenda
                     true,

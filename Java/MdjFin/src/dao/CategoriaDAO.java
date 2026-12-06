@@ -62,7 +62,7 @@ public class CategoriaDAO {
             if (linhas > 0) {
                 JOptionPane.showMessageDialog(null, "Categoria atualizada com sucesso!");
             } else {
-                JOptionPane.showMessageDialog(null, "Categoria não encontrada para atualização.");
+                JOptionPane.showMessageDialog(null, "Categoria não encontrada para atualizaà§à£o.");
             }
 
         } catch (SQLException e) {
@@ -82,14 +82,14 @@ public class CategoriaDAO {
             int linhas = ps.executeUpdate();
 
             if (linhas > 0) {
-                JOptionPane.showMessageDialog(null, "Categoria excluída com sucesso!");
+                JOptionPane.showMessageDialog(null, "Categoria excluà­da com sucesso!");
             } else {
-                JOptionPane.showMessageDialog(null, "Categoria não encontrada para exclusão.");
+                JOptionPane.showMessageDialog(null, "Categoria não encontrada para exclusà£o.");
             }
 
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null, 
-                "Não foi possível excluir.\nPossivelmente há produtos vinculados a esta categoria.", 
+                "não foi possà­vel excluir.\nPossivelmente há produtos vinculados a esta categoria.", 
                 "Erro", JOptionPane.ERROR_MESSAGE);
             throw e;
         }
@@ -171,10 +171,10 @@ public class CategoriaDAO {
                 }
             }
         }
-        return 1.0; // valor padrão se não encontrar
+        return 1.0; // valor padrà£o se não encontrar
     }
 
-    // ==================== BUSCAR NOME POR ID (útil em relatórios/PDV) ====================
+    // ==================== BUSCAR NOME POR ID (útil em Relatórios/PDV) ====================
     public String buscarNomePorId(int id) throws SQLException {
         String sql = "SELECT nome FROM tb_categorias WHERE id = ?";
 

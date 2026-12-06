@@ -29,8 +29,8 @@ public class ImprimirJTable implements Printable {
      */
     public ImprimirJTable(JTable tabela){
 
-        //MessageFormat cabecalho = new MessageFormat("RelatÃ³rio PrevisÃ£o de Caixa - ");
-        //MessageFormat rodape = new MessageFormat("PÃ¡gina {0,number,integer}");
+        //MessageFormat cabecalho = new MessageFormat("Relatório Previsão de Caixa - ");
+        //MessageFormat rodape = new MessageFormat("Página {0,number,integer}");
         //this.tabela.print(JTable.PrintMode.NORMAL,cabecalho, rodape);
         
         this.tabela = tabela;
@@ -41,13 +41,13 @@ public class ImprimirJTable implements Printable {
             try {
                 printerJob.print();
             } catch (PrinterException ex) {
-                JOptionPane.showMessageDialog(null, "Ocorreu um erro durante a impressão. \n" + ex.toString(), "Erro do Sistema", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(null, "Ocorreu um erro durante a Impressão. \n" + ex.toString(), "Erro do Sistema", JOptionPane.ERROR_MESSAGE);
             }
         }
     }
 
     /**
-     * Método responsável pela impressão da JTable
+     * Método responsável pela Impressão da JTable
      * @param g
      * @throws java.awt.print.PrinterException
      */
@@ -59,7 +59,7 @@ public class ImprimirJTable implements Printable {
         int fontHeight = graphics2d.getFontMetrics().getHeight();
         //int fontDesent = graphics2d.getFontMetrics().getDescent();
         
-        // Deixe espaÃ§o para o nÃºmero da pÃ¡gina
+        // Deixe espaà§o para o nàºmero da Página
         double pageHeight = pageFormat.getImageableHeight() - fontHeight;
         double pageWidth = pageFormat.getImageableWidth();
         double tableWidth = (double) tabela.getColumnModel().getTotalColumnWidth();
@@ -74,13 +74,13 @@ public class ImprimirJTable implements Printable {
         double pageHeightForTable = oneRowHeight * numRowsOnAPage;
         int totalNumPages = (int) Math.ceil(((double) tabela.getRowCount()) / numRowsOnAPage);
         if (pageIndex >= totalNumPages) {
-            return NO_SUCH_PAGE; //NÃ£o hÃ¡ mais pÃ¡ginas
+            return NO_SUCH_PAGE; //não há mais Páginas
         }
         graphics2d.translate(pageFormat.getImageableX(), pageFormat.getImageableY());
         graphics2d.translate(0f, headerHeightOnPage);
         graphics2d.translate(0f, -pageIndex * pageHeightForTable);
 
-        // Se este pedaço da tabela for menor que o tamanho disponí­vel,
+        // Se este pedaço da tabela for menor que o tamanho disponível,
         // recorte para os limites apropriados.
         if (pageIndex + 1 == totalNumPages) {
             int lastRowPrinted = numRowsOnAPage * pageIndex;
@@ -90,7 +90,7 @@ public class ImprimirJTable implements Printable {
                     (int) Math.ceil(tableWidthOnPage),
                     (int) Math.ceil(oneRowHeight * numRowsLeft)
             );
-        } // caso contrÃ¡rio, recorte para toda a Ã¡rea disponÃ­vel.
+        } // caso contrário, recorte para toda a área disponível.
         else {
             graphics2d.setClip(0,
                     (int) (pageHeightForTable * pageIndex),
@@ -107,7 +107,7 @@ public class ImprimirJTable implements Printable {
         graphics2d.setClip(0, 0,(int) Math.ceil(tableWidthOnPage),(int) Math.ceil(headerHeightOnPage));
         graphics2d.scale(scale, scale);
         //tabela.getTableHeader().add(s, tabela);
-        //tabela.getTableHeader().paint(graphics2d);	// pintar cabeÃ§alho no topo
+        //tabela.getTableHeader().paint(graphics2d);	// pintar cabeçalho no topo
         return Printable.PAGE_EXISTS;                   // continua imprimindo
     }
 }

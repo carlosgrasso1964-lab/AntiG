@@ -66,7 +66,7 @@ public class ConfTelaPrincipal extends JFrame {
                 // Salva no banco (se ainda usa)
                 ImageDBHandler.saveImageToDatabase(new File(destino));
 
-                // Atualiza o preview (opcional, mas ajuda o usuário)
+                // Atualiza o preview (opcional, mas ajuda o Usuário)
                 ImageIcon icon = new ImageIcon(destino);
                 Image scaled = icon.getImage().getScaledInstance(previewLabel.getWidth(), previewLabel.getHeight(), Image.SCALE_SMOOTH);
                 previewLabel.setIcon(new ImageIcon(scaled));

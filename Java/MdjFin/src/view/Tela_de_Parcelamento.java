@@ -107,7 +107,8 @@ public class Tela_de_Parcelamento extends javax.swing.JFrame {
 
         jCbxTipo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Selecione (\"E\"ntrada - \"S\"aída)", "E", "S" }));
 
-        jLabel2.setText("Valor da Operação :");
+        jLabel2.setText("Valor da Operação:");
+        jLabel2.setToolTipText("");
 
         jTextFieldVrCompra.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusLost(java.awt.event.FocusEvent evt) {
@@ -179,6 +180,7 @@ public class Tela_de_Parcelamento extends javax.swing.JFrame {
         });
 
         jLabel9.setText("Descrição:");
+        jLabel9.setToolTipText("");
 
         jLabel10.setText("Status:");
 
@@ -512,16 +514,16 @@ public class Tela_de_Parcelamento extends javax.swing.JFrame {
 
                 default ->
 
-                    System.out.println("Escolhida opção inválida! Escolha entre a 1 e 7");
+                    System.out.println("Escolhida opção Inválida Escolha entre a 1 e 7");
 
             }
 
             //Aqui criamos a opção corrige para atribuirmos sim(S) ou não(N)
             String corrige;
 
-            Object[] options = {"Sim", "Não"};
+            Object[] options = {"Sim", "não"};
 
-            // Aqui armazeno em corrige para saber se corrigimos a data de emissïão também de acordo com a opção escolhida
+            // Aqui armazeno em corrige para saber se corrigimos a data de emissà¯Ã£o também de acordo com a opção escolhida
             int i1 = JOptionPane.showOptionDialog(null, "Corrige Data da Emissão? !!", "Corrige Emissão",
                     JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
 
@@ -647,7 +649,7 @@ public class Tela_de_Parcelamento extends javax.swing.JFrame {
     private void jTextFieldPrevFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_jTextFieldPrevFocusLost
         String texto = jTextFieldPrev.getText().trim();
         if (!texto.equals("V") && !texto.equals("F") && !texto.equals("v") && !texto.equals("f")) {
-            JOptionPane.showMessageDialog(null, "Entrada inválida! Por favor, insira 'V' ou 'F'.", "Erro", JOptionPane.ERROR_MESSAGE);
+            JOptionPane.showMessageDialog(null, "Entrada Inválida Por favor, insira 'V' ou 'F'.", "Erro", JOptionPane.ERROR_MESSAGE);
             jTextFieldPrev.setText("");
             jTextFieldPrev.requestFocus();
         } else if (texto.equals("v") || texto.equals("f")) {

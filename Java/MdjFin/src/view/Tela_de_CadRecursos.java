@@ -72,8 +72,10 @@ public class Tela_de_CadRecursos extends javax.swing.JFrame {
         jLabel3.setText("Fonte");
 
         jLabel4.setText("Vínculo");
+        jLabel4.setToolTipText("");
 
         jPanel1.setBorder(javax.swing.BorderFactory.createTitledBorder("Ações"));
+        jPanel1.setName(""); // NOI18N
 
         btSalvar.setText("Salvar");
         btSalvar.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
@@ -180,7 +182,7 @@ public class Tela_de_CadRecursos extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Cod", "Fonte", "Agência", "Fluxo", "Limite", "Abertura", "Encerramento", "Status", "Vinculo"
+                "Cod", "Fonte", "Agência", "Fluxo", "Limite", "Abertura", "Encerramento", "Status", "Vínculo"
             }
         ));
         tbDados.setSelectionBackground(new java.awt.Color(255, 255, 204));
@@ -474,7 +476,7 @@ public class Tela_de_CadRecursos extends javax.swing.JFrame {
 
     private void btnExcluirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExcluirActionPerformed
         if (tfCod.getText().equals("")) {
-            JOptionPane.showMessageDialog(null, "Informe o código do recurso à ser excluí­do.");
+            JOptionPane.showMessageDialog(null, "Informe o Código do recurso à  ser excluído.");
         } else {
             try {
                 Connection con = Conexao.faz_conexao();
@@ -484,7 +486,7 @@ public class Tela_de_CadRecursos extends javax.swing.JFrame {
                 stmt.execute();
                 stmt.close();
                 con.close();
-                JOptionPane.showMessageDialog(null, "Recurso excluí­do com sucesso!");
+                JOptionPane.showMessageDialog(null, "Recurso excluído com sucesso!");
                 tfCod.setText("");
                 tfNomeAgencia.setText("");
                 tfFlx.setText("");

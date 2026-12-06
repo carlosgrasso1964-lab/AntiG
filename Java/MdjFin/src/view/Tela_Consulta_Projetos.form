@@ -180,6 +180,7 @@
         <Component class="javax.swing.JButton" name="btnConcluidos">
           <Properties>
             <Property name="text" type="java.lang.String" value="Conclu&#xed;dos"/>
+            <Property name="toolTipText" type="java.lang.String" value=""/>
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnConcluidosActionPerformed"/>
@@ -188,6 +189,7 @@
         <Component class="javax.swing.JButton" name="btnNaoConcluidos">
           <Properties>
             <Property name="text" type="java.lang.String" value="N&#xe3;o Conclu&#xed;dos"/>
+            <Property name="toolTipText" type="java.lang.String" value=""/>
           </Properties>
           <Events>
             <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnNaoConcluidosActionPerformed"/>

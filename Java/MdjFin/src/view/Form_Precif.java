@@ -25,7 +25,7 @@ public class Form_Precif extends javax.swing.JFrame {
      */
     public Form_Precif() {
         initComponents();
-        jButtonSimular.setVisible(false); // Esconde o botão ao carregar o formulário
+        jButtonSimular.setVisible(false); // Esconde o botão ao carregar o formulÃ¡rio
     }
 
     /**
@@ -160,6 +160,7 @@ public class Form_Precif extends javax.swing.JFrame {
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Formulário Precificação");
+        jLabel1.setToolTipText("");
         jLabel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -187,6 +188,7 @@ public class Form_Precif extends javax.swing.JFrame {
         jLabel5.setText("Desp.Variáveis :");
 
         jLabel6.setText("Comissões      :");
+        jLabel6.setToolTipText("");
 
         jLabel7.setText("Publicidade     :");
 
@@ -197,8 +199,10 @@ public class Form_Precif extends javax.swing.JFrame {
         jLabel10.setText("Impostos sobre  Vendas (%)   :");
 
         jLabel11.setText("Valores de Empréstimos          :");
+        jLabel11.setToolTipText("");
 
         jLabel12.setText("Deduções Vendas ");
+        jLabel12.setToolTipText("");
 
         jLabel13.setText("Não Operacional ");
 
@@ -235,6 +239,7 @@ public class Form_Precif extends javax.swing.JFrame {
         jLabel47.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel47.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel47.setText("Base de Cálculo (Informe)");
+        jLabel47.setToolTipText("");
 
         javax.swing.GroupLayout jPanelBaseLayout = new javax.swing.GroupLayout(jPanelBase);
         jPanelBase.setLayout(jPanelBaseLayout);
@@ -434,22 +439,29 @@ public class Form_Precif extends javax.swing.JFrame {
         jLabel18.setText(" = Lucro Bruto ............................:");
 
         jLabel19.setText(" - Gastos Variáveis .....................:");
+        jLabel19.setToolTipText("");
 
         jLabel20.setText(" = Margem de Contribuição....:");
+        jLabel20.setToolTipText("");
 
         jLabel21.setText(" - Despesas Fixas........................:");
 
         jLabel22.setText(" = Resultado Operacional.........:");
 
         jLabel23.setText(" - Empréstimos Bancários.........:");
+        jLabel23.setToolTipText("");
 
         jLabel24.setText(" = Resultado Líquido.................:");
+        jLabel24.setToolTipText("");
 
         jLabel25.setText("Índice para Formação do preço de Venda ........ :");
+        jLabel25.setToolTipText("");
 
         jLabel26.setText("Cálculo do Ponto de Equilíbrio em Quantidade:");
+        jLabel26.setToolTipText("");
 
         jLabel27.setText("Valor do Ponto de Equilíbrio em Valor .............. :");
+        jLabel27.setToolTipText("");
 
         txtMGastosVar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -672,16 +684,21 @@ public class Form_Precif extends javax.swing.JFrame {
         jLabel34.setText("Despesas Fixas");
 
         jLabel35.setText("Despesas Variáveis");
+        jLabel35.setToolTipText("");
 
         jLabel36.setText("Comissões");
+        jLabel36.setToolTipText("");
 
         jLabel37.setText("Verbas publicidade");
 
         jLabel38.setText("Administração");
+        jLabel38.setToolTipText("");
 
         jLabel39.setText("Lucro Líquido");
+        jLabel39.setToolTipText("");
 
         jLabel40.setText("Empréstimos");
+        jLabel40.setToolTipText("");
 
         jLabel41.setText("Resultado Líquido");
 
@@ -917,7 +934,7 @@ public class Form_Precif extends javax.swing.JFrame {
         //util.LimpaTela(jPanelBase);
         util.LimpaTela(jPanelMinuta);
         util.LimpaTela(jPanelDRE);
-        jButtonSimular.setVisible(false); // Esconde o botão ao carregar o formulário
+        jButtonSimular.setVisible(false); // Esconde o botão ao carregar o formulÃ¡rio
         txtFaturamento.setEnabled(true);
         txtFaturamento.requestFocus();
     }//GEN-LAST:event_btnLimparActionPerformed
@@ -1074,11 +1091,11 @@ public class Form_Precif extends javax.swing.JFrame {
         BigDecimal percDespVariaveis = comissoes.add(publicidade).add(despesasAdm).add(impostos);
         // Calcular o valor absoluto dos gastos variáveis
         BigDecimal gastosVariaveis = faturamento.multiply(percDespVariaveis.divide(BigDecimal.valueOf(100), 4, RoundingMode.HALF_UP));
-        // Calcular a Margem de Contribuição
+        // Calcular a Margem de ContribuiÃ§Ã£o
         BigDecimal margemContribuicao = lucroBruto.subtract(gastosVariaveis);
         // Atualizar os campos
         atualizarCampo(txtMGastosVar, gastosVariaveis); // Atualiza o campo com o valor dos gastos variáveis
-        atualizarCampo(txtMMargContr, margemContribuicao); // Atualiza a margem de contribuição
+        atualizarCampo(txtMMargContr, margemContribuicao); // Atualiza a margem de contribuiÃ§Ã£o
     }
 
     private void calcularGastosVariaveis(BigDecimal faturamento, BigDecimal comissoes, BigDecimal publicidade, BigDecimal despesasAdm, BigDecimal impostos) {
@@ -1086,12 +1103,12 @@ public class Form_Precif extends javax.swing.JFrame {
         BigDecimal totalDespVar = comissoes.add(publicidade).add(despesasAdm).add(impostos);
 
         // Calcular percentual das despesas variáveis
-        BigDecimal percGastosVar = totalDespVar; // Já está no formato de percentual
+        BigDecimal percGastosVar = totalDespVar; // já está no formato de percentual
 
         // Calcular o valor total dos gastos variáveis
         BigDecimal gastosVariaveis = totalDespVar.divide(BigDecimal.valueOf(100), 4, RoundingMode.HALF_UP).multiply(faturamento);
 
-        // Atualizar os campos na interface gráfica
+        // Atualizar os campos na interface grÃ¡fica
         atualizarCampo(txtMPercGastosVar, percGastosVar); // Percentual
         atualizarCampo(txtDPercDespVar, percGastosVar); // Percentual
         atualizarCampo(txtMGastosVar, gastosVariaveis); // Valor absoluto
@@ -1218,7 +1235,7 @@ public class Form_Precif extends javax.swing.JFrame {
         // Percentual de imposto sobre o faturamento
         BigDecimal percImpVendas = aliquotaImpVendas.setScale(2, RoundingMode.HALF_UP);
 
-        // Cálculos dos percentuais
+        // cálculos dos percentuais
         BigDecimal percCusto = custoMercadoria.divide(faturamento, 4, RoundingMode.HALF_UP).multiply(BigDecimal.valueOf(100));
         BigDecimal percLucroBruto = lucroBruto.divide(faturamento, 4, RoundingMode.HALF_UP).multiply(BigDecimal.valueOf(100));
         BigDecimal percDespFixas = despFixas.divide(faturamento, 4, RoundingMode.HALF_UP).multiply(BigDecimal.valueOf(100));
@@ -1315,11 +1332,11 @@ public class Form_Precif extends javax.swing.JFrame {
     }//GEN-LAST:event_txtLucroLDesejadoActionPerformed
 
     private void jButtonSimularActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSimularActionPerformed
-        //System.out.println("Botão Simular pressionado!");
+        //System.out.println("botão Simular pressionado!");
 
         if (!calculoRealizado) {
-            JOptionPane.showMessageDialog(null, "Você precisa calcular antes de simular!", "Aviso", JOptionPane.WARNING_MESSAGE);
-            //System.out.println("Cálculo ainda não foi realizado. Abortando...");
+            JOptionPane.showMessageDialog(null, "você precisa calcular antes de simular!", "Aviso", JOptionPane.WARNING_MESSAGE);
+            //System.out.println("cálculo ainda não foi realizado. Abortando...");
             return;
         }
 
@@ -1335,17 +1352,17 @@ public class Form_Precif extends javax.swing.JFrame {
 
             NumberFormat nf = NumberFormat.getInstance(Locale.getDefault());
 
-            // Conversão dos valores
+            // conversão dos valores
             double custos = nf.parse(txtMCustos.getText()).doubleValue();
             double despesasFixas = nf.parse(txtMDespFix.getText()).doubleValue();
-            double percDespesasVariaveis = nf.parse(txtMPercGastosVar.getText()).doubleValue() / 100;  // Correção: dividir por 100
-            double percLucroLiquido = nf.parse(txtLucroLDesejado.getText()).doubleValue() / 100;  // Correção: dividir por 100
-            double percImposto = nf.parse(txtMPercImpSFat.getText()).doubleValue() / 100;  // Correção: dividir por 100
+            double percDespesasVariaveis = nf.parse(txtMPercGastosVar.getText()).doubleValue() / 100;  // correção: dividir por 100
+            double percLucroLiquido = nf.parse(txtLucroLDesejado.getText()).doubleValue() / 100;  // correção: dividir por 100
+            double percImposto = nf.parse(txtMPercImpSFat.getText()).doubleValue() / 100;  // correção: dividir por 100
 
             //System.out.println("Custos: " + custos);
             //System.out.println("Despesas Fixas: " + despesasFixas);
-            //System.out.println("Despesas Variáveis (%): " + percDespesasVariaveis);
-            //System.out.println("Lucro Líquido (%): " + percLucroLiquido);
+            //System.out.println("Despesas variáveis (%): " + percDespesasVariaveis);
+            //System.out.println("Lucro LÃ­quido (%): " + percLucroLiquido);
             //System.out.println("Percentual Imposto (%): " + percImposto);
 
             double somaPercentuais = percDespesasVariaveis + percLucroLiquido + percImposto;
@@ -1357,13 +1374,13 @@ public class Form_Precif extends javax.swing.JFrame {
                 return;
             }
 
-            // Fórmula corrigida
+            // FÃ³rmula corrigida
             double faturamentoNecessario = (despesasFixas + custos) / (1 - somaPercentuais);
 
-            //System.out.println("Faturamento Necessário calculado: " + faturamentoNecessario);
+            //System.out.println("Faturamento necessário calculado: " + faturamentoNecessario);
 
             DecimalFormat df = new DecimalFormat("#,##0.00");
-            JOptionPane.showMessageDialog(null, "Faturamento Necessário: R$ " + df.format(faturamentoNecessario),
+            JOptionPane.showMessageDialog(null, "Faturamento necessário: R$ " + df.format(faturamentoNecessario),
                     "Resultado", JOptionPane.INFORMATION_MESSAGE);
         } catch (NumberFormatException | ParseException e) {
             JOptionPane.showMessageDialog(null, "Por favor, insira valores válidos!", "Erro", JOptionPane.ERROR_MESSAGE);

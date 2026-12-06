@@ -12,11 +12,11 @@ public class Produtos {
     private double qtd_estoqueMinimo;
     private double qtd_estoqueMaximo;
     private CliFor clifor;
-    private double precoMedioCusto; // Campo para armazenar o preço médio de custo
+    private double precoMedioCusto; // Campo para armazenar o preà§o médio de custo
     private double preco_venda; // Novo campo
     private Categoria categoria; // Novo campo
 
-    // Construtor padrão (vazio)
+    // Construtor padrà£o (vazio)
     public Produtos() {
     }
 
@@ -125,7 +125,7 @@ public class Produtos {
         this.categoria = categoria;
     }
 
-    // Métodos de formatação
+    // Métodos de formataà§à£o
     public String getQtd_Formatada() {
         return String.format("%.3f", qtd_estoque);
     }
@@ -145,15 +145,15 @@ public class Produtos {
 //            this.preco_venda = precoCusto.multiply(multiplicador)
 //                    .setScale(2, RoundingMode.HALF_UP)
 //                    .doubleValue();
-//            //System.out.println("Preço de venda calculado com sucesso: " + this.preco_venda);
+//            //System.out.println("Preà§o de venda calculado com sucesso: " + this.preco_venda);
 //        } else {
-//            System.out.println("Erro: Categoria ou multiplicador inválido ao calcular preço de venda.");
+//            System.out.println("Erro: Categoria ou multiplicador invà¡lido ao calcular preà§o de venda.");
 //        }
 //    }
         /**
-     * Calcula automaticamente o preço de venda com base no preço médio de custo
+     * Calcula automaticamente o preà§o de venda com base no preà§o médio de custo
      * e no multiplicador da categoria.
-     * Usa BigDecimal para precisão monetária.
+     * Usa BigDecimal para precisà£o monetà¡ria.
      */
     public void calcularPrecoVenda() {
         if (categoria != null && categoria.getMultiplicador() > 0 && precoMedioCusto > 0) {

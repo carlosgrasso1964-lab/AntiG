@@ -70,7 +70,7 @@ public class Form_Etapas extends javax.swing.JFrame {
             }
         });
 
-        // Alinha colunas financeiras ‡ direita
+        // Alinha colunas financeiras ‡† direita
         javax.swing.table.DefaultTableCellRenderer rightRenderer = new javax.swing.table.DefaultTableCellRenderer();
         rightRenderer.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
 
@@ -180,7 +180,7 @@ public class Form_Etapas extends javax.swing.JFrame {
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setText("FORMUL¡RIO - CADASTRO DE ETAPAS");
+        jLabel1.setText("FORMUL‡ÅRIO - CADASTRO DE ETAPAS");
 
         jLabel2.setText("ID");
 
@@ -192,7 +192,7 @@ public class Form_Etapas extends javax.swing.JFrame {
 
         jLabel6.setText("Fim Previsto:");
 
-        jLabel7.setText("InÌcio Realizado:");
+        jLabel7.setText("inÌcio Realizado:");
 
         jLabel8.setText("Fim Realizado:");
 
@@ -216,7 +216,7 @@ public class Form_Etapas extends javax.swing.JFrame {
             }
         });
 
-        cbStatusEtapa.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "N„o Iniciado", "Em Andamento", "Pendente", "Atrasada", "Cancelada", "ConcluÌda" }));
+        cbStatusEtapa.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "n„o Iniciado", "Em Andamento", "Pendente", "Atrasada", "Cancelada", "Conclu√≠da" }));
 
         jLabel10.setText("Prioridade:");
 
@@ -401,7 +401,7 @@ public class Form_Etapas extends javax.swing.JFrame {
 
             },
             new String [] {
-                "ID", "PROJETO", "ETAPA", "PRIORIDADE", "RESPONS¡VEL", "INÕCIO PREV", "FIM PREV", "INICIO REAL.", "FIM REAL.", "STATUS", "R$ Previsto", "R$ Realizado", "% Executado", "OBS."
+                "ID", "PROJETO", "ETAPA", "PRIORIDADE", "RESPONS‡ÅVEL", "IN‡çCIO PREV", "FIM PREV", "INICIO REAL.", "FIM REAL.", "STATUS", "R$ Previsto", "R$ Realizado", "% Executado", "OBS."
             }
         ));
         jScrollPane1.setViewportView(tabelaEtapas);
@@ -609,7 +609,7 @@ public class Form_Etapas extends javax.swing.JFrame {
             int id = Integer.parseInt(idTexto);
             Etapa etapa = etapaDAO.ler(id);
             if (etapa != null) {
-                // preenche os campos (seu cÛdigo atual est· Ûtimo!)
+                // preenche os campos (seu CÛdigo atual est· ˙ltimo!)
                 String nomeProjeto = projetoDAO.getNomeProjetoPorId(etapa.getProjetoId());
                 cbProj.setSelectedItem(nomeProjeto);
 
@@ -674,7 +674,7 @@ public class Form_Etapas extends javax.swing.JFrame {
                 etapa.setDataInicioRealizada(parseDateOrNull(txtInicioEtapaReal.getText().trim(), formatter));
                 etapa.setDataFimRealizada(parseDateOrNull(txtFimEtapaReal.getText().trim(), formatter));
             } catch (DateTimeParseException ex) {
-                JOptionPane.showMessageDialog(this, "Data inv·lida! Use dd/MM/yyyy", "Erro", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Data Inv·lida Use dd/MM/yyyy", "Erro", JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
@@ -714,7 +714,7 @@ public class Form_Etapas extends javax.swing.JFrame {
         try {
             int id = Integer.parseInt(txtIDE.getText());
 
-            // Cria uma inst‚ncia tempor·ria sÛ para passar ao DAO
+            // Cria uma inst‚ncia tempor·ria SÛ para passar ao DAO
             Conexao conexao = new Conexao();
             EtapaDAO etapaDAO = new EtapaDAO(conexao);
 
@@ -766,7 +766,7 @@ public class Form_Etapas extends javax.swing.JFrame {
         txtInicioEtapaReal.setText(""); // Limpa a data de inÌcio realizada
         txtFimEtapaReal.setText(""); // Limpa a data de fim realizada
         cbStatusEtapa.setSelectedIndex(0); // Seleciona o primeiro item ou -1 se preferir nenhum
-        jTextAreaObs.setText(""); // Limpa as observaÁıes
+        jTextAreaObs.setText(""); // Limpa as ObservaÁıes
         // NOVO: limpa os campos financeiros
         txtVrPrev.setText("");
         txtVrReal.setText("");

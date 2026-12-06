@@ -205,7 +205,7 @@ public class Tela_de_Consulta_Saldos extends javax.swing.JFrame {
             try (ResultSet rs = stmt.executeQuery()) {
                 DefaultTableModel modelo = (DefaultTableModel) jTablePesquisa.getModel();
                 modelo.setNumRows(0);
-                jTablePesquisa.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no tÃ­tulo da coluna
+                jTablePesquisa.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no título da coluna
                 jTablePesquisa.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
                 jTablePesquisa.getColumn(jTablePesquisa.getColumnName(0)).setPreferredWidth(90); //Principal
                 jTablePesquisa.getColumn(jTablePesquisa.getColumnName(1)).setPreferredWidth(180); //Sub

@@ -7,9 +7,9 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-//este código é usado para formatar as jTable, fornecendo os parâmetros de qual coluna
+//este Código é usado para formatar as jTable, fornecendo os paràƒÃ‚Â¢metros de qual coluna
 // - qual coluna deseja alterar na jTable;
-// - Qual o tamanho da Fonte à ser utilizada;
+// - Qual o tamanho da Fonte àƒÃ‚Â  ser utilizada;
 // - Se a coluna é do tipo Data = True (jTablePesquisa.getColumnModel().getColumn(0).setCellRenderer(new CustomTableCellRenderer(0, 14, true));
 // - Se for de outro tipo = False (jTablePesquisa.getColumnModel().getColumn(0).setCellRenderer(new CustomTableCellRenderer(0, 14, false)); ).
 // // Para colunas de valores numéricos
@@ -43,7 +43,7 @@ public class CustomTableCellRenderer extends DefaultTableCellRenderer {
                     Date date = sdf.parse(value.toString());
                     this.setForeground(Color.BLACK);
                 } catch (ParseException e) {
-                    this.setForeground(Color.RED);  // Ou alguma outra lógica para valores inválidos
+                    this.setForeground(Color.RED);  // Ou alguma outra Lógica para valores inválidos
                 }
             } else {
                 try {
@@ -60,7 +60,7 @@ public class CustomTableCellRenderer extends DefaultTableCellRenderer {
                         this.setText("");  // Define a célula como vazia para valores 0 ou 0,00
                     }
                 } catch (NumberFormatException e) {
-                    this.setForeground(Color.BLACK);  // Mantém a cor padrão para strings
+                    this.setForeground(Color.BLACK);  // mantém a cor padrão para strings
                 }
             }
         } else {

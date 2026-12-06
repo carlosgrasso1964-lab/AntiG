@@ -97,6 +97,7 @@ public class Tela_de_Consulta_FlxCxD extends javax.swing.JFrame {
                 "Reg.", "Recurso", "vRecurso", "Favorecido", "vFavorecido", "Lancto.", "Emissão", "Vencimento", "Semana", "Documento", "Classif.", "Descrição", "Valor", "Apresent.", "Status", "Prev.", "Saldo"
             }
         ));
+        jTablePesquisa.setToolTipText("");
         jTablePesquisa.setSelectionBackground(new java.awt.Color(255, 255, 204));
         jTablePesquisa.setSelectionForeground(new java.awt.Color(51, 51, 51));
         jScrollPane1.setViewportView(jTablePesquisa);
@@ -229,7 +230,7 @@ public class Tela_de_Consulta_FlxCxD extends javax.swing.JFrame {
 
         jLabelTipo.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         jLabelTipo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabelTipo.setText("CONSULTA - FLUXO DE CAIXA - DIÁRIO");
+        jLabelTipo.setText("CONSULTA - FLUXO DE CAIXA -DIÁRIO");
         jLabelTipo.setToolTipText("");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -327,10 +328,10 @@ public class Tela_de_Consulta_FlxCxD extends javax.swing.JFrame {
                                 + "vencido(s) em aberto (vencimento anterior a hoje):\n\n"
                                 + "A receber: " + dec.format(vencidos[1]) + "\n"
                                 + "A pagar: " + dec.format(vencidos[2]) + "\n"
-                                + "Saldo líquido: " + dec.format(vencidos[1] + vencidos[2]) + "\n\n"
+                                + "Saldo lÃ­quido: " + dec.format(vencidos[1] + vencidos[2]) + "\n\n"
                                 + "Deseja considerar estes valores na Projeção de Caixa?";
 
-                        int opcaoVencidos = JOptionPane.showConfirmDialog(null, msgVencidos, "Títulos Vencidos Pendentes", JOptionPane.YES_NO_OPTION);
+                        int opcaoVencidos = JOptionPane.showConfirmDialog(null, msgVencidos, "títulos Vencidos Pendentes", JOptionPane.YES_NO_OPTION);
                         if (opcaoVencidos == JOptionPane.YES_OPTION) {
                             sa = sa + vencidos[1] + vencidos[2];
                             jTextFieldSaldoAnterior.setText(dec.format(sa));
@@ -357,7 +358,7 @@ public class Tela_de_Consulta_FlxCxD extends javax.swing.JFrame {
 
             // Atualiza o label de tipo de consulta
             if (jLabelTipo != null) {
-                jLabelTipo.setText(isRealizado ? "CONSULTA - FLUXO DE CAIXA" : "CONSULTA - Projeção DE CAIXA");
+                jLabelTipo.setText(isRealizado ? "CONSULTA - FLUXO DE CAIXA" : "CONSULTA - PROJEÇÃO DE CAIXA");
                 jLabelTipo.setForeground(isRealizado ? Color.BLUE : Color.DARK_GRAY);
             }
 
@@ -508,7 +509,7 @@ public class Tela_de_Consulta_FlxCxD extends javax.swing.JFrame {
         java.awt.print.Printable meuLayout = (graphics, pageFormat, pageIndex) -> {
             java.awt.Graphics2D g2d = (java.awt.Graphics2D) graphics;
 
-            // 1. Desenha o seu cabeçalho manualmente na página 0
+            // 1. Desenha o seu Cabeçalho manualmente na Página 0
             if (pageIndex == 0) {
                 g2d.translate(pageFormat.getImageableX(), pageFormat.getImageableY());
                 g2d.setColor(java.awt.Color.BLACK);
@@ -528,7 +529,7 @@ public class Tela_de_Consulta_FlxCxD extends javax.swing.JFrame {
             // 2. O SEGREDO: Criamos uma cópia para a tabela
             java.awt.Graphics2D g2dTabela = (java.awt.Graphics2D) g2d.create();
 
-            // Se for a página 0, empurramos APENAS a cópia da tabela para baixo
+            // Se for a Página 0, empurramos APENAS a cópia da tabela para baixo
             if (pageIndex == 0) {
                 g2dTabela.translate(0, 35);
             }
@@ -560,14 +561,14 @@ public class Tela_de_Consulta_FlxCxD extends javax.swing.JFrame {
     private void jButtonGerarGraficoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonGerarGraficoActionPerformed
         DefaultTableModel modelo = (DefaultTableModel) jTablePesquisa.getModel();
 
-        GraficoDeLinha grafico = new GraficoDeLinha("Gráfico de Saldo");
+        GraficoDeLinha grafico = new GraficoDeLinha("gráfico de Saldo");
         grafico.criarGrafico(modelo); // Passa o modelo da tabela como parâmetro
     }//GEN-LAST:event_jButtonGerarGraficoActionPerformed
 
     private void jButtonExportarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonExportarActionPerformed
         // Verifica se a tabela tem dados
         if (jTablePesquisa.getRowCount() == 0) {
-            JOptionPane.showMessageDialog(null, "Não há dados na tabela para exportar.");
+            JOptionPane.showMessageDialog(null, "não há dados na tabela para exportar.");
             return;
         }
 
@@ -857,7 +858,7 @@ public class Tela_de_Consulta_FlxCxD extends javax.swing.JFrame {
             chartPanel.setPreferredSize(new java.awt.Dimension(800, 600));
 
             // Exibe o gráfico em uma janela
-            JFrame frame = new JFrame("Gráfico de Saldo");
+            JFrame frame = new JFrame("gráfico de Saldo");
             frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE); // Alterado de EXIT_ON_CLOSE para DISPOSE_ON_CLOSE
             frame.getContentPane().add(chartPanel);
             frame.pack();

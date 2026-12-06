@@ -62,7 +62,7 @@ public class Form_Planeja_Auditoria extends JFrame {
         btnExcluir = new JButton("Excluir");
         btnFechar = new JButton("Fechar");
 
-        modelo = new DefaultTableModel(new Object[]{"id", "Conta", "Ano", "Mês", "Valor Planejado", "Inflação"}, 0);
+        modelo = new DefaultTableModel(new Object[]{"id", "Conta", "Ano", "mês", "Valor Planejado", "Inflação"}, 0);
                 tabela = new JTable(modelo);
                 tabela.getColumnModel().getColumn(0).setMinWidth(0);
                 tabela.getColumnModel().getColumn(0).setMaxWidth(0);
@@ -71,7 +71,7 @@ public class Form_Planeja_Auditoria extends JFrame {
                 tabela.getColumnModel().getColumn(0).setResizable(false);
         
         //tabela.setSelectionBackground(new java.awt.Color(255, 255, 204));
-        // Configuração das cores de seleção (fundo e texto)
+        // Configuração das cores de Seleção (fundo e texto)
         tabela.setSelectionBackground(new java.awt.Color(255, 255, 204));
         tabela.setSelectionForeground(new java.awt.Color(51, 51, 51));
         
@@ -82,7 +82,7 @@ public class Form_Planeja_Auditoria extends JFrame {
         panelCampos.add(txtConta);
         panelCampos.add(new JLabel("Ano:"));
         panelCampos.add(spnAno);
-        panelCampos.add(new JLabel("Mês:"));
+        panelCampos.add(new JLabel("mês:"));
         panelCampos.add(cmbMes);
         panelCampos.add(new JLabel("Valor:"));
         panelCampos.add(txtValor);
@@ -278,7 +278,7 @@ public class Form_Planeja_Auditoria extends JFrame {
             }
         
             int confirm = JOptionPane.showConfirmDialog(this,
-                    "Deseja realmente excluir o registro?", "Confirmar Exclusï¿½o",
+                    "Deseja realmente excluir o registro?", "Confirmar Exclusão",
                     JOptionPane.YES_NO_OPTION);
         
             if (confirm == JOptionPane.YES_OPTION) {

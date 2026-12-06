@@ -71,7 +71,8 @@ public class Tela_de_Consulta_Clientes extends javax.swing.JFrame {
 
         jLabel1.setText("Conta para pesquisa:");
 
-        jLabel2.setText("Período Vcto.à pesquisar");
+        jLabel2.setText("Período Vcto. à pesquisar");
+        jLabel2.setToolTipText("");
 
         jComboBoxPesq.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Selecione" }));
         jComboBoxPesq.addActionListener(new java.awt.event.ActionListener() {
@@ -87,6 +88,7 @@ public class Tela_de_Consulta_Clientes extends javax.swing.JFrame {
         }
 
         jLabel3.setText("até");
+        jLabel3.setToolTipText("");
 
         try {
             jFormattedTextFieldDataFim.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("##/##/####")));
@@ -102,6 +104,7 @@ public class Tela_de_Consulta_Clientes extends javax.swing.JFrame {
                 "Reg.", "Recurso", "vRecurso", "Favorecido", "vFavorecido", "Lancto.", "Emissão", "Vencimento", "Documento", "Classif.", "Descrição", "Valor", "Apresent.", "Status", "Prev.", "Saldo"
             }
         ));
+        jTablePesquisa.setToolTipText("");
         jTablePesquisa.setSelectionBackground(new java.awt.Color(255, 255, 204));
         jTablePesquisa.setSelectionForeground(new java.awt.Color(51, 51, 51));
         jScrollPane1.setViewportView(jTablePesquisa);
@@ -339,7 +342,7 @@ public class Tela_de_Consulta_Clientes extends javax.swing.JFrame {
                 ResultSet rs = stmt.executeQuery();
                 DefaultTableModel modelo = (DefaultTableModel) jTablePesquisa.getModel();
                 modelo.setNumRows(0);
-                jTablePesquisa.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no tÃ­tulo da coluna
+                jTablePesquisa.setRowSorter(new TableRowSorter(modelo)); // Organiza tabela clicando no título da coluna
                 jTablePesquisa.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
                 jTablePesquisa.getColumn(jTablePesquisa.getColumnName(0)).setPreferredWidth(40); //idMov
                 jTablePesquisa.getColumn(jTablePesquisa.getColumnName(1)).setPreferredWidth(60); //recurso

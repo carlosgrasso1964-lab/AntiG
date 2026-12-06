@@ -15,7 +15,7 @@ import utilitarios.Conexao;
 
 public class CliForDAO {
 
-    // ==================== SUGESTÃO DE CÓDIGO ====================
+    // ==================== SUGESTàƒO DE Cà“DIGO ====================
     public String suggestClienteCode() {
         String sql = """
             SELECT COALESCE(MIN(CAST(codCliFor AS UNSIGNED)) + 1, 1000) AS proximo
@@ -119,7 +119,7 @@ public class CliForDAO {
 
             ps.setString(1, codCliFor);
             ps.executeUpdate();
-            JOptionPane.showMessageDialog(null, "Favorecido excluído com sucesso!");
+            JOptionPane.showMessageDialog(null, "Favorecido excluà­do com sucesso!");
 
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(null, "Erro ao excluir: " + e.getMessage());
@@ -127,7 +127,7 @@ public class CliForDAO {
         }
     }
 
-    // ==================== BUSCAR POR CÓDIGO ====================
+    // ==================== BUSCAR POR Cà“DIGO ====================
     public CliFor buscarPorCodigo(String codCliFor) throws SQLException {
         String sql = "SELECT * FROM tbclifor WHERE codCliFor = ?";
 
@@ -141,7 +141,7 @@ public class CliForDAO {
             }
         }
         return null;
-       //Recebe como String para não perder zeros à esquerda
+       //Recebe como String para não perder zeros à  esquerda
         
     }
 

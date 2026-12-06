@@ -104,8 +104,10 @@ public class Tela_Receber extends javax.swing.JFrame {
         jLabel2.setText("RECEBIMENTOS");
 
         jLabel3.setText("Lançamento");
+        jLabel3.setToolTipText("");
 
         jLabel4.setText("Emissão");
+        jLabel4.setToolTipText("");
 
         jLabel5.setText("Vencimento");
 
@@ -114,10 +116,12 @@ public class Tela_Receber extends javax.swing.JFrame {
         jLabel7.setText("Documento");
 
         jLabel8.setText("Descrição");
+        jLabel8.setToolTipText("");
 
         jLabel9.setText("Destino do Recurso");
 
         jLabel10.setText("Classificação");
+        jLabel10.setToolTipText("");
 
         jLabel11.setText("Valor Recebido");
 
@@ -391,9 +395,9 @@ public class Tela_Receber extends javax.swing.JFrame {
     }//GEN-LAST:event_jComboBoxOrigemActionPerformed
 
     private void jButtonLancaPgtoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonLancaPgtoActionPerformed
-        Object[] options = {"Sim", "Não"};
+        Object[] options = {"Sim", "não"};
         int i=JOptionPane.showOptionDialog(null,"O Recebimento é parcial?","Forma de Recebimento",JOptionPane.YES_NO_OPTION,JOptionPane.QUESTION_MESSAGE,null,options,options[0]);
-        if (i==JOptionPane.YES_OPTION){ //opçao SIM selecionada !!}
+        if (i==JOptionPane.YES_OPTION){ //opÃ§ao SIM selecionada !!}
         //if (JOptionPane.showConfirmDialog(null, "O Recebimento é parcial?", "Forma de Recebimento", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE) == JOptionPane.YES_OPTION) {
             try {
                 RcParcial();
@@ -420,7 +424,7 @@ public class Tela_Receber extends javax.swing.JFrame {
             Double Lq = Double.parseDouble(valorTextos) + t - j;
             //Double Lq = Double.parseDouble(tfPVrPago.getText().substring(1).replaceAll(",", ".")) + t - j;
 
-            // Iní­cio do Lançamento de Pagamento +Entrada+ (Fornecedor)
+            // Início do Lançamento de Pagamento +Entrada+ (Fornecedor)
             try (PreparedStatement stmt = con.prepareStatement(sql)) {
                 stmt.setString(1, tfPNrRecurso.getText());
                 //stmt.setString(2, tfPRec.getText());
@@ -457,10 +461,10 @@ public class Tela_Receber extends javax.swing.JFrame {
             } catch (ParseException ex) {
                 Logger.getLogger(Tela_Receber.class.getName()).log(Level.SEVERE, null, ex);
             }
-            //fim recebimento - lançamento 1
-            //fim recebimento - lançamento 1
+            //fim recebimento - Lançamento 1
+            //fim recebimento - Lançamento 1
 
-            //Inicio recebimento 2 - lançamento 2 - Saí­da -
+            //Inicio recebimento 2 - Lançamento 2 - Saída -
             try {
                 con = Conexao.faz_conexao();
             } catch (SQLException ex) {
@@ -520,8 +524,8 @@ public class Tela_Receber extends javax.swing.JFrame {
             } catch (SQLException ex) {
                 Logger.getLogger(Tela_Receber.class.getName()).log(Level.SEVERE, null, ex);
             }
-            //fim recebimento 2 - lançamento 2
-            //fim recebimento 2 - lançamento 2
+            //fim recebimento 2 - Lançamento 2
+            //fim recebimento 2 - Lançamento 2
 
             //Inicio de Lançamento de Desconto Concedido - tfPDesconto
             if (t > 0) {
@@ -566,9 +570,9 @@ public class Tela_Receber extends javax.swing.JFrame {
                     Logger.getLogger(Tela_Receber.class.getName()).log(Level.SEVERE, null, ex);
                 }
             }
-            //Final de lançamento de Desconto Concedido
+            //Final de Lançamento de Desconto Concedido
 
-            //Iní­cio de Lançamento de juros recebidos + tfPJuros
+            //Início de Lançamento de juros recebidos + tfPJuros
             if (j > 0) {
                 try {
                     con = Conexao.faz_conexao();
@@ -612,7 +616,7 @@ public class Tela_Receber extends javax.swing.JFrame {
                 }
             }
 
-            //Final de lançamento de juros Recebidos
+            //Final de Lançamento de juros Recebidos
             try {
                 con.close();
             } catch (SQLException ex) {
@@ -772,7 +776,7 @@ public class Tela_Receber extends javax.swing.JFrame {
             stm.close();
             con.close();
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Erro ao fechar a conexÃ£o em AtualizaÃ§Ã£o Parcial! " + ex);
+            JOptionPane.showMessageDialog(null, "Erro ao fechar a conexàƒÃ‚Â£o em AtualizaàƒÃ‚Â§àƒÃ‚Â£o Parcial! " + ex);
         }
 
         try {
@@ -780,7 +784,7 @@ public class Tela_Receber extends javax.swing.JFrame {
             String sqlp = "INSERT INTO tbmovimento(recurso,vrecurso,clifor,vCliFor,dtlancto,dtEmi,dtVcto,documento,classif,Descr,valor,dtApr,statusMov,Prev) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
             PreparedStatement stmtp = conp1.prepareStatement(sqlp);
 
-            // Iní­cio do Lançamento de Recebimento Parcial +Entrada+ (Fornecedor)
+            // Início do Lançamento de Recebimento Parcial +Entrada+ (Fornecedor)
             stmtp.setString(1, tfPNrRecurso.getText());
             //stmtp.setString(2, tfPRec.getText());
             stmtp.setString(2, "1.002.001");//Contas à Receber
@@ -804,19 +808,19 @@ public class Tela_Receber extends javax.swing.JFrame {
             stmtp.close();
             conp1.close();
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Erro ao fechar a conexÃ£o em Recebimento Parcial! " + ex);
+            JOptionPane.showMessageDialog(null, "Erro ao fechar a conexàƒÃ‚Â£o em Recebimento Parcial! " + ex);
         } catch (ParseException ex) {
             Logger.getLogger(Tela_Receber.class.getName()).log(Level.SEVERE, null, ex);
         }
-        //fim recebimento - lançamento 1
-        //fim recebimento - lançamento 1
+        //fim recebimento - Lançamento 1
+        //fim recebimento - Lançamento 1
 
-        //Inicio recebimento2 - lançamento2 - Entrada -
+        //Inicio recebimento2 - Lançamento2 - Entrada -
         Connection conp2 = null;
         try {
             conp2 = Conexao.faz_conexao();
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Erro ao fechar a conexÃ£o em Recebimento Parcial recebimento2 Entrada! " + ex);
+            JOptionPane.showMessageDialog(null, "Erro ao fechar a conexàƒÃ‚Â£o em Recebimento Parcial recebimento2 Entrada! " + ex);
         }
         String sqlp2 = "INSERT INTO tbmovimento(recurso,vrecurso,clifor,vCliFor,dtlancto,dtEmi,dtVcto,documento,classif,Descr,valor,dtApr,statusMov,Prev) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
         SimpleDateFormat formato_data2 = new SimpleDateFormat("dd/MM/yyyy");
@@ -865,15 +869,15 @@ public class Tela_Receber extends javax.swing.JFrame {
         } catch (SQLException ex) {
             Logger.getLogger(Tela_Receber.class.getName()).log(Level.SEVERE, null, ex);
         }
-        //fim recebimento - lançamento 2
-        //fim recebimento - lançamento 2
+        //fim recebimento - Lançamento 2
+        //fim recebimento - Lançamento 2
 
         //Inicio do Lançamento de Desdobramento
         Connection conpD = null;
         try {
             conpD = Conexao.faz_conexao();
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Erro ao fechar a conexÃ£o em Recebimento (desdobramento)! " + ex);
+            JOptionPane.showMessageDialog(null, "Erro ao fechar a conexàƒÃ‚Â£o em Recebimento (desdobramento)! " + ex);
         }
         String sqlpD = "INSERT INTO tbmovimento(recurso,vrecurso,clifor,vCliFor,dtlancto,dtEmi,dtVcto,documento,classif,Descr,valor,dtApr,statusMov,Prev) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
         try (PreparedStatement stmtpD = conpD.prepareStatement(sqlpD)) {
@@ -922,8 +926,8 @@ public class Tela_Receber extends javax.swing.JFrame {
         } catch (SQLException ex) {
             Logger.getLogger(Tela_Receber.class.getName()).log(Level.SEVERE, null, ex);
         }
-        //Fim do lançamento de desdobramento
-        //Fim do lançamento de desdobramento
+        //Fim do Lançamento de desdobramento
+        //Fim do Lançamento de desdobramento
 
         //Inicio de Lançamento de Desconto Concedido - tfPDesconto
         if (t > 0) {
@@ -931,7 +935,7 @@ public class Tela_Receber extends javax.swing.JFrame {
             try {
                 conDs = Conexao.faz_conexao();
             } catch (SQLException ex) {
-                JOptionPane.showMessageDialog(null, "Erro ao fechar a conexÃ£o em Desconto Obtido! " + ex);
+                JOptionPane.showMessageDialog(null, "Erro ao fechar a conexàƒÃ‚Â£o em Desconto Obtido! " + ex);
             }
             String sql3 = "INSERT INTO tbmovimento(recurso,vrecurso,clifor,vCliFor,dtlancto,dtEmi,dtVcto,documento,classif,Descr,valor,dtApr,statusMov,Prev) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
             try (PreparedStatement stmt3 = conDs.prepareStatement(sql3)) {
@@ -946,7 +950,7 @@ public class Tela_Receber extends javax.swing.JFrame {
                 java.util.Date data_vd = formato_data.parse(tfPVencimento.getText());
                 stmt3.setDate(7, new java.sql.Date(data_vd.getTime()));
                 stmt3.setString(8, tfPDocumento.getText());
-                stmt3.setString(9, "4.008.006"); // LanÃ§ado como Receitas Financeiras - Desconto Obtido
+                stmt3.setString(9, "4.008.006"); // LanàƒÃ‚Â§ado como Receitas Financeiras - Desconto Obtido
                 //tfPDescricao.setText(tfPDescricao.getText() + " -Descto Concedido- " + jLabelNr.getText());
                 stmt3.setString(10, (tfPDescricao.getText()+ "Descto.Concedido "+ jLabelNr.getText()));
                 // Remover todos os pontos, exceto o decimal
@@ -967,15 +971,15 @@ public class Tela_Receber extends javax.swing.JFrame {
                 Logger.getLogger(Tela_Receber.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
-        //Final de lançamento de Desconto Concedido
+        //Final de Lançamento de Desconto Concedido
 
-        //Iní­cio de Lançamento de juros recebidos + tfPJuros
+        //Início de Lançamento de juros recebidos + tfPJuros
         if (j > 0) {
             Connection conJs = null;
             try {
                 conJs = Conexao.faz_conexao();
             } catch (SQLException ex) {
-                JOptionPane.showMessageDialog(null, "Erro ao fechar a conexÃ£o em Juros Recebidos! " + ex);
+                JOptionPane.showMessageDialog(null, "Erro ao fechar a conexàƒÃ‚Â£o em Juros Recebidos! " + ex);
             }
             String sql4 = "INSERT INTO tbmovimento(recurso,vrecurso,clifor,vCliFor,dtlancto,dtEmi,dtVcto,documento,classif,Descr,valor,dtApr,statusMov,Prev) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
             try (PreparedStatement stmt4 = conJs.prepareStatement(sql4)) {
@@ -1013,7 +1017,7 @@ public class Tela_Receber extends javax.swing.JFrame {
                 Logger.getLogger(Tela_Receber.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
-        //Final de lançamento de juros recebidos
+        //Final de Lançamento de juros recebidos
         JOptionPane.showMessageDialog(null, "Recebimento parcial efetuado com sucesso!");
         dispose();
     }

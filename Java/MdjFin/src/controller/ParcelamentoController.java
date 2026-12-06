@@ -25,14 +25,14 @@ public class ParcelamentoController {
             Parcelamento p = new Parcelamento();
 
             String tipoUpper = tipo.toUpperCase().trim();
-            if (tipoUpper.equals("S")) { // Saí­da - Contas à Pagar
+            if (tipoUpper.equals("S")) { // SaÃ­à‚Ã‚Â­da - Contas àƒÃ‚Â à‚Ã‚Â Pagar
                 p.setRecurso("0079");
                 p.setVrecurso("2.001.002");
-            } else if (tipoUpper.equals("E")) { // Entrada - Contas à Receber
+            } else if (tipoUpper.equals("E")) { // Entrada - Contas àƒÃ‚Â  Receber
                 p.setRecurso("0022");
                 p.setVrecurso("1.002.001");
             } else {
-                throw new IllegalArgumentException("Tipo inválido! Use 'E' para Entrada ou 'S' para Saí­da.");
+                throw new IllegalArgumentException("Tipo inválido! Use 'E' para Entrada ou 'S' para SaÃ­à‚Ã‚Â­da.");
             }
 
             p.setClifor(cliforn);
@@ -41,7 +41,7 @@ public class ParcelamentoController {
             
             // Formatando datas para o banco (yyyy-MM-dd)
             SimpleDateFormat sdfBanco = new SimpleDateFormat("yyyy-MM-dd");
-            p.setDtlancto(sdfBanco.format(calEmi.getTime())); //Aqui igualei a data de lancto com data de emissão antes estava(new SimpleDateFormat("yyyy-MM-dd").format(new Date()));
+            p.setDtlancto(sdfBanco.format(calEmi.getTime())); //Aqui igualei a data de lancto com data de Emissão antes estava(new SimpleDateFormat("yyyy-MM-dd").format(new Date()));
             p.setDtEmi(sdfBanco.format(calEmi.getTime()));
             p.setDtVcto(sdfBanco.format(calVcto.getTime()));
             
@@ -54,7 +54,7 @@ public class ParcelamentoController {
 
             dao.salvar(p);
 
-            // Próximas datas
+            // próximas datas
             if (corrige.equals("S")) {
                 avancarData(calEmi, opc);
             }

@@ -13,9 +13,9 @@ public class ProjetosEtapasHierarquicoTableModel extends AbstractTableModel {
 
     private List<ProjetoEtapaHierarquico> dados = new ArrayList<>();
     private String[] colunas = {
-        "ID Projeto", "Etapa", "Prioridade", "Responsável",
-        "Início Previsto", "Fim Previsto", "Início Realizado", "Fim Realizado",
-        "Status", "Observações", "R$ Previsto", "R$ Realizado", "% Realizado"
+        "ID Projeto", "Etapa", "Prioridade", "ResponsàƒÃ‚Â¡vel",
+        "InàƒÃ‚Â­cio Previsto", "Fim Previsto", "InàƒÃ‚Â­cio Realizado", "Fim Realizado",
+        "Status", "ObservaàƒÃ‚Â§àƒÃ‚Âµes", "R$ Previsto", "R$ Realizado", "% Realizado"
     };
 
     public ProjetosEtapasHierarquicoTableModel(String filtroStatus) {
@@ -126,7 +126,7 @@ public class ProjetosEtapasHierarquicoTableModel extends AbstractTableModel {
         }
     }
 
-    // === MÉTODO AUXILIAR PARA FORMATAR DATA (compatível com DATE ou DATETIME) ===
+    // === MàƒÃ‚Â‰TODO AUXILIAR PARA FORMATAR DATA (compatàƒÃ‚Â­vel com DATE ou DATETIME) ===
     private String formatarData(String dataStr) {
         if (dataStr == null || dataStr.trim().isEmpty()) {
             return "";
@@ -135,19 +135,19 @@ public class ProjetosEtapasHierarquicoTableModel extends AbstractTableModel {
         if (dataStr.length() > 10) {
             dataStr = dataStr.substring(0, 10);
         }
-        // Converte yyyy-MM-dd ? dd/MM/yyyy para exibição
+        // Converte yyyy-MM-dd ? dd/MM/yyyy para exibiàƒÃ‚Â§àƒÃ‚Â£o
         try {
             LocalDate date = LocalDate.parse(dataStr);
             return date.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy"));
         } catch (Exception e) {
-            return dataStr; // retorna como está se falhar
+            return dataStr; // retorna como estàƒÃ‚Â¡ se falhar
         }
     }
 
     // === ATUALIZAR STATUS PROJETO ===
     private void atualizarStatusProjetoSeNecessario(Connection conn, ResultSet rs, LocalDate hoje) throws SQLException {
         String status = rs.getString("status");
-        if ("Cancelado".equals(status) || "Concluído".equals(status)) {
+        if ("Cancelado".equals(status) || "ConcluàƒÃ‚Â­do".equals(status)) {
             return;
         }
 
@@ -171,7 +171,7 @@ public class ProjetosEtapasHierarquicoTableModel extends AbstractTableModel {
     // === ATUALIZAR STATUS ETAPA ===
     private void atualizarStatusEtapaSeNecessario(Connection conn, ResultSet rs, LocalDate hoje) throws SQLException {
         String status = rs.getString("status");
-        if ("Cancelada".equals(status) || "Concluída".equals(status)) {
+        if ("Cancelada".equals(status) || "ConcluàƒÃ‚Â­da".equals(status)) {
             return;
         }
 
@@ -191,7 +191,7 @@ public class ProjetosEtapasHierarquicoTableModel extends AbstractTableModel {
         }
     }
 
-    // === MÉTODOS AUXILIARES DE PARSING E UPDATE ===
+    // === MàƒÃ‚Â‰TODOS AUXILIARES DE PARSING E UPDATE ===
     private LocalDate parseLocalDate(String dataStr) {
         if (dataStr == null || dataStr.trim().isEmpty()) {
             return null;
@@ -222,7 +222,7 @@ public class ProjetosEtapasHierarquicoTableModel extends AbstractTableModel {
         }
     }
 
-    // ================== MÉTODOS DA TABELA ==================
+    // ================== MàƒÃ‚Â‰TODOS DA TABELA ==================
     @Override
     public int getRowCount() {
         int total = 0;

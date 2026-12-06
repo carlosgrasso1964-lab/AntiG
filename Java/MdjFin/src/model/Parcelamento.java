@@ -19,7 +19,7 @@ public class Parcelamento {
     private String statusMov;
     private String prev;
 
-    // Construtor padrão
+    // Construtor padrà£o
     public Parcelamento() {
     }
 

@@ -83,6 +83,7 @@
             </Property>
             <Property name="horizontalAlignment" type="int" value="0"/>
             <Property name="text" type="java.lang.String" value="FORMUL&#xc1;RIO CADASTRO DE PROJETOS"/>
+            <Property name="toolTipText" type="java.lang.String" value=""/>
           </Properties>
         </Component>
       </SubComponents>
@@ -125,13 +126,14 @@
                   <Table columnCount="7" rowCount="4">
                     <Column editable="true" title="ID" type="java.lang.Object"/>
                     <Column editable="true" title="Nome" type="java.lang.Object"/>
-                    <Column editable="true" title="Inicio Prev" type="java.lang.Object"/>
+                    <Column editable="true" title="In&#xed;cio Prev" type="java.lang.Object"/>
                     <Column editable="true" title="Fim Prev" type="java.lang.Object"/>
-                    <Column editable="true" title="Inicio Realiz" type="java.lang.Object"/>
+                    <Column editable="true" title="In&#xed;cio Realiz" type="java.lang.Object"/>
                     <Column editable="true" title="Fim Realiz" type="java.lang.Object"/>
                     <Column editable="true" title="Status" type="java.lang.Object"/>
                   </Table>
                 </Property>
+                <Property name="toolTipText" type="java.lang.String" value=""/>
               </Properties>
             </Component>
           </SubComponents>
@@ -242,6 +244,7 @@
             <Component class="javax.swing.JLabel" name="jLabel4">
               <Properties>
                 <Property name="text" type="java.lang.String" value="In&#xed;cio Previsto:"/>
+                <Property name="toolTipText" type="java.lang.String" value=""/>
               </Properties>
             </Component>
             <Component class="javax.swing.JLabel" name="jLabel5">
@@ -268,6 +271,7 @@
             <Component class="javax.swing.JLabel" name="jLabel7">
               <Properties>
                 <Property name="text" type="java.lang.String" value="In&#xed;cio Realizado:"/>
+                <Property name="toolTipText" type="java.lang.String" value=""/>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtInicioR">

@@ -40,12 +40,12 @@ public class ComprasDAO {
 
     public ComprasDAO(Connection con) {
         //Instanciando a classe
-        this.con = con; // ou o nome correto do atributo para a conexão
+        this.con = con; // ou o nome correto do atributo para a conexà£o
     }
 
     public void registrarCompra(Compras compra, List<ItensCompras> itens, Connection conn) throws SQLException, ClassNotFoundException {
         try {
-            conn.setAutoCommit(false); // Inicia a transação
+            conn.setAutoCommit(false); // Inicia a transaà§à£o
 
             // Inserir a compra na tabela de compras
             String sqlCompra = "INSERT INTO tb_compras (fornecedor_id, data_compra, total_compra, observacoes) VALUES (?, ?, ?, ?)";
@@ -56,7 +56,7 @@ public class ComprasDAO {
                 String dataFormatada = dateFormat.format(compra.getDataCompra());
                 stmtCompra.setString(2, dataFormatada);
 
-                // Ajuste para garantir precisão com BigDecimal
+                // Ajuste para garantir precisà£o com BigDecimal
                 stmtCompra.setBigDecimal(3, BigDecimal.valueOf(compra.getTotalCompra()).setScale(2, RoundingMode.HALF_UP));
                 stmtCompra.setString(4, compra.getObservacoes());
                 stmtCompra.executeUpdate();
@@ -81,19 +81,19 @@ public class ComprasDAO {
 
                             stmtItens.executeUpdate();
 
-                            // Atualizar o estoque e o preço médio de custo do produto
+                            // Atualizar o estoque e o preà§o médio de custo do produto
                             ProdutosDAO produtosDAO = new ProdutosDAO();
                             double precoMedioNovo = produtosDAO.calcularPrecoMedioCusto(item.getProdutoId(), item.getQtd(), item.getSubtotal());
 
-                            // Depuração para verificar o valor de precoMedioNovo
-                            //System.out.println("Preço médio novo calculado: " + precoMedioNovo);
+                            // Depuraà§à£o para verificar o valor de precoMedioNovo
+                            //System.out.println("Preà§o médio novo calculado: " + precoMedioNovo);
 
                             // Validar precoMedioNovo antes de converter para BigDecimal
                             if (Double.isNaN(precoMedioNovo) || Double.isInfinite(precoMedioNovo)) {
-                                throw new IllegalArgumentException("Erro: precoMedioNovo contém um valor inválido (" + precoMedioNovo + ")");
+                                throw new IllegalArgumentException("Erro: precoMedioNovo contém um valor invà¡lido (" + precoMedioNovo + ")");
                             }
 
-                            // Arredondar o preço médio para 2 casas decimais antes de passar para adicionarEstoque
+                            // Arredondar o preà§o médio para 2 casas decimais antes de passar para adicionarEstoque
                             BigDecimal precoMedioNovoArredondado = BigDecimal.valueOf(precoMedioNovo).setScale(2, RoundingMode.HALF_UP);
                             produtosDAO.adicionarEstoque(conn, item.getProdutoId(), item.getQtd(), precoMedioNovoArredondado.doubleValue());
                         }
@@ -118,14 +118,14 @@ public class ComprasDAO {
         int idCompra = 0;
         try {
 
-            // Inserção da compra com total, data e observações
+            // Inserà§à£o da compra com total, data e observaà§àµes
             String sql = "INSERT INTO tb_compras (fornecedor_id, data_compra, total_compra, observacoes) VALUES (?, ?, ?, ?)";
 
             try (PreparedStatement stmt = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
                 stmt.setString(1, compra.getFornecedorId());
-                stmt.setDate(2, new java.sql.Date(compra.getDataCompra().getTime())); // Conversão correta da data
+                stmt.setDate(2, new java.sql.Date(compra.getDataCompra().getTime())); // Conversà£o correta da data
                 stmt.setDouble(3, compra.getTotalCompra());
-                stmt.setString(4, compra.getObservacoes()); // Adiciona o campo observações
+                stmt.setString(4, compra.getObservacoes()); // Adiciona o campo observaà§àµes
                 stmt.executeUpdate();
 
                 // Obtém o ID da compra gerada
@@ -144,31 +144,31 @@ public class ComprasDAO {
         String sql = "INSERT INTO tb_itenscompras (compra_id, produto_id, qtd, subtotal, precoCompra) VALUES (?, ?, ?, ?, ?)";
 
         try (PreparedStatement stmt = con.prepareStatement(sql)) {
-            //System.out.println("=== Início do Salvamento dos Itens da Compra ===");
+            //System.out.println("=== Inà­cio do Salvamento dos Itens da Compra ===");
 
             for (ItensCompras item : itensCompra) {
-                // Logs de depuração
+                // Logs de depuraà§à£o
                 //System.out.println("Salvando Item:");
                 //System.out.println("ID da Compra: " + idCompra);
                 //System.out.println("Produto ID: " + item.getProdutoId());
                 //System.out.println("Quantidade: " + item.getQtd());
-                //System.out.println("Preço Compra: " + item.getPrecoCompra());
+                //System.out.println("Preà§o Compra: " + item.getPrecoCompra());
                 //System.out.println("Subtotal: " + item.getSubtotal());
 
-                // Validações
+                // Validaà§àµes
                 if (item.getProdutoId() <= 0 || item.getQtd() <= 0 || item.getPrecoCompra() <= 0) {
-                    System.out.println("Valores inválidos para o item. Ignorando...");
+                    System.out.println("Valores invà¡lidos para o item. Ignorando...");
                     continue; // Ignora este item e continua com os próximos
                 }
 
-                // Define os parâmetros no PreparedStatement
+                // Define os parà¢metros no PreparedStatement
                 stmt.setInt(1, idCompra);                      // ID da compra
                 stmt.setInt(2, item.getProdutoId());           // ID do produto
                 stmt.setDouble(3, item.getQtd());              // Quantidade comprada
                 stmt.setDouble(4, item.getQtd() * item.getPrecoCompra()); // Subtotal calculado
-                stmt.setDouble(5, item.getPrecoCompra());      // Preço de compra
+                stmt.setDouble(5, item.getPrecoCompra());      // Preà§o de compra
 
-                // Executa a inserção
+                // Executa a inserà§à£o
                 stmt.executeUpdate();
                 //System.out.println("Item salvo com sucesso!");
             }
@@ -177,18 +177,18 @@ public class ComprasDAO {
         } catch (SQLException e) {
             System.out.println("Erro ao salvar itens da compra: " + e.getMessage());
             e.printStackTrace();
-            throw e; // Lança a exceção para tratamento em níveis superiores
+            throw e; // Lanà§a a exceà§à£o para tratamento em nà­veis superiores
         }
     }
 
-    // Método para retornar o total de vendas em um dia específico
+    // Método para retornar o total de vendas em um dia especà­fico
     public double posicaoDoDia(LocalDate data_compra) throws SQLException, ClassNotFoundException {
         double total_do_dia = 0.00;
         String sql = "SELECT SUM(total_compra) AS total \n"
                 + "FROM tb_compras \n"
                 + "WHERE DATE(data_compra) = DATE(?)";
         try (PreparedStatement stmt = con.prepareStatement(sql)) {
-            // Formata a data para o formato compatível com o banco (YYYY-MM-DD)
+            // Formata a data para o formato compatà­vel com o banco (YYYY-MM-DD)
             stmt.setString(1, data_compra.toString());
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) {
@@ -196,7 +196,7 @@ public class ComprasDAO {
                 }
             }
         } catch (SQLException e) {
-            throw new RuntimeException("Erro ao retornar a posição do dia! " + e);
+            throw new RuntimeException("Erro ao retornar a posià§à£o do dia! " + e);
         }
         return total_do_dia;
     }
@@ -209,7 +209,7 @@ public class ComprasDAO {
         SELECT 
             c.id,
             c.fornecedor_id,
-            COALESCE(f.nomeCliFor, 'FORNECEDOR NÃO ENCONTRADO') AS fornecedor_nome,
+            COALESCE(f.nomeCliFor, 'FORNECEDOR NàƒO ENCONTRADO') AS fornecedor_nome,
             c.data_compra,
             c.total_compra,
             c.observacoes
@@ -257,7 +257,7 @@ public class ComprasDAO {
         SELECT 
             c.id,
             c.fornecedor_id,
-            COALESCE(f.nomeCliFor, 'FORNECEDOR NÃO ENCONTRADO') AS fornecedor_nome,
+            COALESCE(f.nomeCliFor, 'FORNECEDOR NàƒO ENCONTRADO') AS fornecedor_nome,
             c.data_compra,
             c.total_compra,
             c.observacoes
@@ -266,7 +266,7 @@ public class ComprasDAO {
         ORDER BY c.data_compra DESC, c.id DESC
         """;
 
-        try (Connection con = Conexao.faz_conexao(); PreparedStatement ps = con.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {  // ? SEM PARÂMETROS!
+        try (Connection con = Conexao.faz_conexao(); PreparedStatement ps = con.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {  // ? SEM PARà‚METROS!
 
             while (rs.next()) {
                 Compras c = new Compras();

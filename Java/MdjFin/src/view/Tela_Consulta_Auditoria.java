@@ -86,9 +86,10 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Conta", "Previsto", "Realizado", "Diferança", "%"
+                "Conta", "Previsto", "Realizado", "Diferença", "%"
             }
         ));
+        jTablePesquisa.setToolTipText("");
         jTablePesquisa.setSelectionBackground(new java.awt.Color(255, 255, 204));
         jTablePesquisa.setSelectionForeground(new java.awt.Color(51, 51, 51));
         jScrollPane1.setViewportView(jTablePesquisa);
@@ -107,6 +108,7 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
 
         buttonGroupRegime.add(jRadioButtonApresent);
         jRadioButtonApresent.setText("Apresentação");
+        jRadioButtonApresent.setToolTipText("");
 
         javax.swing.GroupLayout jPanelRegimeLayout = new javax.swing.GroupLayout(jPanelRegime);
         jPanelRegime.setLayout(jPanelRegimeLayout);
@@ -377,9 +379,9 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
                 + "    GROUP BY nome_C"
                 //                + ") m ON p.conta = m.nome_C "
                 //                + "WHERE p.ano_referencia = 2026 "
-                + ") m ON p.conta = m.nome_C COLLATE utf8mb4_general_ci " // Forçamos uma intercalação comum
+                + ") m ON p.conta = m.nome_C COLLATE utf8mb4_general_ci " // forçamos uma intercalação comum
                 + "WHERE p.ano_referencia = 2026 "
-                + "  AND p.mes BETWEEN MONTH(?) AND MONTH(?) " // Mudança aqui: MONTH(?) em vez de strftime
+                + "  AND p.mes BETWEEN MONTH(?) AND MONTH(?) " // MudanÃ§a aqui: MONTH(?) em vez de strftime
                 + "  AND p.conta NOT LIKE 'Receitas%' "
                 + "  AND p.conta NOT LIKE 'Despesas%' "
                 + "  AND p.conta NOT LIKE 'Saldo%' "
@@ -396,11 +398,11 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
             String dataFim = formatarDataParaBanco(jFormattedTextFieldDataFim.getText());
 
             if (jFormattedTextFieldDataIni.getText().trim().equals("/  /") || jFormattedTextFieldDataFim.getText().trim().equals("/  /")) {
-                JOptionPane.showMessageDialog(null, "Por favor, informe o período completo.");
+                JOptionPane.showMessageDialog(null, "Por favor, informe o Período completo.");
                 return;
             }
 
-            // Agora são 4 parâmetros na ordem do SQL acima
+            // Agora sÃ£o 4 Parâmetros na ordem do SQL acima
             pst.setString(1, dataIni); // Para o m.dtVcto BETWEEN
             pst.setString(2, dataFim); // Para o m.dtVcto BETWEEN
             pst.setString(3, dataIni); // Para o p.mes BETWEEN
@@ -415,7 +417,7 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
         }
     }
 
-    // Método auxiliar para converter dd/MM/yyyy para yyyy-MM-dd (Padrão SQLite)
+    // Método auxiliar para converter dd/MM/yyyy para yyyy-MM-dd (padrão SQLite)
     private String formatarDataParaBanco(String dataBr) {
 //        try {
 //            String[] partes = dataBr.split("/");
@@ -460,7 +462,7 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
 
         set.add(OrientationRequested.LANDSCAPE);
 
-        // Cabeçalho com as datas do período
+        // Cabeçalho com as datas do Período
         MessageFormat cabecalho = new MessageFormat(
                 "Auditoria - Período: " + dataInicial + " a " + dataFinal);
 
@@ -521,30 +523,30 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
         String dataInicial = jFormattedTextFieldDataIni.getText();
         String dataFinal = jFormattedTextFieldDataFim.getText();
 
-        // --- LÓGICA DA INFLAÇÃO PROPORCIONAL ---
+        // --- Là“GICA DA INFLAà‡àƒO PROPORCIONAL ---
         double inflacaoAnual = buscarInflacaoPremissa();
 
-        // Calculamos quantos meses tem o período (simplificado)
+        // Calculamos quantos meses tem o Período (simplificado)
         // Se DataIni é 01/04 e DataFim é 30/04, meses = 1
         // Se for o trimestre, meses = 3
         int mesInicio = Integer.parseInt(dataInicial.substring(3, 5));
         int mesFim = Integer.parseInt(dataFinal.substring(3, 5));
         int qtdMeses = (mesFim - mesInicio) + 1;
         if (qtdMeses <= 0) {
-            qtdMeses = 1; // Prevenção para virada de ano
+            qtdMeses = 1; // PrevenÃ§Ã£o para virada de ano
         }
         double inflacaoPeriodo = (inflacaoAnual / 12) * qtdMeses;
         // ---------------------------------------
 
         // 1. Contextualização para a IA
         relatorioParaLia.append("Lia, atue como minha analista financeira pessoal. ")
-                .append("Analise meus desvios financeiros no período de ")
+                .append("Analise meus desvios financeiros no Período de ")
                 .append(dataInicial).append(" a ").append(dataFinal).append(". ")
-                .append("Atenção: valores negativos são despesas. Se o desvio for negativo e o valor realizado for maior que o previsto, isso é um aumento de gasto. ")
+                .append("Atenção: valores negativos sÃ£o despesas. Se o desvio for negativo e o valor realizado for maior que o previsto, isso é um aumento de gasto. ")
                 .append("Minha premissa de inflação ANUAL é de ").append(String.format("%.2f", inflacaoAnual)).append("%, ")
                 .append("o que equivale a uma inflação de ").append(String.format("%.2f", inflacaoPeriodo))
-                .append("% para este período de ").append(qtdMeses).append(" mês(es).\n\n")
-                .append("Lia, quando o desvio da Aposentadoria for negativo, chame isso de 'Achatamento' e analise o impacto disso no meu consumo de itens básicos como Energia e Gás.\n\n")
+                .append("% para este Período de ").append(qtdMeses).append(" mês(es).\n\n")
+                .append("Lia, quando o desvio da Aposentadoria for negativo, chame isso de 'Achatamento' e analise o impacto disso no meu consumo de itens básicos como Energia e GÃ¡s.\n\n")
                 .append("Dados da Auditoria:\n");
 
         // 2. Captura os dados da jTablePesquisa
@@ -588,7 +590,7 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
     private void enviarParaLia(String prompt) {
         new Thread(() -> {
             try {
-                // Rota de geração simples, sem histórico (mais leve)
+                // Rota de geração simples, sem Histórico (mais leve)
                 @SuppressWarnings("deprecation")
                 java.net.URL url = new java.net.URL("http://127.0.0.1:11434/api/generate");
                 java.net.HttpURLConnection conn = (java.net.HttpURLConnection) url.openConnection();
@@ -620,10 +622,10 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
 
                 final String resultado = finalAnswer;
                 javax.swing.SwingUtilities.invokeLater(() -> {
-                    // Se estiver dentro de uma classe anônima, use NomeDaSuaTela.this.setCursor(...)
+                    // Se estiver dentro de uma classe anÃ´nima, use NomeDaSuaTela.this.setCursor(...)
                     setCursor(java.awt.Cursor.getDefaultCursor());
-                    // Salva automaticamente para não perder a análise
-                    // 2. Salva sozinho na pasta do executável
+                    // Salva automaticamente para não perder a Análise
+                    // 2. Salva sozinho na pasta do executÃ¡vel
                     salvarParecerAutomatico(resultado);
 
                     javax.swing.JTextArea textArea = new javax.swing.JTextArea(20, 50);
@@ -660,7 +662,7 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
 
     private void salvarParecerAutomatico(String texto) {
         try {
-            // Criamos uma pasta 'analises_lia' para não bagunçar a pasta raiz
+            // Criamos uma pasta 'analises_lia' para não bagunÃ§ar a pasta raiz
             java.io.File pasta = new java.io.File("analises_lia");
             if (!pasta.exists()) {
                 pasta.mkdir(); // Cria a pasta se ela não existir

@@ -120,6 +120,7 @@ public class Tela_Pagar extends javax.swing.JFrame {
         jLabel3.setText("Lançamento");
 
         jLabel4.setText("Emissão");
+        jLabel4.setToolTipText("");
 
         jLabel5.setText("Vencimento");
 
@@ -128,10 +129,12 @@ public class Tela_Pagar extends javax.swing.JFrame {
         jLabel7.setText("Documento");
 
         jLabel8.setText("Descrição");
+        jLabel8.setToolTipText("");
 
         jLabel9.setText("Origem do Recurso");
 
         jLabel10.setText("Classificação");
+        jLabel10.setToolTipText("");
 
         jLabel11.setText("Valor Pago");
 
@@ -140,7 +143,7 @@ public class Tela_Pagar extends javax.swing.JFrame {
         jLabel13.setText("Juros Pagos");
 
         jButtonFechaTelaPagto.setText("Cancelar");
-        jButtonFechaTelaPagto.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jButtonFechaTelaPagto.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         jButtonFechaTelaPagto.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButtonFechaTelaPagtoActionPerformed(evt);
@@ -151,7 +154,7 @@ public class Tela_Pagar extends javax.swing.JFrame {
         jButtonLancaPgto.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
         jButtonLancaPgto.setForeground(new java.awt.Color(255, 255, 255));
         jButtonLancaPgto.setText("Lançar");
-        jButtonLancaPgto.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jButtonLancaPgto.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         jButtonLancaPgto.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButtonLancaPgtoActionPerformed(evt);
@@ -418,7 +421,7 @@ public class Tela_Pagar extends javax.swing.JFrame {
     }//GEN-LAST:event_jComboBoxOrigemActionPerformed
 
     private void jButtonLancaPgtoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonLancaPgtoActionPerformed
-        Object[] options = {"Sim", "Não"};
+        Object[] options = {"Sim", "não"};
         int i = JOptionPane.showOptionDialog(null, "O Pagamento é parcial?", "Forma de Pagamento",
                 JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
 
@@ -470,7 +473,7 @@ public class Tela_Pagar extends javax.swing.JFrame {
                 // PAGAMENTO DE EMPRÉSTIMO
                 // ===================================================================
 
-                // 1. Baixa da dívida (0079 ? 2.001.004) ? +valorPago (anula o negativo original)
+                // 1. Baixa da dÃ­vida (0079 ? 2.001.004) ? +valorPago (anula o negativo original)
                 try (PreparedStatement stmt = con.prepareStatement(sqlInsert)) {
                     stmt.setString(1, "0079");
                     stmt.setString(2, "2.001.004");
@@ -482,14 +485,14 @@ public class Tela_Pagar extends javax.swing.JFrame {
                     stmt.setString(8, tfPDocumento.getText());
                     stmt.setString(9, "9.001.003");
                     stmt.setString(10, "Pagamento Empréstimo - " + tfPDescricao.getText() + " -PG- " + jLabelNr.getText());
-                    stmt.setDouble(11, -valorPago);  // POSITIVO: anula o lançamento negativo original
+                    stmt.setDouble(11, -valorPago);  // POSITIVO: anula o Lançamento negativo original
                     stmt.setDate(12, dataPagtoSql);
                     stmt.setString(13, "PG");
                     stmt.setString(14, "V");
                     stmt.executeUpdate();
                 }
 
-                // 2. Saída do banco/recurso ? -valorPago (sai dinheiro)
+                // 2. saída do banco/recurso ? -valorPago (sai dinheiro)
                 try (PreparedStatement stmt = con.prepareStatement(sqlInsert)) {
                     stmt.setString(1, tfPNrRec.getText());
                     stmt.setString(2, tfPRec.getText());
@@ -500,7 +503,7 @@ public class Tela_Pagar extends javax.swing.JFrame {
                     stmt.setDate(7, dataPagtoSql);
                     stmt.setString(8, tfPDocumento.getText());
                     stmt.setString(9, "9.001.003");
-                    stmt.setString(10, "Saída Pagto Empréstimo - " + tfPDescricao.getText() + " -PG- " + jLabelNr.getText());
+                    stmt.setString(10, "saída Pagto Empréstimo - " + tfPDescricao.getText() + " -PG- " + jLabelNr.getText());
                     stmt.setDouble(11, +valorPago);  // NEGATIVO: saída real do recurso
                     stmt.setDate(12, dataPagtoSql);
                     stmt.setString(13, "PG");
@@ -520,7 +523,7 @@ public class Tela_Pagar extends javax.swing.JFrame {
                     stmt.setString(8, tfPDocumento.getText());
                     stmt.setString(9, "9.001.003");
                     stmt.setString(10, "Baixa Obrig.Empréstimo - " + tfPDescricao.getText() + " -PG- " + jLabelNr.getText());
-                    stmt.setDouble(11, -valorPago);  // POSITIVO: anula o lançamento negativo do passivo
+                    stmt.setDouble(11, -valorPago);  // POSITIVO: anula o Lançamento negativo do passivo
                     stmt.setDate(12, dataPagtoSql);
                     stmt.setString(13, "PG");
                     stmt.setString(14, "V");
@@ -582,7 +585,7 @@ public class Tela_Pagar extends javax.swing.JFrame {
                     stmt.setString(1, "0079");
                     //stmt.setString(2, "2.001.002");
                     if (tfPRec.getText().equals("2.001.003")) {
-                        stmt.setString(2, "2.001.003");  // Pagamento com cartão ? baixa no cartão
+                        stmt.setString(2, "2.001.003");  // Pagamento com Cartão ? baixa no Cartão
                     } else {
                         stmt.setString(2, "2.001.002");  // Pagamento normal ? baixa em Contas à Pagar
                     }
@@ -590,9 +593,9 @@ public class Tela_Pagar extends javax.swing.JFrame {
                     stmt.setString(4, tfPFav.getText());
                     //stmt.setDate(5, dataPagtoSql);
                     if (tfPRec.getText().equals("2.001.003")) {
-                        stmt.setDate(5, dataEmiSql);  // Pagamento com cartão ? baixa no cartão
+                        stmt.setDate(5, dataEmiSql);  // Pagamento com Cartão ? baixa no Cartão
                     } else {
-                        stmt.setDate(5, dataPagtoSql);  // Pagamento com cartão ? baixa no cartão
+                        stmt.setDate(5, dataPagtoSql);  // Pagamento com Cartão ? baixa no Cartão
                     }
                     stmt.setDate(6, dataEmiSql);
                     stmt.setDate(7, dataVctoSql);
@@ -607,7 +610,7 @@ public class Tela_Pagar extends javax.swing.JFrame {
                     stmt.executeUpdate();
                 }
 
-                // 2. Saída do recurso (banco/cartão)
+                // 2. saída do recurso (banco/Cartão)
                 try (PreparedStatement stmt = con.prepareStatement(sqlInsert)) {
                     stmt.setString(1, tfPNrRec.getText());
                     stmt.setString(2, tfPRec.getText());
@@ -615,9 +618,9 @@ public class Tela_Pagar extends javax.swing.JFrame {
                     stmt.setString(4, tfPFav.getText());
                     //stmt.setDate(5, dataPagtoSql);
                     if (tfPRec.getText().equals("2.001.003")) {
-                        stmt.setDate(5, dataEmiSql);  // Pagamento com cartão ? baixa no cartão
+                        stmt.setDate(5, dataEmiSql);  // Pagamento com Cartão ? baixa no Cartão
                     } else {
-                        stmt.setDate(5, dataPagtoSql);  // Pagamento com cartão ? baixa no cartão
+                        stmt.setDate(5, dataPagtoSql);  // Pagamento com Cartão ? baixa no Cartão
                     }
                     stmt.setDate(6, dataEmiSql);
                     stmt.setDate(7, dataVctoSql);
@@ -652,9 +655,9 @@ public class Tela_Pagar extends javax.swing.JFrame {
                         upd.setDate(1, dataVctoSql);                    // dtVcto (mantém)
                         upd.setDate(2, dataPagtoSql);                   // dtApr = data do pagamento
                         upd.setString(3, "PG");                           // statusMov = PG (pago)
-                        // === Se pagou com cartão, muda o vrecurso para cartão ===
+                        // === Se pagou com Cartão, muda o vrecurso para Cartão ===
                         if (tfPRec.getText().equals("2.001.003")) {
-                            upd.setString(4, "2.001.003");  // vire dívida de cartão
+                            upd.setString(4, "2.001.003");  // vire dÃ­vida de Cartão
                         } else {
                             upd.setString(4, "2.001.002");  // mantém como Contas à Pagar (pago)
                         }
@@ -711,7 +714,7 @@ public class Tela_Pagar extends javax.swing.JFrame {
 
         } catch (Exception ex) {
             Logger.getLogger(Tela_Pagar.class.getName()).log(Level.SEVERE, null, ex);
-            JOptionPane.showMessageDialog(null, "Erro ao lançar pagamento: " + ex.getMessage());
+            JOptionPane.showMessageDialog(null, "Erro ao Lançar pagamento: " + ex.getMessage());
             return;
         } finally {
             if (con != null) {
@@ -833,7 +836,7 @@ public class Tela_Pagar extends javax.swing.JFrame {
                     itens.add(rs.getString(valor) + "-" + (rs.getString("codigo") + "-" + (rs.getString("fk_gpprinc"))));
                 }
 
-                // Ordena alfabeticamente com Collator para Português (respeita acentos)
+                // Ordena alfabeticamente com Collator para PortuguÃªs (respeita acentos)
                 @SuppressWarnings("deprecation")
                 Collator collator = Collator.getInstance(new Locale("pt", "BR"));
                 collator.setStrength(Collator.TERTIARY);
@@ -900,7 +903,7 @@ public class Tela_Pagar extends javax.swing.JFrame {
             String sqlp = "INSERT INTO tbmovimento(recurso,vrecurso,clifor,vCliFor,dtlancto,dtEmi,dtVcto,documento,classif,Descr,valor,dtApr,statusMov,Prev) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
             PreparedStatement stmtp = conp1.prepareStatement(sqlp);
 
-            // Iní­cio do Lançamento de Pagamento Parcial +Entrada+ (Fornecedor)
+            // Início do Lançamento de Pagamento Parcial +Entrada+ (Fornecedor)
             stmtp.setString(1, tfPNrRecurso.getText());
             //stmtp.setString(2, tfPRec.getText());
             stmtp.setString(2, "2.001.002");//Contas à Pagar
@@ -928,15 +931,15 @@ public class Tela_Pagar extends javax.swing.JFrame {
         } catch (ParseException ex) {
             Logger.getLogger(Tela_Pagar.class.getName()).log(Level.SEVERE, null, ex);
         }
-        //fim pagamento - lançamento 1
-        //fim pagamento - lançamento 1
+        //fim pagamento - Lançamento 1
+        //fim pagamento - Lançamento 1
 
-        //Inicio pagamento2 - lançamento2 - Saí­da -
+        //Inicio pagamento2 - Lançamento2 - Saída -
         Connection conp2 = null;
         try {
             conp2 = Conexao.faz_conexao();
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Erro ao fechar a conexão em Pagamento Parcial pagamento2 Saída! " + ex);
+            JOptionPane.showMessageDialog(null, "Erro ao fechar a conexão em Pagamento Parcial pagamento2 saída! " + ex);
         }
         String sqlp2 = "INSERT INTO tbmovimento(recurso,vrecurso,clifor,vCliFor,dtlancto,dtEmi,dtVcto,documento,classif,Descr,valor,dtApr,statusMov,Prev) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
         SimpleDateFormat formato_data2 = new SimpleDateFormat("dd/MM/yyyy");
@@ -985,8 +988,8 @@ public class Tela_Pagar extends javax.swing.JFrame {
         } catch (SQLException ex) {
             Logger.getLogger(Tela_Pagar.class.getName()).log(Level.SEVERE, null, ex);
         }
-        //fim pagamento - lançamento 2
-        //fim pagamento - lançamento 2
+        //fim pagamento - Lançamento 2
+        //fim pagamento - Lançamento 2
 
         //Inicio do Lançamento de Desdobramento
         Connection conpD = null;
@@ -1042,8 +1045,8 @@ public class Tela_Pagar extends javax.swing.JFrame {
         } catch (SQLException ex) {
             Logger.getLogger(Tela_Pagar.class.getName()).log(Level.SEVERE, null, ex);
         }
-        //Fim do lançamento de desdobramento
-        //Fim do lançamento de desdobramento
+        //Fim do Lançamento de desdobramento
+        //Fim do Lançamento de desdobramento
 
         //Inicio de Lançamento de Desconto Obtido + tfPDesconto
         if (t > 0) {
@@ -1066,7 +1069,7 @@ public class Tela_Pagar extends javax.swing.JFrame {
                 java.util.Date data_vd = formato_data.parse(tfPVencimento.getText());
                 stmt3.setDate(7, new java.sql.Date(data_vd.getTime()));
                 stmt3.setString(8, tfPDocumento.getText());
-                stmt3.setString(9, "3.003.003"); // LanÃ§ado como Receitas Financeiras - Desconto Obtido
+                stmt3.setString(9, "3.003.003"); // LanàƒÃ‚Â§ado como Receitas Financeiras - Desconto Obtido
                 tfPDescricao.setText(tfPDescricao.getText() + " -Descto Obtido- " + jLabelNr.getText());
                 stmt3.setString(10, (tfPDescricao.getText()));
                 //Remover todos os pontos, exceto o decimal
@@ -1089,9 +1092,9 @@ public class Tela_Pagar extends javax.swing.JFrame {
                 Logger.getLogger(Tela_Pagar.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
-        //Final de lançamento de Desconto Obtido
+        //Final de Lançamento de Desconto Obtido
 
-        //Início de Lançamento de juros pagos - tfPJuros
+        //início de Lançamento de juros pagos - tfPJuros
         if (j > 0) {
             Connection conJs = null;
             try {
@@ -1133,7 +1136,7 @@ public class Tela_Pagar extends javax.swing.JFrame {
                 Logger.getLogger(Tela_Pagar.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
-        //Final de lançamento de juros pagos
+        //Final de Lançamento de juros pagos
         JOptionPane.showMessageDialog(null, "Pagamento parcial efetuado com sucesso!");
         //dispose();
         Tela_de_Mov exibir = null;

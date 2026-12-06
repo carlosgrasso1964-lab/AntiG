@@ -108,7 +108,7 @@ public class Tela_Principal extends javax.swing.JFrame {
         }
     }
 
-    // Método chamado pela ConfTelaPrincipal após copiar nova imagem
+    // Método chamado pela ConfTelaPrincipal ap\u00f3s copiar nova imagem
     public void definirTelaPrincipal(String caminhoSelecionado, String destinoPath) {
         try {
             // Copia para o caminho fixo que usamos sempre
@@ -282,7 +282,7 @@ public class Tela_Principal extends javax.swing.JFrame {
         });
 
         jMenuItemUsu.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jMenuItemUsu.setText("Usuários");
+        jMenuItemUsu.setText("Usu\u00e1rios");
         jMenuItemUsu.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jMenuItemUsuActionPerformed(evt);
@@ -319,7 +319,7 @@ public class Tela_Principal extends javax.swing.JFrame {
 
         jMenuBar1.add(jMenuCadastros);
 
-        jMenuMovimentacao.setText("Movimentação");
+        jMenuMovimentacao.setText("Movimenta\u00e7\u00e3o");
         jMenuMovimentacao.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jMenuMovimentacao.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -328,7 +328,7 @@ public class Tela_Principal extends javax.swing.JFrame {
         });
 
         jMenuItemMovLancamentos.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jMenuItemMovLancamentos.setText("Lançamentos");
+        jMenuItemMovLancamentos.setText("Lan\u00e7amentos");
         jMenuItemMovLancamentos.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jMenuItemMovLancamentosActionPerformed(evt);
@@ -337,7 +337,7 @@ public class Tela_Principal extends javax.swing.JFrame {
         jMenuMovimentacao.add(jMenuItemMovLancamentos);
 
         jMenuItemMovTransf.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jMenuItemMovTransf.setText("Transferências");
+        jMenuItemMovTransf.setText("Transfer\u00eancias");
         jMenuItemMovTransf.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jMenuItemMovTransfActionPerformed(evt);
@@ -401,7 +401,7 @@ public class Tela_Principal extends javax.swing.JFrame {
         jMenuConsultas.add(jMenu1);
 
         jMenuItemConsClassificacao.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jMenuItemConsClassificacao.setText("Classificação");
+        jMenuItemConsClassificacao.setText("Classifica\u00e7\u00e3o");
         jMenuItemConsClassificacao.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jMenuItemConsClassificacaoActionPerformed(evt);
@@ -428,7 +428,7 @@ public class Tela_Principal extends javax.swing.JFrame {
         jMenuConsultas.add(jMenuItemFlxD);
 
         jMenuItem2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jMenuItem2.setText("Inflação Pessoal");
+        jMenuItem2.setText("Infla\u00e7\u00e3o Pessoal");
         jMenuItem2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jMenuItem2ActionPerformed(evt);
@@ -446,7 +446,7 @@ public class Tela_Principal extends javax.swing.JFrame {
         jMenuConsultas.add(jMenuItemRD);
 
         jMenuItemRC.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jMenuItemRC.setText("Referência Cruzada");
+        jMenuItemRC.setText("Refer\u00eancia Cruzada");
         jMenuItemRC.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jMenuItemRCActionPerformed(evt);
@@ -455,7 +455,7 @@ public class Tela_Principal extends javax.swing.JFrame {
         jMenuConsultas.add(jMenuItemRC);
 
         jMenuItemBalance.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jMenuItemBalance.setText("Balanço");
+        jMenuItemBalance.setText("Balan\u00e7o");
         jMenuItemBalance.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jMenuItemBalanceActionPerformed(evt);
@@ -514,7 +514,7 @@ public class Tela_Principal extends javax.swing.JFrame {
         jMenuRelatorios.add(jMenuItemRelCliFor);
 
         jMenuItemRelUsuarios.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jMenuItemRelUsuarios.setText("Usuários");
+        jMenuItemRelUsuarios.setText("Usu\u00e1rios");
         jMenuItemRelUsuarios.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jMenuItemRelUsuariosActionPerformed(evt);
@@ -524,7 +524,7 @@ public class Tela_Principal extends javax.swing.JFrame {
 
         jMenuBar1.add(jMenuRelatorios);
 
-        jMenuManutencao.setText("Manutenção");
+        jMenuManutencao.setText("Manuten\u00e7\u00e3o");
         jMenuManutencao.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
 
         jMenuItemBackups.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -568,7 +568,7 @@ public class Tela_Principal extends javax.swing.JFrame {
         jMenuPCadastros.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
 
         jMenuItemProjetos.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jMenuItemProjetos.setText("Formulário Projetos");
+        jMenuItemProjetos.setText("formulário Projetos");
         jMenuItemProjetos.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jMenuItemProjetosActionPerformed(evt);
@@ -577,7 +577,7 @@ public class Tela_Principal extends javax.swing.JFrame {
         jMenuPCadastros.add(jMenuItemProjetos);
 
         jMenuItemEtapas.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jMenuItemEtapas.setText("Formulário Etapas");
+        jMenuItemEtapas.setText("formulário Etapas");
         jMenuItemEtapas.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jMenuItemEtapasActionPerformed(evt);
@@ -647,7 +647,7 @@ public class Tela_Principal extends javax.swing.JFrame {
         jMenuCompras.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
 
         jMenuItemFCompras.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jMenuItemFCompras.setText("Formulário de Compras");
+        jMenuItemFCompras.setText("formulário de Compras");
         jMenuItemFCompras.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jMenuItemFComprasActionPerformed(evt);
@@ -656,7 +656,7 @@ public class Tela_Principal extends javax.swing.JFrame {
         jMenuCompras.add(jMenuItemFCompras);
 
         jMenuItemPDComp.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jMenuItemPDComp.setText("Posição do dia - Compras");
+        jMenuItemPDComp.setText("Posi\u00e7\u00e3o do dia - Compras");
         jMenuItemPDComp.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jMenuItemPDCompActionPerformed(evt);
@@ -665,7 +665,7 @@ public class Tela_Principal extends javax.swing.JFrame {
         jMenuCompras.add(jMenuItemPDComp);
 
         jMenuItemHComp.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jMenuItemHComp.setText("Histórico de Compras");
+        jMenuItemHComp.setText("histórico de Compras");
         jMenuItemHComp.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jMenuItemHCompActionPerformed(evt);
@@ -688,7 +688,7 @@ public class Tela_Principal extends javax.swing.JFrame {
         jMenuVendas.add(jMenuItemPDV);
 
         jMenuItemPDVendas.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jMenuItemPDVendas.setText("Posição do dia - Vendas");
+        jMenuItemPDVendas.setText("Posi\u00e7\u00e3o do dia - Vendas");
         jMenuItemPDVendas.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jMenuItemPDVendasActionPerformed(evt);
@@ -697,7 +697,7 @@ public class Tela_Principal extends javax.swing.JFrame {
         jMenuVendas.add(jMenuItemPDVendas);
 
         jMenuItemHVendas.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jMenuItemHVendas.setText("Histórico de Vendas");
+        jMenuItemHVendas.setText("histórico de Vendas");
         jMenuItemHVendas.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jMenuItemHVendasActionPerformed(evt);
@@ -708,7 +708,7 @@ public class Tela_Principal extends javax.swing.JFrame {
         jMenuCVEstoque.add(jMenuVendas);
 
         jMenuItemPrecif.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jMenuItemPrecif.setText("Precificação");
+        jMenuItemPrecif.setText("Precifica\u00e7\u00e3o");
         jMenuItemPrecif.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jMenuItemPrecifActionPerformed(evt);
@@ -718,7 +718,7 @@ public class Tela_Principal extends javax.swing.JFrame {
 
         jMenuBar1.add(jMenuCVEstoque);
 
-        jMenuUtilitarios.setText("Utilitários");
+        jMenuUtilitarios.setText("Utilit\u00e1rios");
         jMenuUtilitarios.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
 
         jMenuItemAbrirPDF.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -731,7 +731,7 @@ public class Tela_Principal extends javax.swing.JFrame {
         jMenuUtilitarios.add(jMenuItemAbrirPDF);
 
         jMenuItemCalendario.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jMenuItemCalendario.setText("Calendário");
+        jMenuItemCalendario.setText("Calend\u00e1rio");
         jMenuItemCalendario.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jMenuItemCalendarioActionPerformed(evt);
@@ -795,9 +795,9 @@ public class Tela_Principal extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem1ActionPerformed
-        Object[] options = {"Sim", "Não"};
+        Object[] options = {"Sim", "não"};
         int i = JOptionPane.showOptionDialog(null, "Deseja sair do Sistema? !!", "Encerrar Sistema", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
-        if (i == JOptionPane.YES_OPTION) { //opçao SIM selecionada !!}
+        if (i == JOptionPane.YES_OPTION) { //op\u00e7ao SIM selecionada !!}
             Deslogado();
             System.exit(0);
         }
@@ -1279,7 +1279,7 @@ public class Tela_Principal extends javax.swing.JFrame {
     private void jMenuItemPainelDiarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItemPainelDiarioActionPerformed
 
         Tela_PainelDiario obj;
-        obj = new Tela_PainelDiario();
+        obj = new Tela_PainelDiario(this);
         obj.setVisible(true);
     }//GEN-LAST:event_jMenuItemPainelDiarioActionPerformed
 
@@ -1382,7 +1382,7 @@ public class Tela_Principal extends javax.swing.JFrame {
                 // Verificar se a conexão foi bem-sucedida
                 if (conexao != null) {
                     // Debug: Imprimir o valor do tipo de conexão para verificar se está correto
-                    System.out.println("O tipo de conexão é: " + Conexao.tipoDeConexao);
+                    System.out.println("O tipo de conexão \u00e9: " + Conexao.tipoDeConexao);
 
                     // Criar e exibir a Tela Principal com base no tipo de conexão
                     new Tela_Principal().setVisible(true);

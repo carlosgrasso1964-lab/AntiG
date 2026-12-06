@@ -32,7 +32,7 @@ public class RelCliFor {
             if (userSelection == JFileChooser.APPROVE_OPTION) {
                 String file_name = fileChooser.getSelectedFile().getAbsolutePath();
 
-                // Adiciona a extensão .pdf se o usuário não o fizer
+                // Adiciona a extensão .pdf se o Usuário não o fizer
                 if (!file_name.toLowerCase().endsWith(".pdf")) {
                     file_name += ".pdf";
                 }
@@ -68,7 +68,7 @@ public class RelCliFor {
                 contatoCliFor.setBackgroundColor(BaseColor.YELLOW);
                 PdfPCell obs = new PdfPCell(new Phrase("Observações"));
                 obs.setBackgroundColor(BaseColor.YELLOW);
-                PdfPCell fkCliForGp = new PdfPCell(new Phrase("Ví­nculo"));
+                PdfPCell fkCliForGp = new PdfPCell(new Phrase("Vínculo"));
                 fkCliForGp.setBackgroundColor(BaseColor.YELLOW);
                 
                 tabela.addCell(codCliFor);

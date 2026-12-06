@@ -5,7 +5,7 @@ import java.text.NumberFormat;
 import java.text.ParseException;
 import java.util.Locale;
 
-// Utilizada no Menu Estoque para Formulario de Venda e Formulário Pagamento
+// Utilizada no Menu Estoque para Formulario de Venda e FormulÃ¡rio Pagamento
 public class FormataMoeda {
 
     public String formatarDoubleParaMoeda(double valor) {
@@ -30,7 +30,7 @@ public class FormataMoeda {
                 System.err.println("Erro ao converter valor: " + e.getMessage());
             }
         }
-        return 0.0; // Ou lance uma exceção se preferir
+        return 0.0; // Ou lance uma exceÃ§Ã£o se preferir
     }
     
      public static String formatarMoeda(double valor) {
@@ -50,7 +50,7 @@ public class FormataMoeda {
         // Cria um objeto DecimalFormat com o padrão desejado
         DecimalFormat df = new DecimalFormat("#,##0.00");
 
-        // Formata o valor numérico para exibição
+        // Formata o valor numérico para exibiÃ§Ã£o
         return df.format(valor);
     }
     

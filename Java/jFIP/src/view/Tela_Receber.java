@@ -540,7 +540,7 @@ public class Tela_Receber extends JInternalFrame {
                 }
                 String sql3 = "INSERT INTO tbmovimento(recurso,vrecurso,clifor,vCliFor,dtlancto,dtEmi,dtVcto,documento,classif,Descr,valor,dtApr,statusMov,Prev) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
                 try (PreparedStatement stmt3 = con.prepareStatement(sql3)) {
-                    stmt3.setString(1, tfPNrRec.getText()); //Banco de Destino do Recurso \\urso
+                    stmt3.setString(1, tfPNrRec.getText()); //Banco de Destino do Recurso
                     stmt3.setString(2, tfPRec.getText()); // Vinculo da Destino Recurso
                     stmt3.setString(3, tfPNrFav.getText()); //Numero do Favorecido 
                     stmt3.setString(4, tfPFav.getText()); // Vinculo do Favorecido
@@ -752,7 +752,7 @@ public class Tela_Receber extends JInternalFrame {
             stm.close();
             con.close();
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Erro ao fechar a conex√£o em Atualiza√ß√£o Parcial! " + ex);
+            JOptionPane.showMessageDialog(null, "Erro ao fechar a conex„o em AtualizaÁ„o Parcial! " + ex);
         }
 
         try {
@@ -784,7 +784,7 @@ public class Tela_Receber extends JInternalFrame {
             stmtp.close();
             conp1.close();
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Erro ao fechar a conex√£o em Recebimento Parcial! " + ex);
+            JOptionPane.showMessageDialog(null, "Erro ao fechar a conex„o em Recebimento Parcial! " + ex);
         } catch (ParseException ex) {
             Logger.getLogger(Tela_Receber.class.getName()).log(Level.SEVERE, null, ex);
         }
@@ -795,7 +795,7 @@ public class Tela_Receber extends JInternalFrame {
         try {
             conp2 = Conexao.faz_conexao();
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Erro ao fechar a conex√£o em Recebimento Parcial recebimento2 Entrada! " + ex);
+            JOptionPane.showMessageDialog(null, "Erro ao fechar a conex„o em Recebimento Parcial recebimento2 Entrada! " + ex);
         }
         String sqlp2 = "INSERT INTO tbmovimento(recurso,vrecurso,clifor,vCliFor,dtlancto,dtEmi,dtVcto,documento,classif,Descr,valor,dtApr,statusMov,Prev) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
         SimpleDateFormat formato_data2 = new SimpleDateFormat("dd/MM/yyyy");
@@ -851,7 +851,7 @@ public class Tela_Receber extends JInternalFrame {
         try {
             conpD = Conexao.faz_conexao();
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(null, "Erro ao fechar a conex√£o em Recebimento (desdobramento)! " + ex);
+            JOptionPane.showMessageDialog(null, "Erro ao fechar a conex„o em Recebimento (desdobramento)! " + ex);
         }
         String sqlpD = "INSERT INTO tbmovimento(recurso,vrecurso,clifor,vCliFor,dtlancto,dtEmi,dtVcto,documento,classif,Descr,valor,dtApr,statusMov,Prev) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
         try (PreparedStatement stmtpD = conpD.prepareStatement(sqlpD)) {
@@ -908,7 +908,7 @@ public class Tela_Receber extends JInternalFrame {
             try {
                 conDs = Conexao.faz_conexao();
             } catch (SQLException ex) {
-                JOptionPane.showMessageDialog(null, "Erro ao fechar a conex√£o em Desconto Obtido! " + ex);
+                JOptionPane.showMessageDialog(null, "Erro ao fechar a conex„o em Desconto Obtido! " + ex);
             }
             String sql3 = "INSERT INTO tbmovimento(recurso,vrecurso,clifor,vCliFor,dtlancto,dtEmi,dtVcto,documento,classif,Descr,valor,dtApr,statusMov,Prev) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
             try (PreparedStatement stmt3 = conDs.prepareStatement(sql3)) {
@@ -954,7 +954,7 @@ public class Tela_Receber extends JInternalFrame {
             try {
                 conJs = Conexao.faz_conexao();
             } catch (SQLException ex) {
-                JOptionPane.showMessageDialog(null, "Erro ao fechar a conex√£o em Juros Recebidos! " + ex);
+                JOptionPane.showMessageDialog(null, "Erro ao fechar a conex„o em Juros Recebidos! " + ex);
             }
             String sql4 = "INSERT INTO tbmovimento(recurso,vrecurso,clifor,vCliFor,dtlancto,dtEmi,dtVcto,documento,classif,Descr,valor,dtApr,statusMov,Prev) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
             try (PreparedStatement stmt4 = conJs.prepareStatement(sql4)) {

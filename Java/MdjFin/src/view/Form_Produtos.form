@@ -52,7 +52,7 @@
           <Group type="102" alignment="0" attributes="0">
               <Component id="jPanel1" min="-2" max="-2" attributes="0"/>
               <EmptySpace max="-2" attributes="0"/>
-              <Component id="painel_guias" pref="323" max="32767" attributes="0"/>
+              <Component id="painel_guias" max="32767" attributes="0"/>
               <EmptySpace max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
                   <Component id="jButton1" alignment="0" pref="17" max="32767" attributes="0"/>
@@ -239,7 +239,8 @@
           <SubComponents>
             <Component class="javax.swing.JLabel" name="jLabel2">
               <Properties>
-                <Property name="text" type="java.lang.String" value="C&#xf3;digo: "/>
+                <Property name="text" type="java.lang.String" value="C&#xf3;digo:"/>
+                <Property name="toolTipText" type="java.lang.String" value=""/>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtCodigo">
@@ -250,6 +251,7 @@
             <Component class="javax.swing.JLabel" name="jLabel3">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Descri&#xe7;&#xe3;o"/>
+                <Property name="toolTipText" type="java.lang.String" value=""/>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtDescricao">
@@ -269,6 +271,7 @@
             <Component class="javax.swing.JLabel" name="jLabel4">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Custo M&#xe9;dio"/>
+                <Property name="toolTipText" type="java.lang.String" value=""/>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtPreco">
@@ -305,6 +308,7 @@
             <Component class="javax.swing.JLabel" name="jLabel10">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Estoque M&#xed;nimo"/>
+                <Property name="toolTipText" type="java.lang.String" value=""/>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtQtdEstoqueMinimo">
@@ -334,6 +338,7 @@
             <Component class="javax.swing.JLabel" name="jLabel6">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Pre&#xe7;o Venda"/>
+                <Property name="toolTipText" type="java.lang.String" value=""/>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtPrecoVd">
@@ -388,7 +393,8 @@
           <SubComponents>
             <Component class="javax.swing.JLabel" name="jLabel15">
               <Properties>
-                <Property name="text" type="java.lang.String" value="Descri&#xe7;&#xe3;o: "/>
+                <Property name="text" type="java.lang.String" value="Descri&#xe7;&#xe3;o:"/>
+                <Property name="toolTipText" type="java.lang.String" value=""/>
               </Properties>
             </Component>
             <Component class="javax.swing.JTextField" name="txtPesquisaDescricao">
@@ -420,7 +426,7 @@
                         <Column editable="true" title="descri&#xe7;&#xe3;o" type="java.lang.Object"/>
                         <Column editable="true" title="qtd. estoque" type="java.lang.Object"/>
                         <Column editable="true" title="fornecedor" type="java.lang.Object"/>
-                        <Column editable="true" title="est.Minimo" type="java.lang.Object"/>
+                        <Column editable="true" title="est.M&#xed;nimo" type="java.lang.Object"/>
                         <Column editable="true" title="est.M&#xe1;ximo" type="java.lang.Object"/>
                         <Column editable="true" title="pre&#xe7;o m&#xe9;dio cst" type="java.lang.Object"/>
                         <Column editable="true" title="pre&#xe7;o venda" type="java.lang.Object"/>

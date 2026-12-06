@@ -19,7 +19,7 @@ public class Compras {
     public Compras() {
     }
 
-    // Construtor com parâmetros
+    // Construtor com parà¢metros
     public Compras(String fornecedorId, Date dataCompra, double totalCompra, String observacoes) { // Alterado para totalCompra
         this.fornecedorId = fornecedorId;
         this.dataCompra = dataCompra;

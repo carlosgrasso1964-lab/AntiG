@@ -43,7 +43,7 @@ public class Form_Estoque extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(this, "Erro ao carregar produtos: " + ex.getMessage());
         }
 
-        // === PLACEHOLDER BONIT√O NO CAMPO DE PESQUISA ===
+        // === PLACEHOLDER BONIT‡ÉO NO CAMPO DE PESQUISA ===
         txtPesquisa.setText("Digite para buscar em tempo real...");
         txtPesquisa.setForeground(Color.GRAY);
 
@@ -61,7 +61,7 @@ public class Form_Estoque extends javax.swing.JDialog {
                 if (txtPesquisa.getText().trim().isEmpty()) {
                     txtPesquisa.setText("Digite para buscar em tempo real...");
                     txtPesquisa.setForeground(Color.GRAY);
-                    // Quando sai do campo e t· vazio ? mostra todos os produtos de novo
+                    // Quando sai do campo e t√° vazio ? mostra todos os produtos de novo
                     try {
                         listarTodos();
                     } catch (SQLException ex) {
@@ -74,7 +74,7 @@ public class Form_Estoque extends javax.swing.JDialog {
         // PESQUISA EM TEMPO REAL NO CAMPO DE BUSCA (n„o no txtDescricao!)
         // Mude para o campo que vocÍ usa pra pesquisar (ex: txtPesquisa, txtBusca, etc)
         // VOU ASSUMIR QUE … txtPesquisa (mais comum)
-        // Se o seu campo se chama diferente, sÛ troca o nome abaixo!
+        // Se o seu campo se chama diferente, SÛ troca o nome abaixo!
         txtPesquisa.getDocument().addDocumentListener(new DocumentListener() {
             @Override
             public void insertUpdate(DocumentEvent e) {
@@ -106,7 +106,7 @@ public class Form_Estoque extends javax.swing.JDialog {
 
                     atualizarTabela(lista);
 
-                    // Se sÛ tiver 1 resultado ? carrega automaticamente nos campos
+                    // Se SÛ tiver 1 resultado ? carrega automaticamente nos campos
                     if (lista.size() == 1) {
                         tabela.setRowSelectionInterval(0, 0);
                         carregarProdutoNaTela(lista.get(0));
@@ -140,7 +140,7 @@ public class Form_Estoque extends javax.swing.JDialog {
         });
     }
 
-    // M…TODO PARA ATUALIZAR A TABELA (REUTILIZ¡VEL)
+    // M…TODO PARA ATUALIZAR A TABELA (REUTILIZ‡ÅVEL)
     private void atualizarTabela(List<Produtos> lista) {
         DefaultTableModel modelo = (DefaultTableModel) tabela.getModel();
         modelo.setRowCount(0);
@@ -151,11 +151,11 @@ public class Form_Estoque extends javax.swing.JDialog {
             modelo.addRow(new Object[]{
                 p.getId(), // 0 - CÛdigo
                 p.getDescricao(), // 1 - DescriÁ„o
-                nf.format(p.getPrecoMedioCusto()), // 3 - PreÁo Custo
+                nf.format(p.getPrecoMedioCusto()), // 3 - preÁo Custo
                 String.format("%.3f", p.getQtd_estoque()), // 2 - Qtd Atual
-                //nf.format(p.getPrecoVenda()), // 4 - PreÁo Venda
-                String.format("%.3f", p.getQtd_estoqueMinimo()), // 5 - Qtd MÌnima
-                String.format("%.3f", p.getQtd_estoqueMaximo()), // 6 - Qtd M·xima
+                //nf.format(p.getPrecoVenda()), // 4 - preÁo Venda
+                String.format("%.3f", p.getQtd_estoqueMinimo()), // 5 - Qtd M√≠nima
+                String.format("%.3f", p.getQtd_estoqueMaximo()), // 6 - Qtd M√°xima
                 p.getCliFor() != null ? p.getCliFor().getNomeCliFor() : "Sem fornecedor", // 7 - Fornecedor
                 p.getCategoria() != null ? p.getCategoria().getNome() : "Sem categoria" // 8 - Categoria
             });
@@ -264,9 +264,10 @@ public class Form_Estoque extends javax.swing.JDialog {
 
         painel_guias.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Consulta de Produtos", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14))); // NOI18N
 
-        jLabel2.setText("CÛdigo: ");
+        jLabel2.setText("CÛdigo:");
 
-        jLabel3.setText("DescriÁ„o");
+        jLabel3.setText("DescriÁ„o:");
+        jLabel3.setToolTipText("");
 
         txtDescricao.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -290,12 +291,15 @@ public class Form_Estoque extends javax.swing.JDialog {
         });
 
         jLabel5.setText("Estoque MÌnimo");
+        jLabel5.setToolTipText("");
 
         jLabel6.setText("Estoque M·ximo");
+        jLabel6.setToolTipText("");
 
         jLabel7.setText("PreÁo Atual");
 
         jLabel8.setText("PreÁo Novo");
+        jLabel8.setToolTipText("");
 
         txtPesquisa.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -322,7 +326,7 @@ public class Form_Estoque extends javax.swing.JDialog {
                         .addGroup(painel_estoqueLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(painel_estoqueLayout.createSequentialGroup()
                                 .addComponent(txtDescricao, javax.swing.GroupLayout.PREFERRED_SIZE, 426, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 12, Short.MAX_VALUE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 9, Short.MAX_VALUE)
                                 .addComponent(btnAdicionar))
                             .addGroup(painel_estoqueLayout.createSequentialGroup()
                                 .addComponent(txtCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -429,9 +433,10 @@ public class Form_Estoque extends javax.swing.JDialog {
 
             },
             new String [] {
-                "codigo", "descriÁ„o", "preÁo", "qtd. estoque", "qtd.Minima", "qtd.Maxima", "fornecedor"
+                "codigo", "descriÁ„o", "preÁo", "qtd. estoque", "qtd.MÌnima", "qtd.Maxima", "fornecedor"
             }
         ));
+        tabela.setToolTipText("");
         tabela.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 tabelaMouseClicked(evt);
@@ -533,7 +538,7 @@ public class Form_Estoque extends javax.swing.JDialog {
 
     private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
         JOptionPane.showMessageDialog(this,
-                "Para editar descriÁ„o, fornecedor ou categoria do produto,\n"
+                "Para editar DescriÁ„o, fornecedor ou categoria do produto,\n"
                 + "v· atÈ o menu: Produtos ? Cadastro de Produtos.",
                 "InformaÁ„o", JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_btnEditarActionPerformed
@@ -558,7 +563,7 @@ public class Form_Estoque extends javax.swing.JDialog {
         if (confirmacao == JOptionPane.YES_OPTION) {
             try {
                 ProdutosDAO dao = new ProdutosDAO();
-                dao.excluir(id);  // ? CORRETO: agora passa sÛ o ID (int)
+                dao.excluir(id);  // ? CORRETO: agora passa SÛ o ID (int)
 
                 JOptionPane.showMessageDialog(this, "Produto excluÌdo com sucesso!", "Sucesso", JOptionPane.INFORMATION_MESSAGE);
 
@@ -567,7 +572,7 @@ public class Form_Estoque extends javax.swing.JDialog {
 
             } catch (SQLException ex) {
                 JOptionPane.showMessageDialog(this,
-                        "N„o foi possÌvel excluir o produto.\n"
+                        "n„o foi possÌvel excluir o produto.\n"
                         + "Pode haver vendas ou compras vinculadas a ele.",
                         "Erro", JOptionPane.ERROR_MESSAGE);
             }
@@ -639,7 +644,7 @@ public class Form_Estoque extends javax.swing.JDialog {
             txtEstoqueMinimo.setText(tabela.getValueAt(linha, 4).toString());
             txtEstoqueMaximo.setText(tabela.getValueAt(linha, 5).toString());
 
-            // Limpa os campos de entrada para nova movimentaÁ„o
+            // Limpa os campos de entrada para nova MovimentaÁ„o
             txtQtd_Nova.setText("");
             txtPrecoNovo.setText("");
             txtQtd_Nova.requestFocus();
@@ -692,7 +697,7 @@ public class Form_Estoque extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(this,
                     "ENTRADA DE ESTOQUE REALIZADA COM SUCESSO!\n"
                     + "Quantidade adicionada: " + String.format("%.3f", qtdNova) + "\n"
-                    + "PreÁo mÈdio recalculado!",
+                    + "preÁo mÈdio recalculado!",
                     "SUCESSO!", JOptionPane.INFORMATION_MESSAGE);
 
             // limpa e atualiza

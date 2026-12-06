@@ -33,7 +33,7 @@ public class Form_Projetos extends javax.swing.JFrame {
                 if (!event.getValueIsAdjusting()) {
                     int selectedRow = tabelaProjetos.getSelectedRow();
                     if (selectedRow != -1) {
-                        int id = (int) tabelaProjetos.getValueAt(selectedRow, 0); // Assumindo que o ID está na primeira coluna (índice 0)
+                        int id = (int) tabelaProjetos.getValueAt(selectedRow, 0); // Assumindo que o ID está na primeira coluna (Ã­ndice 0)
                         txtId.setText(String.valueOf(id));
                     }
                 }
@@ -106,6 +106,7 @@ public class Form_Projetos extends javax.swing.JFrame {
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("FORMULÁRIO CADASTRO DE PROJETOS");
+        jLabel1.setToolTipText("");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -131,9 +132,10 @@ public class Form_Projetos extends javax.swing.JFrame {
                 {null, null, null, null, null, null, null}
             },
             new String [] {
-                "ID", "Nome", "Inicio Prev", "Fim Prev", "Inicio Realiz", "Fim Realiz", "Status"
+                "ID", "Nome", "Início Prev", "Fim Prev", "Início Realiz", "Fim Realiz", "Status"
             }
         ));
+        tabelaProjetos.setToolTipText("");
         jScrollPane1.setViewportView(tabelaProjetos);
 
         jLabel2.setText("ID:");
@@ -141,6 +143,7 @@ public class Form_Projetos extends javax.swing.JFrame {
         jLabel3.setText("Nome:");
 
         jLabel4.setText("Início Previsto:");
+        jLabel4.setToolTipText("");
 
         jLabel5.setText("Fim Previsto:");
 
@@ -153,6 +156,7 @@ public class Form_Projetos extends javax.swing.JFrame {
         });
 
         jLabel7.setText("Início Realizado:");
+        jLabel7.setToolTipText("");
 
         jLabel8.setText("Fim Realizado:");
 

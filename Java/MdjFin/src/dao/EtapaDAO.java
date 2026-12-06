@@ -174,7 +174,7 @@ public class EtapaDAO {
         BigDecimal realizado = rs.getBigDecimal("valor_realizado");
         etapa.setValorRealizado(realizado != null ? realizado : BigDecimal.ZERO);
 
-        // Datas (compatível com DATE ou DATETIME)
+        // Datas (compatà­vel com DATE ou DATETIME)
         String s;
         s = rs.getString("data_inicio_prevista");
         if (s != null && s.length() >= 10) {
