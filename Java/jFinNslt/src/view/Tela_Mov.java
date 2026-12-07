@@ -1802,7 +1802,7 @@ public class Tela_Mov extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnGerarScriptSQLActionPerformed
 
-    // MÃ©todos auxiliares para o script SQL
+    // Métodos auxiliares para o script SQL
     private String getStringValue(int modelRow, int col) {
         Object val = tbDadosMov.getModel().getValueAt(modelRow, col);
         return val != null ? val.toString().trim() : "";
@@ -1820,7 +1820,7 @@ public class Tela_Mov extends javax.swing.JFrame {
                 Date d = new SimpleDateFormat("dd/MM/yyyy").parse(dateStr);
                 return new SimpleDateFormat("yyyy-MM-dd").format(d);
             }
-            // Se jÁ está no formato yyyy-MM-dd
+            // Se já está no formato yyyy-MM-dd
             if (dateStr.matches("\\d{4}-\\d{2}-\\d{2}")) {
                 return dateStr;
             }
@@ -1838,7 +1838,7 @@ public class Tela_Mov extends javax.swing.JFrame {
                 Date d = new SimpleDateFormat("dd/MM/yyyy").parse(dateStr);
                 return "'" + new SimpleDateFormat("yyyy-MM-dd").format(d) + "'";
             }
-            // Se jÁ está no formato yyyy-MM-dd
+            // Se já está no formato yyyy-MM-dd
             if (dateStr.matches("\\d{4}-\\d{2}-\\d{2}")) {
                 return "'" + dateStr + "'";
             }
@@ -1850,7 +1850,7 @@ public class Tela_Mov extends javax.swing.JFrame {
 
     private String formatValorForSQL(String valorStr) {
         if (valorStr == null || valorStr.trim().isEmpty()) return "0";
-        // Remove formataÃ§Ã£o brasileira (pontos de milhar, vÃ­rgula decimal) -> ponto decimal
+        // Remove formatação brasileira (pontos de milhar, vÃ­rgula decimal) -> ponto decimal
         String clean = valorStr.replaceAll("\\.", "").replace(",", ".");
         try {
             double v = Double.parseDouble(clean);
@@ -4255,7 +4255,7 @@ public class Tela_Mov extends javax.swing.JFrame {
 
         jComboBoxRecurso.setSelectedIndex(0);
         jComboBoxFavorecidos.setSelectedIndex(0);
-        ocultarCamposBancoDestino(); // Já protege contra setSelectedIndex
+        ocultarCamposBancoDestino(); // já protege contra setSelectedIndex
 
     }
 

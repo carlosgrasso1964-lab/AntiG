@@ -4,9 +4,9 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 /**
- * Registro histàƒÃ‚Â³rico de uma decisão de pagamento efetivada.
- * Usado para aprender preferàƒÃ‚Âªncias do usuário e melhorar sugestàƒÃ‚Âµes futuras.
- * FrequàƒÃ‚Âªncia simples: conta quantas vezes cada combinaàƒÃ‚Â§àƒÃ‚Â£o (fornecedor + conta + modo) foi usada.
+ * Registro histórico de uma decisão de pagamento efetivada.
+ * Usado para aprender preferências do usuário e melhorar sugestões futuras.
+ * Frequência simples: conta quantas vezes cada combinação (fornecedor + conta + modo) foi usada.
  *
  * @author Carlos (Hermes)
  */
@@ -24,7 +24,7 @@ public class HistoricoDecisaoPagamento {
     private String contaPagadoraId;    // conta que pagou
     private String contaPagadoraNome;
     private ModoPagamento modoEfetivo; // modo usado
-    private String contaComplementoId; // se houve transferàƒÃ‚Âªncia
+    private String contaComplementoId; // se houve Transferência
     private String contaComplementoNome;
     private double valorComplemento;
     private ModoPagamento modoComplemento;
@@ -227,14 +227,14 @@ public class HistoricoDecisaoPagamento {
     }
 
     /**
-     * Chave composta para agrupamento de preferàƒÃ‚Âªncias: fornecedor + conta pagadora + modo
+     * Chave composta para agrupamento de preferências: fornecedor + conta pagadora + modo
      */
     public String getChavePreferencia() {
         return cliforCodigo + "|" + contaPagadoraId + "|" + (modoEfetivo != null ? modoEfetivo.getCodigo() : "");
     }
 
     /**
-     * Chave para preferàƒÃ‚Âªncia de complemento: conta origem + conta destino + modo
+     * Chave para preferência de complemento: conta origem + conta destino + modo
      */
     public String getChaveComplemento() {
         if (contaComplementoId == null || contaComplementoId.isEmpty()) {

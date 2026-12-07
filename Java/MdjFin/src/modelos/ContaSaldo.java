@@ -13,7 +13,7 @@ public class ContaSaldo {
     private String nomeBanco;        // nome do banco (ex: "Bradesco")
     private String agencia;          // agàƒÃ‚Âªncia
     private String fluxo;            // fluxo: "E" entrada, "S" saàƒÃ‚Â­da, "A" ambos
-    private double limite;           // limite de cràƒÃ‚Â©dito (se houver)
+    private double limite;           // limite de crédito (se houver)
     private String grupoPrincipal;   // cod_Geral do gpprincipal
     private String nomeGrupo;        // nome_C do gpprincipal (ex: "Bancos", "Caixas")
 
@@ -27,7 +27,7 @@ public class ContaSaldo {
     // Lista de movimentos que compàƒÃ‚Âµem o saldo (para drill-down)
     private List<SugestaoLiquidacao> sugestoesRelacionadas;
 
-    // Metadados de preferàƒÃ‚Âªncia aprendida
+    // Metadados de preferência aprendida
     private int vezesEscolhidaComoPagadora = 0;
     private int vezesEscolhidaComoComplemento = 0;
     private ModoPagamento modoMaisUsado = ModoPagamento.PIX;
@@ -185,7 +185,7 @@ public class ContaSaldo {
     }
 
     /**
-     * Verifica se a conta pode cobrir um valor com SALDO REAL (Não considera limite de cràƒÃ‚Â©dito).
+     * Verifica se a conta pode cobrir um valor com SALDO REAL (Não considera limite de crédito).
      * Para considerar limite, use getDisponivelParaPagamento().
      */
     public boolean podeCobrir(double valor) {
@@ -196,7 +196,7 @@ public class ContaSaldo {
     /**
      * Retorna o valor disponàƒÃ‚Â­vel para pagamento (saldo livre projetado).
      * fluxo = 'S' significa participa do fluxo de caixa; 'N' = Não participa.
-     * Não inclui limite de cràƒÃ‚Â©dito (usa apenas saldo real).
+     * Não inclui limite de crédito (usa apenas saldo real).
      */
     public double getDisponivelParaPagamento() {
         return Math.max(0, saldoLivreProjetado);

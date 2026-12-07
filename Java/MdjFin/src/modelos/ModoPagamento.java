@@ -1,19 +1,19 @@
 package modelos;
 
 /**
- * Modos de pagamento disponàƒÃ‚Â­veis no sistema.
+ * Modos de pagamento disponíveis no sistema.
  * Define como o dinheiro sai da conta para liquidar um título.
  *
  * @author Carlos (Hermes)
  */
 public enum ModoPagamento {
-    PIX("PIX", "TransferàƒÃ‚Âªncia instantàƒÃ‚Â¢nea PIX"),
-    BOLETO("BOLETO", "Pagamento via boleto bancàƒÃ‚Â¡rio"),
-    DEBITO("DàƒÃ‚Â‰BITO", "DàƒÃ‚Â©bito automàƒÃ‚Â¡tico em conta"),
-    ESPECIE("ESPàƒÃ‚Â‰CIE", "Pagamento em espàƒÃ‚Â©cie (dinheiro/caixa)"),
-    TRANSFERENCIA("TRANSFERàƒÃ‚ÂŠNCIA", "TED/DOC entre contas pràƒÃ‚Â³prias"),
+    PIX("PIX", "Transferência instantânea PIX"),
+    BOLETO("BOLETO", "Pagamento via boleto bancário"),
+    DEBITO("DÉBITO", "Débito automático em conta"),
+    ESPECIE("ESPÉCIE", "Pagamento em espécie (dinheiro/caixa)"),
+    TRANSFERENCIA("TRANSFERÊNCIA", "TED/DOC entre contas próprias"),
     CHEQUE("CHEQUE", "Pagamento via cheque"),
-    CARTAO("CARTàƒÃ‚ÂƒO", "Pagamento via cartàƒÃ‚Â£o de cràƒÃ‚Â©dito/dàƒÃ‚Â©bito");
+    CARTAO("CARTÃO", "Pagamento via cartão de crédito/Débito");
 
     private final String codigo;
     private final String descricao;

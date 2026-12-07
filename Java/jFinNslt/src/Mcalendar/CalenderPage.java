@@ -244,7 +244,7 @@ for(int i = 1; i <= daysInMoth; i++){
     }
 
     /**
-     * Carrega os dias do mÃªs que possuem tarefas cadastradas.
+     * Carrega os dias do mês que possuem tarefas cadastradas.
      */
     private void carregarDiasComTarefas() {
         daysWithTasks.clear();
@@ -266,7 +266,7 @@ for(int i = 1; i <= daysInMoth; i++){
     }
 
     /**
-     * Atualiza a pÃ¡gina do calendário (remove e recria os dias).
+     * Atualiza a Página do calendário (remove e recria os dias).
      */
     private void repaintPage() {
         removeAll();

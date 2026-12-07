@@ -169,7 +169,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Contas", "janeiro", "fevereiro", "mar√ßo", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro", "Total"
+                "Contas", "janeiro", "fevereiro", "marÁo", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro", "Total"
             }
         ));
         jTablePesquisa.setSelectionBackground(new java.awt.Color(255, 255, 204));
@@ -225,7 +225,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
             }
         });
 
-        jButtonGrafico.setText("Gr√°fico");
+        jButtonGrafico.setText("Gr·fico");
         jButtonGrafico.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         jButtonGrafico.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -285,9 +285,9 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
         jLabel5.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel5.setText("CONSULTA - REFER√äNCIA CRUZADA");
+        jLabel5.setText("CONSULTA - REFER NCIA CRUZADA");
 
-        jLabel2.setText("  PER√çODO DE VENCIMENTOS     de");
+        jLabel2.setText("  PERÕODO DE VENCIMENTOS     de");
         jLabel2.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
 
         try {
@@ -296,7 +296,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
             ex.printStackTrace();
         }
 
-        jLabel3.setText("at√©");
+        jLabel3.setText("AT…");
 
         try {
             jFormattedTextFieldDataFim.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("##/##/####")));
@@ -427,11 +427,11 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-        // === VALIDA\\u00c7\\u00c3O DOS CAMPOS DE DATA ===
+        // === VALIDA«√O DOS CAMPOS DE DATA ===
 
         if (jFormattedTextFieldDataIni.getText().trim().length() == 4) {
 
-            JOptionPane.showMessageDialog(null, "Aten√ß√£o! Favor preencher o campo de data inicial.");
+            JOptionPane.showMessageDialog(null, "AtenÁ„o! Favor preencher o campo de data inicial.");
 
             return;
 
@@ -439,7 +439,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
         if (jFormattedTextFieldDataFim.getText().trim().length() == 4) {
 
-            JOptionPane.showMessageDialog(null, "Aten√ß√£o! Favor preencher o campo de data final.");
+            JOptionPane.showMessageDialog(null, "AtenÁ„o! Favor preencher o campo de data final.");
 
             return;
 
@@ -453,7 +453,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-        // === DECLARA\\u00c7\\u00d5ES FORA DO TRY ===
+        // === DECLARA«’ES FORA DO TRY ===
 
         Connection con = null;
 
@@ -505,7 +505,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-            // === ABRIR CONEX\\u00c3O ===
+            // === ABRIR CONEX√O ===
 
             conexao.abrirConexao();
 
@@ -513,7 +513,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-            // === 1. BUSCAR SALDO ANTERIOR (AT√© O DIA ANTES DO PER√çODO) ===
+            // === 1. BUSCAR SALDO ANTERIOR (AT… O DIA ANTES DO PERÕODO) ===
 
             Calendar cal = Calendar.getInstance();
 
@@ -525,25 +525,25 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-            // Vari√°veis que v√£o receber os saldos transportados
+            // Vari·veis que v„o receber os saldos transportados
 
-            double saldoCaixaBancoAnterior = 0.0;     // Saldo LIMPO (sem empr√©stimo)
+            double saldoCaixaBancoAnterior = 0.0;     // Saldo LIMPO (sem emprÈstimo)
 
-            double saldoEmprestimoAnterior = 0.0;     // Passivo de empr√©stimo (negativo)
+            double saldoEmprestimoAnterior = 0.0;     // Passivo de emprÈstimo (negativo)
 
 
 
-            // === DECIS√ÉO: Per√≠odo j¡ passou ou √© futuro? ===
+            // === DECIS√O: PerÌodo j· passou ou È futuro? ===
 
             Date dataHoje = new Date();
 
-            boolean periodoNoPassado = cal.getTime().before(dataHoje); // at√© dia anterior < hoje?
+            boolean periodoNoPassado = cal.getTime().before(dataHoje); // AT… dia anterior < hoje?
 
 
 
             if (periodoNoPassado) {
 
-                // === PER√çODO NO PASSADO: usa apenas movimentos efetivados (dtApr n„o nulo) ===
+                // === PERÕODO NO PASSADO: usa apenas movimentos efetivados (dtApr n„o nulo) ===
 
                 String sqlSaldoCaixa
 
@@ -605,7 +605,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
             } else {
 
-                // === PER√çODO ATUAL OU FUTURO: proje√ß√£o confirmada + empr√©stimos at√© o dia anterior ===
+                // === PERÕODO ATUAL OU FUTURO: projeÁ„o confirmada + emprÈstimos AT… o dia anterior ===
 
 
 
@@ -625,7 +625,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-                // C2 - ProjeÁıes confirmadas (Prev='V') com vencimento at√© dia anterior
+                // C2 - ProjeÁıes confirmadas (Prev='V') com vencimento AT… dia anterior
 
                 String sqlC2 = "SELECT COALESCE(SUM(Valor), 0) AS saldo "
 
@@ -637,7 +637,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-                // C4 - Empr√©stimos obtidos (recurso 0080)
+                // C4 - emprÈstimos obtidos (recurso 0080)
 
                 String sqlC4 = "SELECT COALESCE(SUM(Valor), 0) AS saldo FROM tbmovimento WHERE recurso = '0080' AND dtlancto <= ?;";
 
@@ -647,7 +647,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
                 stmtSaldo = con.prepareStatement(sqlC1);
 
-                stmtSaldo.setString(1, formatoSaida.format(dataHoje)); // at√© hoje
+                stmtSaldo.setString(1, formatoSaida.format(dataHoje)); // AT… hoje
 
                 rsSaldo = stmtSaldo.executeQuery();
 
@@ -655,7 +655,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
                     saldoCaixaBancoAnterior += rsSaldo.getDouble("saldo");
 
-                    //System.out.println("Saldo Caixa Banco Anterior (Futuro) at√© hoje sqlC1: " + saldoCaixaBancoAnterior);
+                    //System.out.println("Saldo Caixa Banco Anterior (Futuro) AT… hoje sqlC1: " + saldoCaixaBancoAnterior);
 
                 }
 
@@ -687,7 +687,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-                // Executa C4 - Empr√©stimos
+                // Executa C4 - emprÈstimos
 
                 stmtSaldo = con.prepareStatement(sqlC4);
 
@@ -699,15 +699,15 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
                     saldoEmprestimoAnterior = rsSaldo.getDouble("saldo");
 
-                    //System.out.println("Saldo Empr√©stimos: " + saldoEmprestimoAnterior);
+                    //System.out.println("Saldo emprÈstimos: " + saldoEmprestimoAnterior);
 
                     saldoEmprestimoAnterior = saldoEmprestimoAnterior * -1;
 
-                    //System.out.println("Mudando sinal Empr√©stimos: " + saldoEmprestimoAnterior);
+                    //System.out.println("Mudando sinal emprÈstimos: " + saldoEmprestimoAnterior);
 
                     saldoCaixaBancoAnterior += rsSaldo.getDouble("saldo");
 
-                    //System.out.println("Saldo Caixa deduzido Empr√©stimos: " + saldoCaixaBancoAnterior);
+                    //System.out.println("Saldo Caixa deduzido emprÈstimos: " + saldoCaixaBancoAnterior);
 
 
 
@@ -717,15 +717,15 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-            // === ATRIBUI√á√ÉO FINAL DAS VARI√ÅVEIS GLOBAIS/DE CLASSE ===
+            // === ATRIBUI«√O FINAL DAS VARI√ÅVEIS GLOBAIS/DE CLASSE ===
 
             saldoInicialPeriodo = saldoCaixaBancoAnterior;     // Saldo LIMPO
 
-            saldoInicialEmprestimo = saldoEmprestimoAnterior;     // Saldo de empr√©stimo (geralmente negativo)
+            saldoInicialEmprestimo = saldoEmprestimoAnterior;     // Saldo de emprÈstimo (geralmente negativo)
 
 
 
-            // Atualiza tamb√©m o transporte (caso esteja abrindo o mesmo per√≠odo novamente)
+            // Atualiza tambÈm o transporte (caso esteja abrindo o mesmo PerÌodo novamente)
 
             // === 2. CONSULTA PRINCIPAL (CONTAS) ===
 
@@ -811,7 +811,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-            // === 5. CONSULTAS DE RECEITAS, DESPESAS E EMPR√âSTIMOS ===
+            // === 5. CONSULTAS DE RECEITAS, DESPESAS E EMPR…STIMOS ===
 
             String queryReceitas = "SELECT "
 
@@ -1045,7 +1045,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-            // === PREENCHER ARRAYS PARA O GR√ÅFICO ===
+            // === PREENCHER ARRAYS PARA O GR¡FICO ===
 
             for (int i = 0; i < 12; i++) {
 
@@ -1059,11 +1059,11 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-            // === C√ÅLCULO ACUMULATIVO ===
+            // === C¡LCULO ACUMULATIVO ===
 
-            // A base de c√°lculo para o Saldo de Caixa/Banco (Limpo) e o Saldo de Empr√©stimo (Passivo)
+            // A base de c·lculo para o Saldo de Caixa/Banco (Limpo) e o Saldo de emprÈstimo (Passivo)
 
-            // foram carregadas no bloco anterior (per√≠odo cont√≠nuo/futuro) atrav√©s das vari√°veis de transporte.
+            // foram carregadas no bloco anterior (PerÌodo contÌnuo/futuro) atravÈs das Vari·veis de transporte.
 
             int mesFim = Integer.parseInt(dataFimFormatada.substring(5, 7));
 
@@ -1081,11 +1081,11 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
             double totalResultadoFinal = 0;
 
-            // Define o passivo inicial de empr√©stimo (Ex: -600.00)
+            // Define o passivo inicial de emprÈstimo (Ex: -600.00)
 
-            // Este √© o valor vindo do per√≠odo anterior, que ser·° usado UMA VEZ no primeiro m√™s.
+            // Este È o valor vindo do PerÌodo anterior, que ser· usado UMA VEZ no primeiro mÍs.
 
-            double saldoBaseEmprestimo = saldoInicialEmprestimo; // ? Usa o Saldo de Empr√©stimo Transportado
+            double saldoBaseEmprestimo = saldoInicialEmprestimo; // ? Usa o Saldo de emprÈstimo Transportado
 
 
 
@@ -1105,9 +1105,9 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-                    // C√ÅLCULO SALDO DE CAIXA/BANCO (Onde o Saldo Anterior aparece)
+                    // C¡LCULO SALDO DE CAIXA/BANCO (Onde o Saldo Anterior aparece)
 
-                    // Usa saldoInicialCaixaBanco (o valor LIMPO) Apenas no primeiro m√™s.
+                    // Usa saldoInicialCaixaBanco (o valor LIMPO) Apenas no primeiro mÍs.
 
                     // CALCULA SALDO CAIXA/BANCO (Limpo)
 
@@ -1115,19 +1115,19 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-                    double resultadoMes = totaisReceitas[i] + totaisDespesas[i]; // Fluxo de Caixa M√™s
+                    double resultadoMes = totaisReceitas[i] + totaisDespesas[i]; // Fluxo de Caixa mÍs
 
                     saldosFinais[i] = saldosIniciais[i] + resultadoMes; // SOMA APENAS COM RESULTADO DE CAIXA/BANCO
 
 
 
-                    // ?? C√ÅLCULO DO SALDO DE EMPR√âSTIMO ACUMULADO
+                    // ?? C¡LCULO DO SALDO DE EMPR…STIMO ACUMULADO
 
                     double emprestimoMes = (totaisEmprestimosObtidos[i]) + totaisEmprestimosPagos[i];
 
 
 
-                    // CALCULA EMPR√âSTIMO ACUMULADO
+                    // CALCULA EMPR…STIMO ACUMULADO
 
                     if (i == 0) {
 
@@ -1135,7 +1135,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
                     } else {
 
-                        // Transporta o saldo final do m√™s anterior de empr√©stimo
+                        // Transporta o saldo final do mÍs anterior de emprÈstimo
 
                         saldoAcumuladoEmprestimo[i] = saldoAcumuladoEmprestimo[i - 1] + emprestimoMes;
 
@@ -1143,9 +1143,9 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-                    // FIM DOS C√ÅLCULOS
+                    // FIM DOS C¡LCULOS
 
-                    saldoFinalMensal[i] = saldosFinais[i]; // Mant√©m o Saldo de Caixa/Banco
+                    saldoFinalMensal[i] = saldosFinais[i]; // MantÈm o Saldo de Caixa/Banco
 
 
 
@@ -1179,11 +1179,11 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
                 // 1. Transporta o Saldo Limpo
 
-                saldoTransportado = saldosFinais[indiceFinal]; // ? ATRIBUI√á√ÉO CORRETA (R$ 233,40)
+                saldoTransportado = saldosFinais[indiceFinal]; // ? ATRIBUI«√O CORRETA (R$ 233,40)
 
 
 
-                // 2. Transporta o Empr√©stimo Passivo
+                // 2. Transporta o emprÈstimo Passivo
 
                 saldoTransportadoEmprestimo = saldoAcumuladoEmprestimo[indiceFinal];
 
@@ -1197,7 +1197,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-                // 2. Transporta o Empr√©stimo Passivo (Fallback)
+                // 2. Transporta o emprÈstimo Passivo (Fallback)
 
                 saldoTransportadoEmprestimo = saldoInicialEmprestimo;
 
@@ -1207,7 +1207,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-            // === SALDO ANTERIOR CORRETO (com efeito dos empr√©stimos) ===
+            // === SALDO ANTERIOR CORRETO (com efeito dos emprÈstimos) ===
 
             Object[] linhaSaldoAnt = new Object[14];
 
@@ -1231,7 +1231,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
                     } else {
 
-                        // Mostra o acumulado at√© o m√™s anterior (limpo + d√≠vida)
+                        // Mostra o acumulado AT… o mÍs anterior (limpo + d√≠vida)
 
                         linhaSaldoAnt[i + 1] = dfCurrency.format(saldosFinais[i - 1] + saldoAcumuladoEmprestimo[i - 1]);
 
@@ -1249,7 +1249,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-            // Coluna TOTAL = mesmo valor do primeiro m√™s (ou do √∫ltimo m√™s anterior)
+            // Coluna TOTAL = mesmo valor do primeiro mÍs (ou do ˙ltimo mÍs anterior)
 
             linhaSaldoAnt[13] = dfCurrency.format(saldoAnteriorTotal);
 
@@ -1303,7 +1303,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-            // === ADICIONAR RECEITAS, DESPESAS, RESULTADO, EMPR√âSTIMOS ===
+            // === ADICIONAR RECEITAS, DESPESAS, RESULTADO, EMPR…STIMOS ===
 
             modelo.addRow(new Object[]{
 
@@ -1373,11 +1373,11 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-            // === ADICIONAR LINHA DE SALDO INICIAL DE EMPR√âSTIMO ===
+            // === ADICIONAR LINHA DE SALDO INICIAL DE EMPR…STIMO ===
 
             Object[] linhaSaldoEmprestimo = new Object[14];
 
-            linhaSaldoEmprestimo[0] = "Saldo Inicial Empr√©stimo";
+            linhaSaldoEmprestimo[0] = "Saldo Inicial emprÈstimo";
 
 
 
@@ -1387,7 +1387,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
                 if (mesAtual == mesInicio) {
 
-                    // ForÁa aparecer negativo (mesmo que o valor j¡ seja negativo)
+                    // ForÁa aparecer negativo (mesmo que o valor j· seja negativo)
 
                     double valorExibir = saldoInicialEmprestimo <= 0 ? saldoInicialEmprestimo : -saldoInicialEmprestimo;
 
@@ -1407,11 +1407,11 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-            // === EMPR√âSTIMOS RECEBIDOS (apresentar como negativo) ===
+            // === EMPR…STIMOS RECEBIDOS (apresentar como negativo) ===
 
             modelo.addRow(new Object[]{
 
-                "Empr√©st.Obt.C.Prazo-Recebidos",
+                "EmprÈst.Obt.C.Prazo-Recebidos",
 
                 formatarEmprestimoVisual(totaisEmprestimosObtidos[0], true),
 
@@ -1441,11 +1441,11 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
             });
 
-            // === EMPR√âSTIMOS PAGOS (apresentar como positivo) ===
+            // === EMPR…STIMOS PAGOS (apresentar como positivo) ===
 
             modelo.addRow(new Object[]{
 
-                "Empr√©st.Obt.C.Prazo-Pagos",
+                "EmprÈst.Obt.C.Prazo-Pagos",
 
                 formatarEmprestimoVisual(totaisEmprestimosPagos[0], true), // true = inverte o sinal (de negativo vira positivo)
 
@@ -1477,7 +1477,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
             modelo.addRow(new Object[]{
 
-                "Saldo Empr√©stimos C.Prazo",
+                "Saldo emprÈstimos C.Prazo",
 
                 formatarNegativo(saldoAcumuladoEmprestimo[0]),
 
@@ -1511,15 +1511,15 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-            // === SALDO FINAL DO PER√çODO SEM EMPR√âSTIMO (CAIXA/BANCO) ===
+            // === SALDO FINAL DO PERÕODO SEM EMPR…STIMO (CAIXA/BANCO) ===
 
             Object[] linhaSaldoFinal = new Object[14];
 
-            // ATEN√á√ÉO: Mudando o nome da linha para refletir a vari√°vel 'saldosFinais' (sem empr√©stimo)
+            // ATEN√á√ÉO: Mudando o nome da linha para refletir a vari√°vel 'saldosFinais' (sem emprÈstimo)
 
-            linhaSaldoFinal[0] = "Saldo Final (Cx/Bcos/Poup)S/Empr√©stimos";
+            linhaSaldoFinal[0] = "Saldo Final (Cx/Bcos/Poup)S/emprÈstimos";
 
-            double saldoFinalTotalComEmprestimo = 0.0; // Vari√°vel para guardar o saldo TOTAL do √∫ltimo m√™s
+            double saldoFinalTotalComEmprestimo = 0.0; // Vari√°vel para guardar o saldo TOTAL do ˙ltimo mÍs
 
 
 
@@ -1537,17 +1537,17 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-                    // 2. C√°lculo do Saldo TOTAL (Caixa/Banco Limpo + Empr√©stimo Acumulado)
+                    // 2. c·lculo do Saldo TOTAL (Caixa/Banco Limpo + emprÈstimo Acumulado)
 
-                    // O saldo final total de cada m√™s √© a soma dos dois acumulados:
+                    // O saldo final total de cada mÍs È a soma dos dois acumulados:
 
                     //saldoFinalTotalComEmprestimo = saldosFinais[i] + saldoAcumuladoEmprestimo[i];
 
-                    // 3. TRANSPORTE: O valor FINAL que ser·° transportado √© o TOTAL (com empr√©stimo)
+                    // 3. TRANSPORTE: O valor FINAL que ser· transportado È o TOTAL (com emprÈstimo)
 
-                    // Isso deve ser feito APENAS para o √∫ltimo m√™s do loop, mas vamos calcular 
+                    // Isso deve ser feito APENAS para o ˙ltimo mÍs do loop, mas vamos calcular 
 
-                    // em cada itera√ß√£o e o √∫ltimo valor prevalecer√°.
+                    // em cada itera√ß√£o e o ˙ltimo valor prevalecer√°.
 
                     //pegaSaldoFinal = saldoFinalTotalComEmprestimo;
 
@@ -1563,7 +1563,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-            // O total √© o Saldo Final Total LIMPO do √∫ltimo m√™s do per√≠odo calculado
+            // O total È o Saldo Final Total LIMPO do ˙ltimo mÍs do PerÌodo calculado
 
             linhaSaldoFinal[13] = dfCurrency.format(saldosFinais[mesFim - 1]);
 
@@ -1571,11 +1571,11 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-            // === SALDO TOTAL DISPON√çVEL (com efeito dos empr√©stimos) ===
+            // === SALDO TOTAL DISPON√çVEL (com efeito dos emprÈstimos) ===
 
             Object[] linhaSaldoTotal = new Object[14];
 
-            linhaSaldoTotal[0] = "Saldo Total DisponÌvel(C/Empr√©stimos)";
+            linhaSaldoTotal[0] = "Saldo Total DisponÌvel(C/emprÈstimos)";
 
 
 
@@ -1603,15 +1603,15 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-            // TRANSPORTE CORRETO PARA O PR√ìXIMO PER√çODO
+            // TRANSPORTE CORRETO PARA O PR”XIMO PERÕODO
 
             double saldoTotalFinal = saldosFinais[mesFim - 1] + saldoAcumuladoEmprestimo[mesFim - 1];
 
 
 
-            // === TRANSPORTE CORRETO (APENAS O SALDO PR√ìPRIO) ===
+            // === TRANSPORTE CORRETO (APENAS O SALDO PR”PRIO) ===
 
-            saldoTransportado = saldosFinais[mesFim - 1];                    // ? 233,40  (sÛ o que √© realmente seu)
+            saldoTransportado = saldosFinais[mesFim - 1];                    // ? 233,40  (sÛ o que È realmente seu)
 
             saldoTransportadoEmprestimo = saldoAcumuladoEmprestimo[mesFim - 1]; // ? ?600,00 (sÛ para mostrar na tela)
 
@@ -1763,7 +1763,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-    // S√≥ para deixar os empr√©stimos com sinal invertido na tela
+    // S√≥ para deixar os emprÈstimos com sinal invertido na tela
 
     private String formatarEmprestimoVisual(double valor, boolean inverterSinal) {
 
@@ -1833,13 +1833,13 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
         MessageFormat cabecalho = new MessageFormat(
 
-                "ReferÍncia Cruzada - Per√≠odo: " + dataInicial + " a " + dataFinal);
+                "ReferÍncia Cruzada - PerÌodo: " + dataInicial + " a " + dataFinal);
 
 
 
         MessageFormat rodape = new MessageFormat(
 
-                "P√°gina {0,number,integer}" + " - Impress√£o: " + infDt);
+                "P·gina {0,number,integer}" + " - Impress„o: " + infDt);
 
 
 
@@ -1887,7 +1887,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
             } else {
 
-                JOptionPane.showMessageDialog(this, "N„o h√° dados para exibir no gr√°fico.");
+                JOptionPane.showMessageDialog(this, "N„o h√° dados para exibir no Gr·fico.");
 
             }
 
@@ -1895,7 +1895,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
             Logger.getLogger(Tela_Consulta_RC.class.getName()).log(Level.SEVERE, null, ex);
 
-            JOptionPane.showMessageDialog(this, "Erro ao gerar gr√°fico: " + ex.getMessage());
+            JOptionPane.showMessageDialog(this, "Erro ao gerar Gr·fico: " + ex.getMessage());
 
         }
 
@@ -1949,13 +1949,13 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
     private void jButtonAnualActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonAnualActionPerformed
 
-        // Obt√©m o ano atual
+        // ObtÈm o ano atual
 
         int anoCorrente = java.time.Year.now().getValue();
 
 
 
-        // Define as datas de in√≠cio e fim do ano
+        // Define as datas de inÌcio e fim do ano
 
         String dataInicial = "01/01/" + anoCorrente;
 
@@ -2244,7 +2244,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
         public XYLineChart(double[] receitasMensais, double[] despesasMensais, double[] resultadosMensais) throws ParseException, SQLException {
 
-            super("Gr√°fico de Resultados");
+            super("Gr·fico de Resultados");
 
             setSize(800, 600);
 
@@ -2298,13 +2298,13 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-            // Suponha que os meses sejam representados por n√∫meros inteiros de 1 a 12
+            // Suponha que os meses sejam representados por n˙meros inteiros de 1 a 12
 
             for (int i = 0; i < 12; i++) {
 
                 int mes = i + 1; // Adicionando 1 para representar os meses de 1 a 12
 
-                // Adicionar o ponto (m√™s, valor formatado da receita) √† s√©rie
+                // Adicionar o ponto (mÍs, valor formatado da receita) ‡ sÈrie
 
                 seriesReceitas.add(mes, receitasMensais[i]);
 
@@ -2382,7 +2382,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-            // Ajusta o formato dos n√∫meros no eixo vertical (valores)
+            // Ajusta o formato dos n˙meros no eixo vertical (valores)
 
             NumberAxis rangeAxis = (NumberAxis) plot.getRangeAxis();
 
@@ -2414,7 +2414,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-            // Verifica se o valor √© uma string vazia
+            // Verifica se o valor È uma string vazia
 
             if (value != null && !value.toString().isEmpty()) {
 
@@ -2440,7 +2440,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
             } else {
 
-                // Se o valor for uma string vazia, mantenha a cor padr„o e a formata√ß√£o
+                // Se o valor for uma string vazia, mantenha a cor padr„o e a formataÁ„o
 
                 this.setForeground(table.getForeground());
 

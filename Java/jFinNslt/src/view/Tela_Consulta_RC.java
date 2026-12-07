@@ -985,7 +985,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
             // === SALDO ANTERIOR CORRETO (com efeito dos empréstimos) ===
             Object[] linhaSaldoAnt = new Object[14];
 
-            linhaSaldoAnt[0] = "Saldo Anterior(Cx/Bcos/Poup)S/Empr.";
+            linhaSaldoAnt[0] = "Saldo Anterior(Cx/Bcos/Poup/Aplic.)S/Empr.";
 
             double saldoAnteriorTotal = saldoInicialPeriodo; // + saldoInicialEmprestimo; // ? soma limpo + dívida
 
@@ -1178,7 +1178,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
             Object[] linhaSaldoFinal = new Object[14];
 
             // ATENÇÃO: Mudando o nome da linha para refletir a variável 'saldosFinais' (sem empréstimo)
-            linhaSaldoFinal[0] = "Saldo Final (Cx/Bcos/Poup)S/Empréstimos";
+            linhaSaldoFinal[0] = "Saldo Final (Cx/Bcos/Poup/Aplicações) S/Empr.";
 
             double saldoFinalTotalComEmprestimo = 0.0; // Variável para guardar o saldo TOTAL do último mês
 
@@ -1563,7 +1563,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
         // 2. Agora, vamos salvar os dados na tb_plano_diretor
         double inflacao = Double.parseDouble(inflacaoStr.replace(",", "."));
-        // Usa o ano da data inicial do filtro (perÃ­odo de vencimentos), não o ano corrente do sistema
+        // Usa o ano da data inicial do filtro (Período de vencimentos), não o ano corrente do sistema
         java.text.SimpleDateFormat formatoEntrada = new java.text.SimpleDateFormat("dd/MM/yyyy");
         java.util.Date dataIni;
         try {

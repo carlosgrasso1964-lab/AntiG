@@ -30,7 +30,7 @@ public class ImprimirJTable implements Printable {
     public ImprimirJTable(JTable tabela){
 
         //MessageFormat cabecalho = new MessageFormat("Relatório Previs�o de Caixa - ");
-        //MessageFormat rodape = new MessageFormat("Página {0,number,integer}");
+        //MessageFormat rodape = new MessageFormat("P�gina {0,number,integer}");
         //this.tabela.print(JTable.PrintMode.NORMAL,cabecalho, rodape);
         
         this.tabela = tabela;
@@ -59,7 +59,7 @@ public class ImprimirJTable implements Printable {
         int fontHeight = graphics2d.getFontMetrics().getHeight();
         //int fontDesent = graphics2d.getFontMetrics().getDescent();
         
-        // Deixe espaço para o número da página
+        // Deixe espaço para o número da P�gina
         double pageHeight = pageFormat.getImageableHeight() - fontHeight;
         double pageWidth = pageFormat.getImageableWidth();
         double tableWidth = (double) tabela.getColumnModel().getTotalColumnWidth();
@@ -74,7 +74,7 @@ public class ImprimirJTable implements Printable {
         double pageHeightForTable = oneRowHeight * numRowsOnAPage;
         int totalNumPages = (int) Math.ceil(((double) tabela.getRowCount()) / numRowsOnAPage);
         if (pageIndex >= totalNumPages) {
-            return NO_SUCH_PAGE; //N�o há mais páginas
+            return NO_SUCH_PAGE; //N�o há mais P�ginas
         }
         graphics2d.translate(pageFormat.getImageableX(), pageFormat.getImageableY());
         graphics2d.translate(0f, headerHeightOnPage);

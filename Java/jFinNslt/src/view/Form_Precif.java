@@ -1310,7 +1310,7 @@ public class Form_Precif extends javax.swing.JFrame {
 
         // Calcular percentual das despesas variáveis
 
-        BigDecimal percGastosVar = totalDespVar; // Já está no formato de percentual
+        BigDecimal percGastosVar = totalDespVar; // já está no formato de percentual
 
 
 

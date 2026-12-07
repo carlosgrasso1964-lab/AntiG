@@ -31,7 +31,7 @@ public class SugestaoLiquidacao {
     private double saldoContaPagadora;
     private ModoPagamento modoEfetivo;
 
-    // Conta de complemento (se houver transferàƒÃ‚Âªncia)
+    // Conta de complemento (se houver Transferência)
     private String contaComplementoId;
     private String contaComplementoNome;
     private double valorComplemento;
@@ -296,7 +296,7 @@ public class SugestaoLiquidacao {
             sb.append(" àƒÃ‚Â  Conta: ").append(contaPagadoraNome);
         }
         if (valorComplemento > 0) {
-            sb.append(" (+ TransferàƒÃ‚Âªncia R$ ").append(String.format("%,.2f", valorComplemento)).append(")");
+            sb.append(" (+ Transferência R$ ").append(String.format("%,.2f", valorComplemento)).append(")");
         }
         return sb.toString();
     }
@@ -321,7 +321,7 @@ public class SugestaoLiquidacao {
         sb.append("  Modo: ").append(modoEfetivo != null ? modoEfetivo.getCodigo() : "-").append("\n\n");
         
         if (valorComplemento > 0) {
-            sb.append("COMPLEMENTO (TransferàƒÃ‚Âªncia):\n");
+            sb.append("COMPLEMENTO (Transferência):\n");
             sb.append("  De: ").append(contaComplementoNome).append("\n");
             sb.append("  Valor: R$ ").append(String.format("%,.2f", valorComplemento)).append("\n");
             sb.append("  Modo: ").append(modoComplemento != null ? modoComplemento.getCodigo() : "-").append("\n\n");

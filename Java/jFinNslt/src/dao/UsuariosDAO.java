@@ -50,7 +50,7 @@ public class UsuariosDAO {
                 }
             }
 
-            // 2. Inserção (Já com a correção da senha que fizemos)
+            // 2. Inserção (já com a correção da senha que fizemos)
             String sql = "INSERT INTO dados_senhas(usuario, senha) VALUES (?,?)";
             try (PreparedStatement stmt = conn.prepareStatement(sql)) {
                 stmt.setString(1, obj.getUsuario());

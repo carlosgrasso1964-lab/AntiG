@@ -1135,7 +1135,7 @@ public class Tela_Principal extends JFrame {
         try {
             MainCalendApp exibir = new MainCalendApp();
             exibir.setVisible(true);
-            this.setExtendedState(ICONIFIED); // Minimiza ao invÃ©s de esconder
+            this.setExtendedState(ICONIFIED); // Minimiza ao invés de esconder
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Erro ao abrir calendário: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();

@@ -77,13 +77,13 @@ public class MotorSugestaoPainelDiario {
     public List<SugestaoLiquidacao> gerarSugestoesDoDia(LocalDate dataReferencia) {
         List<SugestaoLiquidacao> sugestoes = new ArrayList<>();
 
-        System.out.println("[DEBUG] gerarSugestoesDoDia: dataReferencia=" + dataReferencia);
+        //System.out.println("[DEBUG] gerarSugestoesDoDia: dataReferencia=" + dataReferencia);
 
         try {
             // 1. Buscar títulos a pagar do dia PRIMEIRO (rápido, mostra resultado imediato)
             List<SugestaoLiquidacao> titulosDoDia = buscarTitulosAPagarDoDia(dataReferencia);
 
-            System.out.println("[DEBUG] gerarSugestoesDoDia: titulosDoDia size=" + titulosDoDia.size());
+            //System.out.println("[DEBUG] gerarSugestoesDoDia: titulosDoDia size=" + titulosDoDia.size());
 
             // 2. Carregar saldos consolidados por conta (pesado, roda em background)
             List<ContaSaldo> contas = carregarSaldosContas(dataReferencia);
@@ -553,7 +553,7 @@ public class MotorSugestaoPainelDiario {
         try (Connection conn = conexao.getConexao();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
             
-            System.out.println("[DEBUG] buscarTitulosAPagarDoDia: dataStr=" + dataStr);
+            //System.out.println("[DEBUG] buscarTitulosAPagarDoDia: dataStr=" + dataStr);
             stmt.setString(1, dataStr);
             
             try (ResultSet rs = stmt.executeQuery()) {
@@ -571,7 +571,7 @@ public class MotorSugestaoPainelDiario {
                     // Guardar recurso original do título para referência
                     // (pode ser diferente da conta que vai pagar)
                     titulos.add(s);
-                    System.out.println("[DEBUG] buscarTitulosAPagarDoDia: encontrou " + count + " títulos");
+                    //System.out.println("[DEBUG] buscarTitulosAPagarDoDia: encontrou " + count + " títulos");
                 }
             }
         } finally {
@@ -643,7 +643,7 @@ public class MotorSugestaoPainelDiario {
             calcularModoMaisUsadoPorConta();
 
             historicoCarregado = true;
-            LOG.info("Histórico carregado: " + historicoDecisoes.size() + " decisões, " + preferenciasFornecedor.size() + " preferências énicas");
+            //LOG.info("Histórico carregado: " + historicoDecisoes.size() + " decisões, " + preferenciasFornecedor.size() + " preferências énicas");
         } catch (SQLException e) {
             LOG.log(Level.WARNING, "Erro ao carregar histórico (continuando sem aprendizado)", e);
         } finally {

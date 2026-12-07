@@ -17,13 +17,13 @@ public enum EstrategiaExecucao {
         "Preferencial tem saldo parcial + outra conta cobre diferenàƒÃ‚Â§a à¢Ã‚Â€Ã‚Â” transferir + pagar na preferencial", 
         3),
     PREFERENCIAL_PARCIAL_OUTRA_INTEGRAL("Preferencial Parcial + Outra Integral", 
-        "Preferencial tem saldo parcial, outra cobre integral à¢Ã‚Â€Ã‚Â” pagar na outra (evita transferàƒÃ‚Âªncia)", 
+        "Preferencial tem saldo parcial, outra cobre integral à¢Ã‚Â€Ã‚Â” pagar na outra (evita Transferência)", 
         4),
     SALDO_INSUFICIENTE_TOTAL("Saldo Insuficiente Total", 
         "Nenhuma conta tem saldo suficiente à¢Ã‚Â€Ã‚Â” ALERTA: provisionar recurso", 
         5),
     SEM_CONTA_PREFERENCIAL("Sem Conta Preferencial Definida", 
-        "Não hàƒÃ‚Â¡ preferàƒÃ‚Âªncia cadastrada à¢Ã‚Â€Ã‚Â” sugerir conta com maior saldo livre", 
+        "Não hàƒÃ‚Â¡ preferência cadastrada à¢Ã‚Â€Ã‚Â” sugerir conta com maior saldo livre", 
         6);
 
     private final String nome;
