@@ -414,88 +414,147 @@ public class Tela_PainelDiario extends JFrame {
                             lblResumoSugestoes.setText(String.format("\uD83D\uDCA1 %d sugestões geradas | %d para pagamento | Total: %s", 
                                 sugestoes.size(), totalPagar, nf.format(valorTotal)));
                         }
-                    
-                        setTitle("Painel Diário - " + dataStr);
-                    });
-
-                } catch (Exception e) {
-                    SwingUtilities.invokeLater(() -> {
-                        JOptionPane.showMessageDialog(this, "Erro ao carregar dados: " + e.getMessage());
-                        e.printStackTrace();
-                    });
-                }
-            }).start();
-        }
-
-    private void jButtonFecharActionPerformed(java.awt.event.ActionEvent evt) {
-        if (telaPrincipal != null) {
-            telaPrincipal.setVisible(true);
-        }
-        dispose();
-    }
-
-    // ===== AééES DA ABA INTELIGENTE =====
+                
+                            setTitle("Painel DiÃ¡rio - " + dataStr);
+                        });
+                
+                        } catch (Exception e) {
+                        SwingUtilities.invokeLater(() -> {
+                            JOptionPane.showMessageDialog(this, "Erro ao carregar dados: " + e.getMessage());
+                            e.printStackTrace();
+                        });
+                        }
+                        }).start();
+                        }
     
-    private void acaoAutorizarPagamento() {
-        int linha = tabelaSugestoes.getSelectedRow();
-        if (linha < 0) {
-            JOptionPane.showMessageDialog(this, "Selecione uma sugestão na tabela primeiro.");
-            return;
-        }
-        
-        // Converter linha da view para modelo (com ordenação)
-        int linhaModelo = tabelaSugestoes.convertRowIndexToModel(linha);
-        SugestaoLiquidacao sugestao = sugestoesAtuais.get(linhaModelo);
-        
-        if (sugestao.getEstrategia() == EstrategiaExecucao.SALDO_INSUFICIENTE_TOTAL) {
-            int confirm = JOptionPane.showConfirmDialog(this, 
-                "Esta sugestão está marcada como SALDO INSUFICIENTE TOTAL.\nDeseja autorizar mesmo assim?",
-                "Confirmação", JOptionPane.YES_NO_OPTION);
-            if (confirm != JOptionPane.YES_OPTION) return;
-        }
-        
-        // Registrar decisão no motor de aprendizado
-        String usuario = System.getProperty("user.name", "Usuario");
-        controller.registrarDecisaoPagamento(sugestao, usuario);
-        
-        // TODO: Aqui integrar com baixa real no banco (MovimentoDAO.baixaAutomatica)
-        // Por enquanto, feedback visual
-        JOptionPane.showMessageDialog(this, 
-            "Pagamento autorizado!\n\nDocumento: " + sugestao.getDocumento() + 
-            "\nFornecedor: " + sugestao.getCliforNome() +
-            "\nConta: " + (sugestao.getContaPagadoraNome() != null ? sugestao.getContaPagadoraNome() : "N/A") +
-            "\nModo: " + (sugestao.getModoEfetivo() != null ? sugestao.getModoEfetivo().name() : "N/A") +
-            "\nValor: " + sugestao.getValorTitulo() +
-            "\n\nDecisão registrada para aprendizado futuro.",
-            "Autorizado", JOptionPane.INFORMATION_MESSAGE);
-        
-        // Recarregar para atualizar scores
-        carregarDados();
-    }
+                        private void jButtonFecharActionPerformed(java.awt.event.ActionEvent evt) {
+                        if (telaPrincipal != null) {
+                        telaPrincipal.setVisible(true);
+                        }
+                        dispose();
+                        }
     
-    private void acaoAutorizarTodosPagamentos() {
-        if (sugestoesAtuais == null || sugestoesAtuais.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Nenhuma sugestão para autorizar.");
-            return;
-        }
+                        // ===== AÃ‡Ã•ES DA ABA INTELIGENTE =====
+    
+                        private void acaoAutorizarPagamento() {
+                            int linha = tabelaSugestoes.getSelectedRow();
+                            if (linha < 0) {
+                                JOptionPane.showMessageDialog(this, "Selecione uma sugestão na tabela primeiro.");
+                                return;
+                            }
         
-        int count = 0;
-        String usuario = System.getProperty("user.name", "Usuario");
+                            // Converter linha da view para modelo (com ordenação)
+                            int linhaModelo = tabelaSugestoes.convertRowIndexToModel(linha);
+                            SugestaoLiquidacao sugestao = sugestoesAtuais.get(linhaModelo);
+        
+                            if (sugestao.getEstrategia() == EstrategiaExecucao.SALDO_INSUFICIENTE_TOTAL) {
+                                int confirm = JOptionPane.showConfirmDialog(this, 
+                                    "Esta sugestão está marcada como SALDO INSUFICIENTE TOTAL.\nDeseja autorizar mesmo assim?",
+                                    "Confirmação", JOptionPane.YES_NO_OPTION);
+                                if (confirm != JOptionPane.YES_OPTION) return;
+                            }
+        
+                            // Dialog para escolher modo de pagamento (igual jFIP)
+                            ModoPagamento modoSugerido = sugestao.getModoEfetivo();
+                            if (modoSugerido == null) modoSugerido = ModoPagamento.PIX;
+                            ModoPagamento[] modos = ModoPagamento.values();
+                            JComboBox<ModoPagamento> comboModo = new JComboBox<>(modos);
+                            comboModo.setSelectedItem(modoSugerido);
+                            comboModo.setRenderer(new DefaultListCellRenderer() {
+                                @Override
+                                public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+                                    super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                                    if (value instanceof ModoPagamento) {
+                                        ModoPagamento m = (ModoPagamento) value;
+                                        setText(m.getDescricao());
+                                    }
+                                    return this;
+                                }
+                            });
+        
+                            JPanel panel = new JPanel(new GridLayout(0, 1));
+                            panel.add(new JLabel("Modo de pagamento para: " + sugestao.getDocumento() + " - " + sugestao.getCliforNome()));
+                            panel.add(comboModo);
+        
+                            int result = JOptionPane.showConfirmDialog(this, panel,
+                                "Confirmar autorização do pagamento?", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
+        
+                            if (result != JOptionPane.OK_OPTION) return;
+        
+                            // Atualizar modo na sugestão antes de registrar
+                            ModoPagamento modoEscolhido = (ModoPagamento) comboModo.getSelectedItem();
+                            sugestao.setModoEfetivo(modoEscolhido);
+        
+                            // Registrar Decisão no motor de aprendizado
+                            String usuario = System.getProperty("user.name", "Usuario");
+                            controller.registrarDecisaoPagamento(sugestao, usuario);
+        
+                            // TODO: Aqui integrar com baixa real no banco (MovimentoDAO.baixaAutomatica)
+                            // Por enquanto, feedback visual
+                            JOptionPane.showMessageDialog(this, 
+                                "Pagamento autorizado!\n\nDocumento: " + sugestao.getDocumento() + 
+                                "\nFornecedor: " + sugestao.getCliforNome() +
+                                "\nConta: " + (sugestao.getContaPagadoraNome() != null ? sugestao.getContaPagadoraNome() : "N/A") +
+                                "\nModo: " + (sugestao.getModoEfetivo() != null ? sugestao.getModoEfetivo().name() : "N/A") +
+                                "\nValor: " + sugestao.getValorTitulo() +
+                                "\n\nDecisão registrada para aprendizado futuro.",
+                                "Autorizado", JOptionPane.INFORMATION_MESSAGE);
+        
+                            // Recarregar para atualizar scores
+                            carregarDados();
+                        }
+    
+                        private void acaoAutorizarTodosPagamentos() {
+                            if (sugestoesAtuais == null || sugestoesAtuais.isEmpty()) {
+                                JOptionPane.showMessageDialog(this, "Nenhuma sugestão para autorizar.");
+                                return;
+                            }
 
-        for (SugestaoLiquidacao s : sugestoesAtuais) {
-            if (s.getEstrategia() != EstrategiaExecucao.SALDO_INSUFICIENTE_TOTAL) {
-                controller.registrarDecisaoPagamento(s, usuario);
-                count++;
-            }
-        }
+                            // Dialog para escolher modo de pagamento padrão (igual jFIP)
+                            ModoPagamento[] modos = ModoPagamento.values();
+                            JComboBox<ModoPagamento> comboModo = new JComboBox<>(modos);
+                            comboModo.setSelectedItem(ModoPagamento.PIX);
+                            comboModo.setRenderer(new DefaultListCellRenderer() {
+                                @Override
+                                public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+                                    super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                                    if (value instanceof ModoPagamento) {
+                                        ModoPagamento m = (ModoPagamento) value;
+                                        setText(m.getDescricao());
+                                    }
+                                    return this;
+                                }
+                            });
 
-        JOptionPane.showMessageDialog(this, 
-            count + " pagamentos autorizados e registrados no histórico.\n" +
-            "SUGESTÕES SALDO INSUFICIENTE TOTAL foram ignoradas.",
-            "Lote Autorizado", JOptionPane.INFORMATION_MESSAGE);
+                            JPanel panel = new JPanel(new GridLayout(0, 1));
+                            panel.add(new JLabel("Modo de pagamento padrão para todos os títulos:"));
+                            panel.add(comboModo);
 
-        carregarDados();
-    }
+                            int result = JOptionPane.showConfirmDialog(this, panel,
+                                    "Confirmar autorização de TODOS os pagamentos?", JOptionPane.OK_CANCEL_OPTION, JOptionPane.QUESTION_MESSAGE);
+
+                            if (result != JOptionPane.OK_OPTION) return;
+
+                            ModoPagamento modoEscolhido = (ModoPagamento) comboModo.getSelectedItem();
+
+                            int count = 0;
+                            String usuario = System.getProperty("user.name", "Usuario");
+
+                            for (SugestaoLiquidacao s : sugestoesAtuais) {
+                                if (s.getEstrategia() != EstrategiaExecucao.SALDO_INSUFICIENTE_TOTAL) {
+                                    s.setModoEfetivo(modoEscolhido);
+                                    controller.registrarDecisaoPagamento(s, usuario);
+                                    count++;
+                                }
+                            }
+
+                            JOptionPane.showMessageDialog(this,
+                                count + " pagamentos autorizados e registrados no histórico.\n" +
+                                "SUGESTÕES SALDO INSUFICIENTE TOTAL foram ignoradas.",
+                                "Lote Autorizado", JOptionPane.INFORMATION_MESSAGE);
+
+                            carregarDados();
+                        }
     
     private void acaoVerDetalhes() {
         int linha = tabelaSugestoes.getSelectedRow();

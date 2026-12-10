@@ -23,7 +23,7 @@ public enum EstrategiaExecucao {
         "Nenhuma conta tem saldo suficiente à ALERTA: provisionar recurso", 
         5),
     SEM_CONTA_PREFERENCIAL("Sem Conta Preferencial Definida", 
-        "Não hÃ¡ preferência cadastrada à sugerir conta com maior saldo livre", 
+        "Não há preferência cadastrada à sugerir conta com maior saldo livre", 
         6);
 
     private final String nome;

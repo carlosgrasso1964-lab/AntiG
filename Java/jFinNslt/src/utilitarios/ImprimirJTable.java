@@ -74,7 +74,7 @@ public class ImprimirJTable implements Printable {
         double pageHeightForTable = oneRowHeight * numRowsOnAPage;
         int totalNumPages = (int) Math.ceil(((double) tabela.getRowCount()) / numRowsOnAPage);
         if (pageIndex >= totalNumPages) {
-            return NO_SUCH_PAGE; //N„o h√° mais P·ginas
+            return NO_SUCH_PAGE; //N„o h· mais P·ginas
         }
         graphics2d.translate(pageFormat.getImageableX(), pageFormat.getImageableY());
         graphics2d.translate(0f, headerHeightOnPage);

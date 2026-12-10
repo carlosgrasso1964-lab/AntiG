@@ -11,8 +11,8 @@ import java.util.List;
 public class ContaSaldo {
     private String codigo;           // código do recurso (ex: "1.001.001")
     private String nomeBanco;        // nome do banco (ex: "Bradesco")
-    private String agencia;          // agÃªncia
-    private String fluxo;            // fluxo: "E" entrada, "S" saÃ­da, "A" ambos
+    private String agencia;          // agência
+    private String fluxo;            // fluxo: "E" entrada, "S" saída, "A" ambos
     private double limite;           // limite de crédito (se houver)
     private String grupoPrincipal;   // cod_Geral do gpprincipal
     private String nomeGrupo;        // nome_C do gpprincipal (ex: "Bancos", "Caixas")
@@ -185,32 +185,32 @@ public class ContaSaldo {
     }
 
     /**
-     * Verifica se a conta pode cobrir um valor com SALDO REAL (nÃ£o considera limite de crédito).
+     * Verifica se a conta pode cobrir um valor com SALDO REAL (não considera limite de crédito).
      * Para considerar limite, use getDisponivelParaPagamento().
      */
     public boolean podeCobrir(double valor) {
         // valor pode ser negativo (pagamento) -> usar valor absoluto
-        return saldoLivreProjetado >= Math.abs(valor) - 0.01; // tolerÃ¢ncia de centavo
+        return saldoLivreProjetado >= Math.abs(valor) - 0.01; // tolerância de centavo
     }
 
     /**
-     * Retorna o valor disponÃ­vel para pagamento (saldo livre projetado).
-     * fluxo = 'S' significa participa do fluxo de caixa; 'N' = nÃ£o participa.
-     * NÃ£o inclui limite de crédito (usa apenas saldo real).
+     * Retorna o valor disponível para pagamento (saldo livre projetado).
+     * fluxo = 'S' significa participa do fluxo de caixa; 'N' = não participa.
+     * não inclui limite de crédito (usa apenas saldo real).
      */
     public double getDisponivelParaPagamento() {
         return Math.max(0, saldoLivreProjetado);
     }
 
     /**
-     * Nome de exibição para UI: "Banco - AgÃªncia (Cédigo)"
+     * Nome de exibição para UI: "Banco - agência (Código)"
      */
     public String getNomeExibicao() {
         return String.format("%s - Ag %s (%s)", nomeBanco, agencia, codigo);
     }
 
     /**
-     * Nome curto: "Banco (Cédigo)"
+     * Nome curto: "Banco (Código)"
      */
     public String getNomeCurto() {
         return String.format("%s (%s)", nomeBanco, codigo);

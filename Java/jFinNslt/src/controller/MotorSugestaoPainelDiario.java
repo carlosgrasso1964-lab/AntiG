@@ -165,27 +165,45 @@ public class MotorSugestaoPainelDiario {
             }
         }
 
-        // Fallback: primeira conta do grupo "Contas a Pagar" ou "Bancos" com saldo
+        // Fallback: conta do grupo "Contas a Pagar" ou "Bancos" com MAIOR saldo disponível
+        ContaSaldo melhorGrupo = null;
+        double melhorSaldoGrupo = -1;
         for (ContaSaldo c : contas) {
             if (("Contas a Pagar".equals(c.getNomeGrupo()) || "Bancos".equals(c.getNomeGrupo()) || "Caixas".equals(c.getNomeGrupo()))
                     && c.podeCobrir(titulo.getValorTitulo())) {
-                titulo.setContaPreferencialId(c.getCodigo());
-                titulo.setContaPreferencialNome(c.getNomeExibicao());
-                titulo.setSaldoContaPreferencial(c.getSaldoLivreProjetado());
-                titulo.setModoPreferencial(c.getModoMaisUsado());
-                return;
+                double disp = c.getDisponivelParaPagamento();
+                if (disp > melhorSaldoGrupo) {
+                    melhorSaldoGrupo = disp;
+                    melhorGrupo = c;
+                }
             }
         }
+        if (melhorGrupo != null) {
+            titulo.setContaPreferencialId(melhorGrupo.getCodigo());
+            titulo.setContaPreferencialNome(melhorGrupo.getNomeExibicao());
+            titulo.setSaldoContaPreferencial(melhorGrupo.getSaldoLivreProjetado());
+            titulo.setModoPreferencial(melhorGrupo.getModoMaisUsado());
+            return;
+        }
 
-        // com saldo
+        // Conta com MAIOR saldo disponível (qualquer grupo)
+        ContaSaldo melhorGeral = null;
+        double melhorSaldoGeral = -1;
         for (ContaSaldo c : contas) {
             if (c.podeCobrir(titulo.getValorTitulo())) {
-                titulo.setContaPreferencialId(c.getCodigo());
-                titulo.setContaPreferencialNome(c.getNomeExibicao());
-                titulo.setSaldoContaPreferencial(c.getSaldoLivreProjetado());
-                titulo.setModoPreferencial(c.getModoMaisUsado());
-                return;
+                double disp = c.getDisponivelParaPagamento();
+                if (disp > melhorSaldoGeral) {
+                    melhorSaldoGeral = disp;
+                    melhorGeral = c;
+                }
             }
+        }
+        if (melhorGeral != null) {
+            titulo.setContaPreferencialId(melhorGeral.getCodigo());
+            titulo.setContaPreferencialNome(melhorGeral.getNomeExibicao());
+            titulo.setSaldoContaPreferencial(melhorGeral.getSaldoLivreProjetado());
+            titulo.setModoPreferencial(melhorGeral.getModoMaisUsado());
+            return;
         }
 
         // Sem conta com saldo - marcar como indefinida
@@ -533,8 +551,7 @@ public class MotorSugestaoPainelDiario {
             }
         }
     }
-     /* Busca títulos a pagar do dia (status AB, Prev=S, grupo Contas à Pagar).
-     */
+    /** Busca títulos a pagar do dia (status AB, Prev=V, grupo Contas a Pagar). */
     private List<SugestaoLiquidacao> buscarTitulosAPagarDoDia(LocalDate dataRef) throws SQLException {
         List<SugestaoLiquidacao> titulos = new ArrayList<>();
         String dataStr = dataRef.format(FMT_DATA);
@@ -542,10 +559,9 @@ public class MotorSugestaoPainelDiario {
         String sql = """
                             SELECT idMov, documento, Descr, Valor, dtVcto, clifor, vCliFor, recurso, vrecurso
                             FROM view_movimento
-                            WHERE dtVcto = ? 
-                              AND (statusMov IS NULL OR statusMov = '' OR statusMov NOT IN ('PG', 'TD', 'SI'))
-                              AND Prev = 'V'
-                              AND nome_C = 'Contas \u00e0 Pagar'
+                            WHERE dtVcto <= ?
+                              AND ((nome_C = 'Contas a Pagar' AND dtApr IS NULL) OR (recurso = '0079' OR vrecurso = '2.001.003'))
+                              AND statusMov NOT IN ('PG', 'TD', 'SI')
                             ORDER BY Valor DESC
                             """;
 
@@ -566,9 +582,19 @@ public class MotorSugestaoPainelDiario {
                     s.setDescricao(rs.getString("Descr"));
                     s.setValorTitulo(rs.getDouble("Valor"));
                     s.setDtVencimento(LocalDate.parse(rs.getString("dtVcto"), FMT_DATA));
-                    s.setCliforCodigo(rs.getString("clifor"));
-                    s.setCliforNome(rs.getString("vCliFor"));
-                    // Guardar recurso original do título para referência
+                    String cliforCod = rs.getString("clifor");
+                    String cliforNome = rs.getString("vCliFor");
+                    String recursoCod = rs.getString("recurso");
+                    String recursoNome = rs.getString("vrecurso");
+                    // vCliFor da view estï¿½ vindo errado (classificaï¿½ï¿½o), buscar nome real do tbclifor
+                    String nomeRealFornecedor = buscarNomeFornecedor(conn, cliforCod);
+                    if (nomeRealFornecedor != null && !nomeRealFornecedor.trim().isEmpty()) {
+                        cliforNome = nomeRealFornecedor;
+                    }
+                    s.setCliforCodigo(cliforCod);
+                    s.setCliforNome(cliforNome);
+                    //System.out.println("[DEBUG] tï¿½tulo idMov=" + s.getIdMovimento() + " clifor=" + cliforCod + " (" + cliforNome + ") recurso=" + recursoCod + " (" + recursoNome + ")");
+                    // Guardar recurso original do tï¿½tulo para referï¿½ncia
                     // (pode ser diferente da conta que vai pagar)
                     titulos.add(s);
                     //System.out.println("[DEBUG] buscarTitulosAPagarDoDia: encontrou " + count + " títulos");
@@ -579,6 +605,26 @@ public class MotorSugestaoPainelDiario {
         }
 
         return titulos;
+    }
+
+    /**
+     * Busca o nome do fornecedor/cliente no tbclifor pelo código.
+     * Usado porque a view_movimento pode retornar vCliFor incorreto.
+     */
+    private String buscarNomeFornecedor(Connection conn, String cliforCodigo) {
+        if (cliforCodigo == null || cliforCodigo.trim().isEmpty()) return null;
+        String sql = "SELECT nomeCliFor FROM tbclifor WHERE codCliFor = ?";
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, cliforCodigo.trim());
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getString("nomeCliFor");
+                }
+            }
+        } catch (SQLException e) {
+            System.err.println("[WARN] Erro ao buscar nome fornecedor " + cliforCodigo + ": " + e.getMessage());
+        }
+        return null;
     }
 
     /**
@@ -769,7 +815,7 @@ public class MotorSugestaoPainelDiario {
     }
 
     /**
-     * Força recarregamento do histórico (étil após importaééo de dados).
+     * Força recarregamento do histórico (útil após importação de dados).
      */
     public void recarregarHistorico() {
         historicoCarregado = false;

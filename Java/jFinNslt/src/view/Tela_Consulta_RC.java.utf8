@@ -1863,7 +1863,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
         try {
 
-            // Verifica se h√° dados
+            // Verifica se h· dados
 
             boolean temDados = false;
 
@@ -1887,7 +1887,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
             } else {
 
-                JOptionPane.showMessageDialog(this, "N„o h√° dados para exibir no Gr·fico.");
+                JOptionPane.showMessageDialog(this, "N„o h· dados para exibir no Gr·fico.");
 
             }
 
