@@ -441,13 +441,13 @@ class ConsultaRCActivity : AppCompatActivity() {
                       AND dtApr IS NOT NULL AND TRIM(COALESCE(dtApr,'')) <> ''
                 """.trimIndent()
 
-                    // 2. PROJEÇÕES (abertas) até 31/12/2025 - SEM EMPRÉSTIMO
+                    // 2. PROJEÇÕES (abertas) até 31/12/anoCorrente - SEM EMPRÉSTIMO
                     val dataFimAnoCorrente = "$anoHoje-12-31"
                     val sqlProj = """
                     SELECT COALESCE(SUM(Valor), 0) FROM tbmovimento
                     WHERE vrecurso IN ('1.002.001', '2.001.002', '2.001.003')
-                      AND recurso NOT IN ('0080') -- GARANTINDO QUE NÃO PEGA EMPRÉSTIMO NAS PROJEÇÕES
-                      AND dtVcto BETWEEN ? AND ? 
+                      AND recurso NOT IN ('0080')
+                      AND dtVcto <= ?
                       AND statusMov = ''
                 """.trimIndent()
 
@@ -460,7 +460,7 @@ class ConsultaRCActivity : AppCompatActivity() {
                         if (c.moveToFirst()) saldoCaixaBancoAnterior = c.getDouble(0)
                     }
 
-                    db.rawQuery(sqlProj, arrayOf(dataHojeSQL, dataFimAnoCorrente)).use { c ->
+                    db.rawQuery(sqlProj, arrayOf(dataFimAnoCorrente)).use { c ->
                         if (c.moveToFirst()) saldoCaixaBancoAnterior += c.getDouble(0)
                     }
 
