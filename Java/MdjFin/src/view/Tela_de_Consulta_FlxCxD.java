@@ -715,10 +715,10 @@ public class Tela_de_Consulta_FlxCxD extends javax.swing.JFrame {
 
             // SQL exatamente como no SQLite: usa dtlancto e os vrecurso corretos
             String sql = "SELECT COALESCE(SUM(Valor), 0) AS saldo_anterior "
-                    + "FROM tbmovimento "
-                    + "WHERE dtlancto <= ? "
-                    + "AND vrecurso IN ('1.001.001', '1.001.002') "
-                    + "AND recurso NOT IN ('0079', '0022')";
+                                + "FROM tbmovimento "
+                                + "WHERE dtlancto <= ? "
+                                + "AND vrecurso IN ('1.001.001', '1.001.002', '2.001.002', '2.001.003', '2.001.004') "
+                                + "AND recurso NOT IN ('0079', '0022')";
             //+ "AND vrecurso IN ('1.001.001', '1.001.002', '1.003.001') "
             PreparedStatement stmt = con.prepareStatement(sql);
             stmt.setDate(1, new java.sql.Date(dataInicio.getTime()));
