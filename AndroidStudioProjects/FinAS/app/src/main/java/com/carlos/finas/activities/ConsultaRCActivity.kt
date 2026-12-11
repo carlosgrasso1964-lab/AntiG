@@ -481,13 +481,14 @@ class ConsultaRCActivity : AppCompatActivity() {
                     val periodoNoPassado = calAnt.time.before(hoje)
 
                     if (periodoNoPassado) {
-                        // PERÍODO JÁ PASSOU: Segue exatamente o seu Java (apenas dtApr preenchido)
+                        // PERÍODO JÁ PASSOU: Inclui aplicações (1.003.003 a 1.003.009) igual ao PHP e Java
                         val sqlCaixa = """
                     SELECT COALESCE(SUM(Valor), 0) AS saldo
                     FROM tbmovimento
                     WHERE dtlancto <= ?
-                      AND vrecurso > '1.001.000' AND vrecurso < '1.004.000'
-                      AND recurso NOT IN ('0079', '0022')
+                      AND (vrecurso IN ('1.001.001', '1.001.002', '1.003.001', '2.001.004')
+                           OR vrecurso BETWEEN '1.003.003' AND '1.003.009')
+                      AND recurso NOT IN ('0079', '0022', '0080')
                       AND dtApr IS NOT NULL AND TRIM(COALESCE(dtApr,'')) <> ''
                 """.trimIndent()
 
