@@ -438,12 +438,12 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
             boolean periodoNoPassado = cal.getTime().before(dataHoje); // até dia anterior < hoje?
 
             if (periodoNoPassado) {
-                // === PERÍODO NO PASSADO: usa apenas movimentos efetivados (dtApr não nulo) ===
+                // === PERÃODO NO PASSADO: usa apenas movimentos efetivados (dtApr nÃ£o nulo) ===
                 String sqlSaldoCaixa
                         = "SELECT COALESCE(SUM(Valor), 0) AS saldo "
                         + "FROM tbmovimento "
                         + "WHERE dtlancto <= ? "
-                        + "  AND vrecurso IN ('1.001.001', '1.001.002', '1.003.001', '2.001.004') "
+                        + "  AND vrecurso > '1.001.000' AND vrecurso < '1.004.000' "
                         + "  AND recurso NOT IN ('0079', '0022','0080') "
                         + "  AND dtApr IS NOT NULL AND TRIM(COALESCE(dtApr,'')) <> '';";
 
@@ -474,7 +474,8 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
                 // C1 - Saldo efetivo consolidado (caixa/banco + parcelas recebidas)
                 String sqlC1 = "SELECT COALESCE(SUM(Valor), 0) AS saldo "
                         + "FROM tbmovimento "
-                        + "WHERE vrecurso IN ('1.001.001','1.001.002','1.003.001','2.001.004') "
+                        + "WHERE (vrecurso IN ('1.001.001','1.001.002','1.003.001','2.001.004') "
+                        + "       OR vrecurso BETWEEN '1.003.003' AND '1.003.009') "
                         + "  AND dtlancto <= ? "
                         + "  AND dtApr IS NOT NULL AND TRIM(COALESCE(dtApr,'')) <> '' "
                         + "  AND recurso NOT IN ('0079','0022');";

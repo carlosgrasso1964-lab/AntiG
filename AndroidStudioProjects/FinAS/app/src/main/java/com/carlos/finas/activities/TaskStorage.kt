@@ -1,7 +1,7 @@
 package com.carlos.finas.activities
 
 import com.carlos.finas.DatabaseHelper
-import com.carlos.finas.Tarefa
+import com.carlos.finas.models.Tarefa
 
 /**
  * Interface de storage para tarefas do calendário (padrão AgendAS).

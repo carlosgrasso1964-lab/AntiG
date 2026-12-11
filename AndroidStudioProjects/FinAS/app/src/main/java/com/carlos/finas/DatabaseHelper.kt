@@ -10,7 +10,9 @@ import androidx.core.database.getLongOrNull
 import com.carlos.finas.models.Clifor
 import com.carlos.finas.models.Lancamento
 import com.carlos.finas.models.PlanoContas
+import com.carlos.finas.models.PlanoDiretorRecord
 import com.carlos.finas.models.Recurso
+import com.carlos.finas.models.Tarefa
 import com.carlos.finas.models.Usuario
 import org.mindrot.jbcrypt.BCrypt
 import java.io.FileInputStream
@@ -3001,7 +3003,7 @@ class DatabaseHelper(private val context: Context) :
             // 2. Entradas Pendentes (Vencidas e Hoje)
             val entradasQuery = """
                 SELECT Descr, Valor FROM view_movimento 
-                WHERE dtVcto <= ? AND nome_C = 'Contas à Receber' AND (dtApr IS NULL OR dtApr = '')
+                WHERE dtVcto <= ? AND UPPER(TRIM(nome_C)) LIKE '%CONTAS%RECEBER%' AND (dtApr IS NULL OR TRIM(dtApr) = '')
                 ORDER BY dtVcto ASC
             """.trimIndent()
             db.rawQuery(entradasQuery, arrayOf(data)).use { cursor ->
@@ -3017,9 +3019,9 @@ class DatabaseHelper(private val context: Context) :
                 SELECT Descr, Valor 
                 FROM view_movimento 
                 WHERE dtVcto <= ? AND (
-                    (nome_C = 'Contas à Pagar' AND (dtApr IS NULL OR dtApr = ''))
+                    (UPPER(TRIM(nome_C)) LIKE '%CONTAS%PAGAR%' AND (dtApr IS NULL OR TRIM(dtApr) = ''))
                     OR 
-                    ((recurso = '0079' OR vrecurso = '2.001.003') AND (dtApr IS NULL OR dtApr = ''))
+                    ((recurso = '0079' OR vrecurso = '2.001.003') AND (dtApr IS NULL OR TRIM(dtApr) = ''))
                 )
                 AND statusMov NOT IN ('PG', 'TD', 'SI')
                 ORDER BY dtVcto ASC
@@ -3047,7 +3049,7 @@ class DatabaseHelper(private val context: Context) :
 
             val futuroQuery = """
                 SELECT dtVcto, SUM(Valor) as total_dia FROM view_movimento
-                WHERE dtVcto > ? AND (dtApr IS NULL OR dtApr = '')
+                WHERE dtVcto > ? AND (dtApr IS NULL OR TRIM(dtApr) = '')
                 GROUP BY dtVcto ORDER BY dtVcto ASC LIMIT 120
             """.trimIndent()
             db.rawQuery(futuroQuery, arrayOf(data)).use { cursor ->
@@ -3320,31 +3322,118 @@ Log.d("DatabaseHelper", "Relatório diário gerado para $data")
     }
 
     fun deleteTarefa(id: Int): Boolean {
-            val db = writableDatabase
-            try {
-                val result = db.delete(TABLE_TAREFAS, "$COL_TAREFA_ID = ?", arrayOf(id.toString()))
-                return result > 0
-            } catch (e: SQLiteException) {
-                Log.e("DatabaseHelper", "Erro ao excluir tarefa: ${e.message}")
-                return false
-            } finally {
-                db.close()
-            }
+        val db = writableDatabase
+        try {
+            val result = db.delete(TABLE_TAREFAS, "$COL_TAREFA_ID = ?", arrayOf(id.toString()))
+            return result > 0
+        } catch (e: SQLiteException) {
+            Log.e("DatabaseHelper", "Erro ao excluir tarefa: ${e.message}")
+            return false
+        } finally {
+            db.close()
         }
     }
 
-    data class Tarefa(
-        val id: Int,
-        val data: String,
-        val descricao: String,
-        val concluida: Boolean
+    data class SqlExecResult(
+        val sucesso: Boolean,
+        val linhasExecutadas: Int,
+        val erro: String?
     )
 
-    data class PlanoDiretorRecord(
-        val anoReferencia: Int,
-        val mes: Int,
-        val classificacao: String,
-        val conta: String,
-        val valorPlanejado: Double,
-        val inflacaoPremissa: Double
-    )
+    fun executeSqlScript(sqlScript: String): SqlExecResult {
+        val db = writableDatabase
+        var linhasExecutadas = 0
+        var erro: String? = null
+        try {
+            db.beginTransaction()
+            // Divide o script em statements individuais (separados por ;)
+            // Ignora linhas de comentário (-- ou /* */)
+            val statements = parseSqlStatements(sqlScript)
+            for (stmt in statements) {
+                val trimmed = stmt.trim()
+                if (trimmed.isNotEmpty()) {
+                    db.execSQL(trimmed)
+                    linhasExecutadas++
+                }
+            }
+            db.setTransactionSuccessful()
+            return SqlExecResult(true, linhasExecutadas, null)
+        } catch (e: Exception) {
+            erro = e.message ?: "Erro desconhecido"
+            Log.e("DatabaseHelper", "Erro ao executar script SQL: $erro", e)
+            return SqlExecResult(false, linhasExecutadas, erro)
+        } finally {
+            db.endTransaction()
+            db.close()
+        }
+    }
+
+    private fun parseSqlStatements(sqlScript: String): List<String> {
+        val statements = mutableListOf<String>()
+        val sb = StringBuilder()
+        var inSingleQuote = false
+        var inDoubleQuote = false
+        var inComment = false
+        var inBlockComment = false
+        var i = 0
+        while (i < sqlScript.length) {
+            val c = sqlScript[i]
+            val next = if (i + 1 < sqlScript.length) sqlScript[i + 1] else '\u0000'
+
+            if (inBlockComment) {
+                if (c == '*' && next == '/') {
+                    inBlockComment = false
+                    i += 2
+                    continue
+                }
+                i++
+                continue
+            }
+
+            if (inComment) {
+                if (c == '\n' || c == '\r') {
+                    inComment = false
+                }
+                i++
+                continue
+            }
+
+            if (!inSingleQuote && !inDoubleQuote && c == '-' && next == '-') {
+                inComment = true
+                i += 2
+                continue
+            }
+
+            if (!inSingleQuote && !inDoubleQuote && c == '/' && next == '*') {
+                inBlockComment = true
+                i += 2
+                continue
+            }
+
+            if (c == '\'' && !inDoubleQuote) {
+                inSingleQuote = !inSingleQuote
+            } else if (c == '"' && !inSingleQuote) {
+                inDoubleQuote = !inDoubleQuote
+            } else if (c == ';' && !inSingleQuote && !inDoubleQuote) {
+                val stmt = sb.toString().trim()
+                if (stmt.isNotEmpty()) {
+                    statements.add(stmt)
+                }
+                sb.setLength(0)
+                i++
+                continue
+            }
+
+            sb.append(c)
+            i++
+        }
+
+        // Último statement se não terminar com ;
+        val lastStmt = sb.toString().trim()
+        if (lastStmt.isNotEmpty()) {
+            statements.add(lastStmt)
+        }
+
+        return statements
+    }
+}

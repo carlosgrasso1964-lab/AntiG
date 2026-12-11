@@ -372,12 +372,28 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
     private void jButtonPesquisarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonPesquisarActionPerformed
 
         // === VALIDAÇÃO DOS CAMPOS DE DATA ===
-        if (jFormattedTextFieldDataIni.getText().trim().length() == 4) {
-            JOptionPane.showMessageDialog(null, "Atenção! Favor preencher o campo de data inicial.");
+        String dataIniStr = jFormattedTextFieldDataIni.getText().trim();
+        String dataFimStr = jFormattedTextFieldDataFim.getText().trim();
+        
+        SimpleDateFormat formatoEntrada = new SimpleDateFormat("dd/MM/yyyy");
+        formatoEntrada.setLenient(false);
+        
+        Date dataIni = null, dataFim = null;
+        try {
+            dataIni = formatoEntrada.parse(dataIniStr);
+        } catch (ParseException e) {
+            JOptionPane.showMessageDialog(null, "Atenção! Data inicial inválida. Use dd/MM/aaaa.");
             return;
         }
-        if (jFormattedTextFieldDataFim.getText().trim().length() == 4) {
-            JOptionPane.showMessageDialog(null, "Atenção! Favor preencher o campo de data final.");
+        try {
+            dataFim = formatoEntrada.parse(dataFimStr);
+        } catch (ParseException e) {
+            JOptionPane.showMessageDialog(null, "Atenção! Data final inválida. Use dd/MM/aaaa.");
+            return;
+        }
+        
+        if (dataIni.after(dataFim)) {
+            JOptionPane.showMessageDialog(null, "Atenção! Data inicial não pode ser maior que data final.");
             return;
         }
 
@@ -395,19 +411,18 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
 
         try {
             // === FORMATAR DATAS ===
-            SimpleDateFormat formatoEntrada = new SimpleDateFormat("dd/MM/yyyy");
-            String dataIniStr = jFormattedTextFieldDataIni.getText().trim();
-            String dataFimStr = jFormattedTextFieldDataFim.getText().trim();
-
-            // Datas em formato java.util.Date para lógica de calendário
-            Date dataIni = formatoEntrada.parse(dataIniStr);
-            Date dataFim = formatoEntrada.parse(dataFimStr);
             Date dataHoje = new Date();
 
-            // Datas em formato java.sql.Date para o JDBC (PostgreSQL)
+            // Datas em formato java.sql.Date para o JDBC (PostgreSQL) - colunas DATE
             java.sql.Date sqlDataIni = new java.sql.Date(dataIni.getTime());
             java.sql.Date sqlDataFim = new java.sql.Date(dataFim.getTime());
             java.sql.Date sqlDataHoje = new java.sql.Date(dataHoje.getTime());
+
+            // Calendário para dia anterior ao início
+            Calendar cal = Calendar.getInstance();
+            cal.setTime(dataIni);
+            cal.add(Calendar.DAY_OF_MONTH, -1);
+            java.sql.Date sqlDataDiaAnterior = new java.sql.Date(cal.getTimeInMillis());
 
             // === FORMATADOR DE MOEDA ===
             DecimalFormatSymbols symbols = new DecimalFormatSymbols();
@@ -428,12 +443,6 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
             con = Conexao.faz_conexao();
 
             // === 1. BUSCAR SALDO ANTERIOR (ATÉ O DIA ANTES DO PERÍODO) ===
-            Calendar cal = Calendar.getInstance();
-            cal.setTime(dataIni);
-            cal.add(Calendar.DAY_OF_MONTH, -1);
-
-            // Data do dia anterior para o banco
-            java.sql.Date sqlDataDiaAnterior = new java.sql.Date(cal.getTimeInMillis());
 
             double saldoCaixaBancoAnterior = 0.0;
             double saldoEmprestimoAnterior = 0.0;
@@ -446,7 +455,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
                 String sqlSaldoCaixa = "SELECT COALESCE(SUM(valor), 0) AS saldo "
                         + "FROM tbmovimento "
                         + "WHERE dtlancto <= ? "
-                        + "  AND vrecurso IN ('1.001.001', '1.001.002', '1.003.001', '2.001.004') "
+                        + "  AND vrecurso > '1.001.000' AND vrecurso < '1.004.000' "
                         + "  AND recurso NOT IN ('0079', '0022') "
                         + "  AND dtApr IS NOT NULL;";
 
@@ -478,21 +487,24 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
                 // C1 - Saldo efetivo consolidado até hoje
                 String sqlC1 = "SELECT COALESCE(SUM(valor), 0) AS saldo "
                         + "FROM tbmovimento "
-                        + "WHERE vrecurso IN ('1.001.001','1.001.002','1.003.001','2.001.004') "
+                        + "WHERE (vrecurso IN ('1.001.001','1.001.002','1.003.001','2.001.004') "
+                        + "       OR vrecurso BETWEEN '1.003.003' AND '1.003.009' "
+                        + ") "
                         + "  AND dtlancto <= ? "
                         + "  AND dtApr IS NOT NULL "
                         + "  AND recurso NOT IN ('0079','0022','0080');";
 
                 // C2 - Projeções confirmadas até dia anterior
-                String sqlC2 = "SELECT COALESCE(SUM(valor), 0) AS saldo "
-                        + "FROM tbmovimento "
-                        + "WHERE vrecurso IN ('1.002.001','2.001.002','2.001.003') "
-                        + "  AND dtvcto <= ? "
-                        + "  AND (statusmov IS NULL OR statusmov = '');";
+                                String sqlC2 = "SELECT COALESCE(SUM(valor), 0) AS saldo "
+                                        + "FROM tbmovimento "
+                                        + "WHERE (vrecurso IN ('1.002.001','2.001.002','2.001.003') "
+                                        + ") "
+                                        + "  AND dtvcto <= ? "
+                                        + "  AND (statusmov IS NULL OR statusmov = '');";
 
                 // C4 - Empréstimos obtidos até dia anterior
-                String sqlC4 = "SELECT COALESCE(SUM(valor), 0) AS saldo "
-                        + "FROM tbmovimento WHERE recurso = '0080' AND dtlancto <= ?;";
+                                String sqlC4 = "SELECT COALESCE(SUM(valor), 0) AS saldo "
+                                        + "FROM tbmovimento WHERE recurso = '0080' AND dtlancto <= ?;";
 
                 // Executa C1 (até hoje)
                 stmtSaldo = con.prepareStatement(sqlC1);
@@ -505,8 +517,8 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
                 stmtSaldo.close();
 
                 // Executa C2 (até dia anterior)
-                stmtSaldo = con.prepareStatement(sqlC2);
-                stmtSaldo.setDate(1, sqlDataDiaAnterior);
+                                stmtSaldo = con.prepareStatement(sqlC2);
+                                stmtSaldo.setDate(1, sqlDataDiaAnterior);
                 rsSaldo = stmtSaldo.executeQuery();
                 if (rsSaldo.next()) {
                     saldoCaixaBancoAnterior += rsSaldo.getDouble("saldo");
@@ -515,8 +527,8 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
                 stmtSaldo.close();
 
                 // Executa C4 (Empréstimos até dia anterior)
-                stmtSaldo = con.prepareStatement(sqlC4);
-                stmtSaldo.setDate(1, sqlDataDiaAnterior);
+                                stmtSaldo = con.prepareStatement(sqlC4);
+                                stmtSaldo.setDate(1, sqlDataDiaAnterior);
                 rsSaldo = stmtSaldo.executeQuery();
                 if (rsSaldo.next()) {
                     double valorEmp = rsSaldo.getDouble("saldo");
@@ -997,7 +1009,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
                 jTablePesquisa.getColumnModel().getColumn(i).setCellRenderer(colorearTabla);
             }
 
-        } catch (SQLException | ParseException ex) {
+        } catch (SQLException ex) {
             Logger.getLogger(Tela_de_Consulta_RC.class.getName()).log(Level.SEVERE, null, ex);
             JOptionPane.showMessageDialog(null, "Erro ao consultar dados: " + ex.getMessage());
         } finally {
@@ -1198,7 +1210,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
         try {
             dataIni = formatoEntrada.parse(jFormattedTextFieldDataIni.getText().trim());
         } catch (java.text.ParseException e) {
-            JOptionPane.showMessageDialog(this, "Data inicial invÃ¡lida: " + e.getMessage());
+            JOptionPane.showMessageDialog(this, "Data inicial inválida: " + e.getMessage());
             return;
         }
         java.util.Calendar cal = java.util.Calendar.getInstance();
@@ -1211,9 +1223,8 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
 
         try {
             
-            try {
-                // === ABRIR CONEXÃO ===
-                conn = Conexao.faz_conexao();
+            // === ABRIR CONEXÃO ===
+            conn = Conexao.faz_conexao();
                 String sql = "INSERT INTO tb_plano_diretor (ano_referencia, mes, conta, valor_planejado, inflacao_premissa) VALUES (?, ?, ?, ?, ?)";
                 pst = conn.prepareStatement(sql);
 
@@ -1263,15 +1274,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
                 }
 
                 pst.executeBatch();
-                JOptionPane.showMessageDialog(null, "Snapshot salvo com sucesso para análise da Lia!");
-
-            } catch (Exception e) {
-                e.printStackTrace(); // Mostra o erro detalhado no console do NetBeans
-                JOptionPane.showMessageDialog(null, "Erro ao salvar no banco: " + e.getMessage());
-            }
-
-            pst.executeBatch(); // Executa tudo de uma vez
-            JOptionPane.showMessageDialog(null, "Snapshot salvo com sucesso no banco de dados para análise da Lia!");
+                JOptionPane.showMessageDialog(null, "Snapshot salvo com sucesso no banco de dados para análise da Lia!");
 
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, "Erro ao salvar snapshot no banco: " + e.getMessage());

@@ -27,8 +27,41 @@ public class Tela_ImportarSQL extends javax.swing.JFileChooser {
         setFileFilter(new FileNameExtensionFilter("Arquivos SQL (*.sql)", "sql"));
         setAcceptAllFileFilterUsed(false);
 
-        // Open in user's home directory
-        setSelectedFile(new File(System.getProperty("user.home"), "lancamentos.sql"));
+        File desktopDir = obterPastaAreaDeTrabalho();
+        setCurrentDirectory(desktopDir);
+        setSelectedFile(new File(desktopDir, "lancamentos.sql"));
+    }
+
+    private File obterPastaAreaDeTrabalho() {
+        String userHome = System.getProperty("user.home");
+
+        // 1. Tenta "Área de Trabalho" (comum no Windows em PT-BR)
+        File areaDeTrabalhoPt = new File(userHome, "Área de Trabalho");
+        if (areaDeTrabalhoPt.exists() && areaDeTrabalhoPt.isDirectory()) {
+            return areaDeTrabalhoPt;
+        }
+
+        // 2. Tenta "Desktop" (padrão em inglês / Linux / macOS)
+        File desktopEn = new File(userHome, "Desktop");
+        if (desktopEn.exists() && desktopEn.isDirectory()) {
+            return desktopEn;
+        }
+
+        // 3. Tenta Área de Trabalho dentro do OneDrive, se existir
+        String oneDrive = System.getenv("OneDrive");
+        if (oneDrive != null && !oneDrive.isBlank()) {
+            File oneDrivePt = new File(oneDrive, "Área de Trabalho");
+            if (oneDrivePt.exists() && oneDrivePt.isDirectory()) {
+                return oneDrivePt;
+            }
+            File oneDriveEn = new File(oneDrive, "Desktop");
+            if (oneDriveEn.exists() && oneDriveEn.isDirectory()) {
+                return oneDriveEn;
+            }
+        }
+
+        // Fallback para a pasta do usuário
+        return new File(userHome);
     }
 
     public void executarImportacao(Component parent) {

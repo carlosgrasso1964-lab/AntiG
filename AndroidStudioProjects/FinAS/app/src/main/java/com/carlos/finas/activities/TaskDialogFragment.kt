@@ -8,7 +8,7 @@ import android.widget.Toast
 import androidx.fragment.app.DialogFragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.carlos.finas.DatabaseHelper
-import com.carlos.finas.Tarefa
+import com.carlos.finas.models.Tarefa
 import com.carlos.finas.databinding.DialogTaskBinding
 import com.carlos.finas.R
 

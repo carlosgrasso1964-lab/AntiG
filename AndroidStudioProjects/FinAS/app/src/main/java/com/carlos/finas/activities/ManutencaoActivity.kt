@@ -40,5 +40,10 @@ class ManutencaoActivity : AppCompatActivity() {
             val intent = Intent(this, ConfigurarTelaActivity::class.java)
             startActivity(intent)
         }
+
+        binding.btnImportarSql.setOnClickListener {
+            val intent = Intent(this, ImportarSQLActivity::class.java)
+            startActivity(intent)
+        }
     }
 }

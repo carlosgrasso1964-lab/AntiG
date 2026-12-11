@@ -7,7 +7,7 @@ import android.widget.CheckBox
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.carlos.finas.DatabaseHelper
-import com.carlos.finas.Tarefa
+import com.carlos.finas.models.Tarefa
 import com.carlos.finas.databinding.ItemTaskBinding
 
 class TaskListAdapter(

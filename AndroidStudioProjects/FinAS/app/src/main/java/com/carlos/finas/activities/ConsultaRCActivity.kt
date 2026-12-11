@@ -36,7 +36,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.carlos.finas.DatabaseHelper
 import com.carlos.finas.R
-import com.carlos.finas.PlanoDiretorRecord
+import com.carlos.finas.models.PlanoDiretorRecord
 import com.carlos.finas.databinding.ActivityConsultaRcBinding
 import com.carlos.finas.databinding.ItemConsultaRcBinding
 import com.github.mikephil.charting.charts.LineChart
@@ -483,10 +483,11 @@ class ConsultaRCActivity : AppCompatActivity() {
                     if (periodoNoPassado) {
                         // PERÍODO JÁ PASSOU: Segue exatamente o seu Java (apenas dtApr preenchido)
                         val sqlCaixa = """
-                    SELECT COALESCE(SUM(Valor), 0) FROM tbmovimento
-                    WHERE dtlancto <= ? 
-                      AND vrecurso IN ('1.001.001', '1.001.002', '1.003.001', '2.001.004')
-                      AND recurso NOT IN ('0079', '0022', '0080')
+                    SELECT COALESCE(SUM(Valor), 0) AS saldo
+                    FROM tbmovimento
+                    WHERE dtlancto <= ?
+                      AND vrecurso > '1.001.000' AND vrecurso < '1.004.000'
+                      AND recurso NOT IN ('0079', '0022')
                       AND dtApr IS NOT NULL AND TRIM(COALESCE(dtApr,'')) <> ''
                 """.trimIndent()
 
@@ -504,11 +505,13 @@ class ConsultaRCActivity : AppCompatActivity() {
                         // PERÍODO FUTURO DENTRO DO ANO ATUAL (Projeções)
                         // C1: Saldo efetivo consolidado até HOJE
                         val sqlC1 = """
-                        SELECT COALESCE(SUM(Valor), 0) FROM tbmovimento 
-                        WHERE vrecurso IN ('1.001.001','1.001.002','1.003.001','2.001.004') 
-                          AND dtlancto <= ? 
-                          AND dtApr IS NOT NULL AND TRIM(COALESCE(dtApr,'')) <> '' 
-                          AND recurso NOT IN ('0079','0022')
+                        SELECT COALESCE(SUM(Valor), 0) AS saldo
+                        FROM tbmovimento
+                        WHERE (vrecurso IN ('1.001.001', '1.001.002', '1.003.001', '2.001.004')
+                               OR vrecurso BETWEEN '1.003.003' AND '1.003.009')
+                          AND dtlancto <= ?
+                          AND dtApr IS NOT NULL AND TRIM(COALESCE(dtApr, '')) <> ''
+                          AND recurso NOT IN ('0079', '0022')
                     """.trimIndent()
 
                         // C2: Projeções confirmadas (status vazio) até o dia anterior
@@ -1004,18 +1007,18 @@ class ConsultaRCActivity : AppCompatActivity() {
 
         // SQL 1: Saldo Caixa/Banco (IGUAL AO SEU JAVA)
         val sqlCaixa = """
-        SELECT COALESCE(SUM(Valor), 0) AS saldo 
-        FROM tbmovimento 
-        WHERE dtlancto <= ? 
-          AND vrecurso IN ('1.001.001', '1.001.002', '1.003.001', '2.001.004') 
-          AND recurso NOT IN ('0079', '0022', '0080') 
+        SELECT COALESCE(SUM(Valor), 0) AS saldo
+        FROM tbmovimento
+        WHERE dtlancto <= ?
+          AND vrecurso > '1.001.000' AND vrecurso < '1.004.000'
+          AND recurso NOT IN ('0079', '0022')
           AND dtApr IS NOT NULL AND TRIM(COALESCE(dtApr,'')) <> ''
     """.trimIndent()
 
         // SQL 2: Saldo Empréstimo (IGUAL AO SEU JAVA)
         val sqlEmp = """
-        SELECT COALESCE(SUM(Valor), 0) AS saldo 
-        FROM tbmovimento 
+        SELECT COALESCE(SUM(Valor), 0) AS saldo
+        FROM tbmovimento
         WHERE recurso = '0080' AND dtlancto <= ?
     """.trimIndent()
 
@@ -1363,10 +1366,11 @@ class ConsultaRCActivity : AppCompatActivity() {
                 }
 
                 val inflacao = inflacaoStr.replace(",", ".").toDoubleOrNull() ?: 0.0
-                                // Usa o ano da data inicial do filtro (período de vencimentos), não o ano corrente do sistema
-                                val cal = Calendar.getInstance()
-                                cal.time = dataIniParsed
-                                val anoAtual = cal.get(Calendar.YEAR)
+                // Usa o ano da data inicial do filtro (período de vencimentos), não o ano corrente do sistema
+                val dataIni = binding.editTextDataInicial.text.toString().trim()
+                val cal = Calendar.getInstance()
+                cal.time = dateFormatInput.parse(dataIni)!!
+                val anoAtual = cal.get(Calendar.YEAR)
 
                 lifecycleScope.launch(Dispatchers.IO) {
                     val db = DatabaseHelper(this@ConsultaRCActivity)

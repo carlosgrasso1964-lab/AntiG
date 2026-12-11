@@ -139,6 +139,9 @@
         <activity
             android:name=".activities.GerarLancamentosActivity"
             android:theme="@style/AppTheme" />
+        <activity
+            android:name=".activities.ImportarSQLActivity"
+            android:theme="@style/AppTheme" />
         <receiver
             android:name=".workers.DailyReportAlarmReceiver"
             android:exported="false" />

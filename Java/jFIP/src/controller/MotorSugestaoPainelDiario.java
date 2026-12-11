@@ -162,27 +162,45 @@ public class MotorSugestaoPainelDiario {
             }
         }
 
-        // Fallback: primeira conta do grupo "Contas a Pagar" ou "Bancos" com saldo
+        // Fallback: conta do grupo "Contas a Pagar" ou "Bancos" com MAIOR saldo disponível
+        ContaSaldo melhorGrupo = null;
+        double melhorSaldoGrupo = -1;
         for (ContaSaldo c : contas) {
             if (("Contas a Pagar".equals(c.getNomeGrupo()) || "Bancos".equals(c.getNomeGrupo()) || "Caixas".equals(c.getNomeGrupo()))
                     && c.podeCobrir(titulo.getValorTitulo())) {
-                titulo.setContaPreferencialId(c.getCodigo());
-                titulo.setContaPreferencialNome(c.getNomeExibicao());
-                titulo.setSaldoContaPreferencial(c.getSaldoLivreProjetado());
-                titulo.setModoPreferencial(c.getModoMaisUsado());
-                return;
+                double disp = c.getDisponivelParaPagamento();
+                if (disp > melhorSaldoGrupo) {
+                    melhorSaldoGrupo = disp;
+                    melhorGrupo = c;
+                }
             }
         }
+        if (melhorGrupo != null) {
+            titulo.setContaPreferencialId(melhorGrupo.getCodigo());
+            titulo.setContaPreferencialNome(melhorGrupo.getNomeExibicao());
+            titulo.setSaldoContaPreferencial(melhorGrupo.getSaldoLivreProjetado());
+            titulo.setModoPreferencial(melhorGrupo.getModoMaisUsado());
+            return;
+        }
 
-        // com saldo
+        // Conta com MAIOR saldo disponível (qualquer grupo)
+        ContaSaldo melhorGeral = null;
+        double melhorSaldoGeral = -1;
         for (ContaSaldo c : contas) {
             if (c.podeCobrir(titulo.getValorTitulo())) {
-                titulo.setContaPreferencialId(c.getCodigo());
-                titulo.setContaPreferencialNome(c.getNomeExibicao());
-                titulo.setSaldoContaPreferencial(c.getSaldoLivreProjetado());
-                titulo.setModoPreferencial(c.getModoMaisUsado());
-                return;
+                double disp = c.getDisponivelParaPagamento();
+                if (disp > melhorSaldoGeral) {
+                    melhorSaldoGeral = disp;
+                    melhorGeral = c;
+                }
             }
+        }
+        if (melhorGeral != null) {
+            titulo.setContaPreferencialId(melhorGeral.getCodigo());
+            titulo.setContaPreferencialNome(melhorGeral.getNomeExibicao());
+            titulo.setSaldoContaPreferencial(melhorGeral.getSaldoLivreProjetado());
+            titulo.setModoPreferencial(melhorGeral.getModoMaisUsado());
+            return;
         }
 
         // Sem conta com saldo - marcar como indefinida
