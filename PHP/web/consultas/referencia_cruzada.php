@@ -59,10 +59,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $saldoEmprestimoAnterior = 0.0;
 
             if ($periodoNoPassado) {
-                // Saldo LIMPO até dia anterior (efetivados)
+                // Saldo LIMPO até dia anterior (efetivados) — inclui aplicações (1.003.003 a 1.003.009)
                 $sqlSaldoCaixa =
                     "SELECT COALESCE(SUM(Valor),0) AS saldo FROM tbmovimento
-                     WHERE dtlancto <= ? AND vrecurso IN ('1.001.001','1.001.002','1.003.001','2.001.004')
+                     WHERE dtlancto <= ?
+                       AND (vrecurso IN ('1.001.001','1.001.002','1.003.001','2.001.004')
+                            OR vrecurso BETWEEN '1.003.003' AND '1.003.009')
                        AND recurso NOT IN ('0079','0022','0080')
                        AND dtApr IS NOT NULL AND TRIM(COALESCE(dtApr,'')) <> ''";
                 $st = $db->prepare($sqlSaldoCaixa);
@@ -78,7 +80,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 // Período atual/futuro: C1 (caixa até hoje) + C2 (projeções confirmadas vencidas até dia ant) + C4 (empréstimos)
                 $sqlC1 =
                     "SELECT COALESCE(SUM(Valor),0) AS saldo FROM tbmovimento
-                     WHERE vrecurso IN ('1.001.001','1.001.002','1.003.001','2.001.004')
+                     WHERE (vrecurso IN ('1.001.001','1.001.002','1.003.001','2.001.004')
+                            OR vrecurso BETWEEN '1.003.003' AND '1.003.009')
                        AND dtlancto <= ? AND dtApr IS NOT NULL AND TRIM(COALESCE(dtApr,'')) <> ''
                        AND recurso NOT IN ('0079','0022')";
                 $st = $db->prepare($sqlC1);
