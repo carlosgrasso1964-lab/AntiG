@@ -435,7 +435,8 @@ class ConsultaRCActivity : AppCompatActivity() {
                     val sqlRealHoje = """
                     SELECT COALESCE(SUM(Valor), 0) FROM tbmovimento
                     WHERE dtlancto <= ? 
-                      AND vrecurso IN ('1.001.001', '1.001.002', '1.003.001', '2.001.004')
+                      AND (vrecurso IN ('1.001.001', '1.001.002', '1.003.001', '2.001.004')
+                           OR vrecurso BETWEEN '1.003.003' AND '1.003.009')
                       AND recurso NOT IN ('0079', '0022', '0080')  -- RECURSO 0080 EXCLUÍDO AQUI
                       AND dtApr IS NOT NULL AND TRIM(COALESCE(dtApr,'')) <> ''
                 """.trimIndent()
