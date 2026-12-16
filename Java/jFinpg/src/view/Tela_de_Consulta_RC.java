@@ -56,7 +56,6 @@ import org.jfree.chart.plot.XYPlot;
 import org.jfree.chart.renderer.xy.XYLineAndShapeRenderer;
 import org.jfree.data.xy.XYSeries;
 import org.jfree.data.xy.XYSeriesCollection;
-
 public class Tela_de_Consulta_RC extends javax.swing.JFrame {
 
     // Arrays para armazenar os totais de receitas, despesas e resultados
@@ -123,6 +122,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
         }
 
         jLabel3.setText("até");
+        jLabel3.setToolTipText("");
 
         try {
             jFormattedTextFieldDataFim.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("##/##/####")));
@@ -133,6 +133,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
         jLabel5.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel5.setText("CONSULTA - REFERÊNCIA CRUZADA");
+        jLabel5.setToolTipText("");
 
         jTablePesquisa.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -273,6 +274,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
         });
 
         jButtonGrafico.setText("Gráfico");
+        jButtonGrafico.setToolTipText("");
         jButtonGrafico.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         jButtonGrafico.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -434,9 +436,9 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
             // === DEFINIÇÃO DINÂMICA DO FILTRO DE STATUS ===
             String filtroStatus = "";
             if (jRadioButtonConf.isSelected()) {
-                filtroStatus = " AND prev = 'V' ";
+                filtroStatus = " AND UPPER(TRIM(COALESCE(prev,''))) = 'V' ";
             } else if (jRadioButtonPrev.isSelected()) {
-                filtroStatus = " AND prev = 'F' ";
+                filtroStatus = " AND UPPER(TRIM(COALESCE(prev,''))) = 'F' ";
             }
             
             // === ABRIR CONEXÃO ===
@@ -543,7 +545,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
             saldoInicialPeriodo = saldoCaixaBancoAnterior;
             saldoInicialEmprestimo = saldoEmprestimoAnterior;
 
-            // Atualiza também o transporte (caso esteja abrindo o mesmo período novamente)
+            // Atualiza também o transporte (caso esteja abrindo o mesmo Período novamente)
             // === 2. CONSULTA PRINCIPAL (CONTAS) ===
             String sql = "SELECT nome_c AS \"Contas\", "
                     + "SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 1 THEN valor ELSE 0 END) AS \"janeiro\", "
@@ -561,9 +563,9 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
                     + "SUM(valor) AS \"total\" "
                     + "FROM viewmovrd "
                     + "WHERE dtvcto BETWEEN ? AND ? " + filtroStatus
-                    + "  AND nome_p <> 'NULO' "
-                    + "  AND (classif NOT IN ('3.003.005', '4.008.011') "
-                    + "       OR (classif = '4.008.011' AND dtapr IS NULL)) "
+                    + "  AND UPPER(COALESCE(nome_p, '')) <> 'NULO' "
+                    + "  AND (COALESCE(classif, '') NOT IN ('3.003.005', '4.008.011') "
+                    + "       OR (classif = '4.008.011' AND (dtapr IS NULL OR TRIM(CAST(dtapr AS TEXT)) = ''))) "
                     + "GROUP BY nome_c "
                     + "ORDER BY nome_c;";
 
@@ -591,21 +593,21 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
             // === 5. CONSULTAS DE RECEITAS, DESPESAS E EMPRÉSTIMOS ===
             // === QUERY RECEITAS ===
             String queryReceitas = "SELECT "
-                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 1 AND valor > 0 AND classif LIKE '3.%' AND classif != '3.003.005' THEN valor ELSE 0 END), 0)::numeric, 2) AS janeiro, "
-                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 2 AND valor > 0 AND classif LIKE '3.%' AND classif != '3.003.005' THEN valor ELSE 0 END), 0)::numeric, 2) AS fevereiro, "
-                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 3 AND valor > 0 AND classif LIKE '3.%' AND classif != '3.003.005' THEN valor ELSE 0 END), 0)::numeric, 2) AS março, "
-                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 4 AND valor > 0 AND classif LIKE '3.%' AND classif != '3.003.005' THEN valor ELSE 0 END), 0)::numeric, 2) AS abril, "
-                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 5 AND valor > 0 AND classif LIKE '3.%' AND classif != '3.003.005' THEN valor ELSE 0 END), 0)::numeric, 2) AS maio, "
-                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 6 AND valor > 0 AND classif LIKE '3.%' AND classif != '3.003.005' THEN valor ELSE 0 END), 0)::numeric, 2) AS junho, "
-                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 7 AND valor > 0 AND classif LIKE '3.%' AND classif != '3.003.005' THEN valor ELSE 0 END), 0)::numeric, 2) AS julho, "
-                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 8 AND valor > 0 AND classif LIKE '3.%' AND classif != '3.003.005' THEN valor ELSE 0 END), 0)::numeric, 2) AS agosto, "
-                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 9 AND valor > 0 AND classif LIKE '3.%' AND classif != '3.003.005' THEN valor ELSE 0 END), 0)::numeric, 2) AS setembro, "
-                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 10 AND valor > 0 AND classif LIKE '3.%' AND classif != '3.003.005' THEN valor ELSE 0 END), 0)::numeric, 2) AS outubro, "
-                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 11 AND valor > 0 AND classif LIKE '3.%' AND classif != '3.003.005' THEN valor ELSE 0 END), 0)::numeric, 2) AS novembro, "
-                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 12 AND valor > 0 AND classif LIKE '3.%' AND classif != '3.003.005' THEN valor ELSE 0 END), 0)::numeric, 2) AS dezembro, "
-                    + "ROUND(COALESCE(SUM(CASE WHEN valor > 0 AND classif LIKE '3.%' AND classif != '3.003.005' THEN valor ELSE 0 END), 0)::numeric, 2) AS total "
+                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 1 AND valor > 0 AND classif LIKE '3.%' AND COALESCE(classif, '') <> '3.003.005' THEN valor ELSE 0 END), 0)::numeric, 2) AS janeiro, "
+                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 2 AND valor > 0 AND classif LIKE '3.%' AND COALESCE(classif, '') <> '3.003.005' THEN valor ELSE 0 END), 0)::numeric, 2) AS fevereiro, "
+                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 3 AND valor > 0 AND classif LIKE '3.%' AND COALESCE(classif, '') <> '3.003.005' THEN valor ELSE 0 END), 0)::numeric, 2) AS março, "
+                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 4 AND valor > 0 AND classif LIKE '3.%' AND COALESCE(classif, '') <> '3.003.005' THEN valor ELSE 0 END), 0)::numeric, 2) AS abril, "
+                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 5 AND valor > 0 AND classif LIKE '3.%' AND COALESCE(classif, '') <> '3.003.005' THEN valor ELSE 0 END), 0)::numeric, 2) AS maio, "
+                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 6 AND valor > 0 AND classif LIKE '3.%' AND COALESCE(classif, '') <> '3.003.005' THEN valor ELSE 0 END), 0)::numeric, 2) AS junho, "
+                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 7 AND valor > 0 AND classif LIKE '3.%' AND COALESCE(classif, '') <> '3.003.005' THEN valor ELSE 0 END), 0)::numeric, 2) AS julho, "
+                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 8 AND valor > 0 AND classif LIKE '3.%' AND COALESCE(classif, '') <> '3.003.005' THEN valor ELSE 0 END), 0)::numeric, 2) AS agosto, "
+                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 9 AND valor > 0 AND classif LIKE '3.%' AND COALESCE(classif, '') <> '3.003.005' THEN valor ELSE 0 END), 0)::numeric, 2) AS setembro, "
+                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 10 AND valor > 0 AND classif LIKE '3.%' AND COALESCE(classif, '') <> '3.003.005' THEN valor ELSE 0 END), 0)::numeric, 2) AS outubro, "
+                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 11 AND valor > 0 AND classif LIKE '3.%' AND COALESCE(classif, '') <> '3.003.005' THEN valor ELSE 0 END), 0)::numeric, 2) AS novembro, "
+                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 12 AND valor > 0 AND classif LIKE '3.%' AND COALESCE(classif, '') <> '3.003.005' THEN valor ELSE 0 END), 0)::numeric, 2) AS dezembro, "
+                    + "ROUND(COALESCE(SUM(CASE WHEN valor > 0 AND classif LIKE '3.%' AND COALESCE(classif, '') <> '3.003.005' THEN valor ELSE 0 END), 0)::numeric, 2) AS total "
                     + "FROM viewmovrd "
-                    + "WHERE dtvcto BETWEEN ? AND ? AND nome_p <> 'NULO' " + filtroStatus + ";";
+                    + "WHERE dtvcto BETWEEN ? AND ? AND UPPER(COALESCE(nome_p, '')) <> 'NULO' " + filtroStatus + ";";
 
             stmtReceitas = con.prepareStatement(queryReceitas);
             stmtReceitas.setDate(1, sqlDataIni);
@@ -614,20 +616,20 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
 
             // === QUERY DESPESAS ===
             String queryDespesas = "SELECT "
-                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 1 AND valor < 0 AND classif LIKE '4.%' AND classif != '4.008.011' THEN valor ELSE 0 END), 0)::numeric, 2) AS janeiro, "
-                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 2 AND valor < 0 AND classif LIKE '4.%' AND classif != '4.008.011' THEN valor ELSE 0 END), 0)::numeric, 2) AS fevereiro, "
-                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 3 AND valor < 0 AND classif LIKE '4.%' AND classif != '4.008.011' THEN valor ELSE 0 END), 0)::numeric, 2) AS março, "
-                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 4 AND valor < 0 AND classif LIKE '4.%' AND classif != '4.008.011' THEN valor ELSE 0 END), 0)::numeric, 2) AS abril, "
-                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 5 AND valor < 0 AND classif LIKE '4.%' AND classif != '4.008.011' THEN valor ELSE 0 END), 0)::numeric, 2) AS maio, "
-                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 6 AND valor < 0 AND classif LIKE '4.%' AND classif != '4.008.011' THEN valor ELSE 0 END), 0)::numeric, 2) AS junho, "
-                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 7 AND valor < 0 AND classif LIKE '4.%' AND classif != '4.008.011' THEN valor ELSE 0 END), 0)::numeric, 2) AS julho, "
-                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 8 AND valor < 0 AND classif LIKE '4.%' AND classif != '4.008.011' THEN valor ELSE 0 END), 0)::numeric, 2) AS agosto, "
-                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 9 AND valor < 0 AND classif LIKE '4.%' AND classif != '4.008.011' THEN valor ELSE 0 END), 0)::numeric, 2) AS setembro, "
-                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 10 AND valor < 0 AND classif LIKE '4.%' AND classif != '4.008.011' THEN valor ELSE 0 END), 0)::numeric, 2) AS outubro, "
-                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 11 AND valor < 0 AND classif LIKE '4.%' AND classif != '4.008.011' THEN valor ELSE 0 END), 0)::numeric, 2) AS novembro, "
-                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 12 AND valor < 0 AND classif LIKE '4.%' AND classif != '4.008.011' THEN valor ELSE 0 END), 0)::numeric, 2) AS dezembro, "
-                    + "ROUND(COALESCE(SUM(CASE WHEN valor < 0 AND classif LIKE '4.%' AND classif != '4.008.011' THEN valor ELSE 0 END), 0)::numeric, 2) AS total_despesas "
-                    + "FROM viewmovrd WHERE dtvcto BETWEEN ? AND ? AND nome_p <> 'NULO' " + filtroStatus + ";";
+                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 1 AND valor < 0 AND classif LIKE '4.%' AND COALESCE(classif, '') <> '4.008.011' THEN valor ELSE 0 END), 0)::numeric, 2) AS janeiro, "
+                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 2 AND valor < 0 AND classif LIKE '4.%' AND COALESCE(classif, '') <> '4.008.011' THEN valor ELSE 0 END), 0)::numeric, 2) AS fevereiro, "
+                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 3 AND valor < 0 AND classif LIKE '4.%' AND COALESCE(classif, '') <> '4.008.011' THEN valor ELSE 0 END), 0)::numeric, 2) AS março, "
+                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 4 AND valor < 0 AND classif LIKE '4.%' AND COALESCE(classif, '') <> '4.008.011' THEN valor ELSE 0 END), 0)::numeric, 2) AS abril, "
+                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 5 AND valor < 0 AND classif LIKE '4.%' AND COALESCE(classif, '') <> '4.008.011' THEN valor ELSE 0 END), 0)::numeric, 2) AS maio, "
+                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 6 AND valor < 0 AND classif LIKE '4.%' AND COALESCE(classif, '') <> '4.008.011' THEN valor ELSE 0 END), 0)::numeric, 2) AS junho, "
+                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 7 AND valor < 0 AND classif LIKE '4.%' AND COALESCE(classif, '') <> '4.008.011' THEN valor ELSE 0 END), 0)::numeric, 2) AS julho, "
+                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 8 AND valor < 0 AND classif LIKE '4.%' AND COALESCE(classif, '') <> '4.008.011' THEN valor ELSE 0 END), 0)::numeric, 2) AS agosto, "
+                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 9 AND valor < 0 AND classif LIKE '4.%' AND COALESCE(classif, '') <> '4.008.011' THEN valor ELSE 0 END), 0)::numeric, 2) AS setembro, "
+                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 10 AND valor < 0 AND classif LIKE '4.%' AND COALESCE(classif, '') <> '4.008.011' THEN valor ELSE 0 END), 0)::numeric, 2) AS outubro, "
+                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 11 AND valor < 0 AND classif LIKE '4.%' AND COALESCE(classif, '') <> '4.008.011' THEN valor ELSE 0 END), 0)::numeric, 2) AS novembro, "
+                    + "ROUND(COALESCE(SUM(CASE WHEN EXTRACT(MONTH FROM dtvcto) = 12 AND valor < 0 AND classif LIKE '4.%' AND COALESCE(classif, '') <> '4.008.011' THEN valor ELSE 0 END), 0)::numeric, 2) AS dezembro, "
+                    + "ROUND(COALESCE(SUM(CASE WHEN valor < 0 AND classif LIKE '4.%' AND COALESCE(classif, '') <> '4.008.011' THEN valor ELSE 0 END), 0)::numeric, 2) AS total_despesas "
+                    + "FROM viewmovrd WHERE dtvcto BETWEEN ? AND ? AND UPPER(COALESCE(nome_p, '')) <> 'NULO' " + filtroStatus + ";";
 
             stmtDespesas = con.prepareStatement(queryDespesas);
             stmtDespesas.setDate(1, sqlDataIni);
@@ -721,7 +723,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
             // Usamos o Calendar para extrair os meses de forma segura e numérica
             Calendar calAux = Calendar.getInstance();
 
-            // Extrair mês de Início
+            // Extrair mês de início
             calAux.setTime(dataIni);
             int mesInicio = calAux.get(Calendar.MONTH) + 1; // +1 porque no Java Janeiro é 0
 
@@ -729,7 +731,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
             calAux.setTime(dataFim);
             int mesFim = calAux.get(Calendar.MONTH) + 1;
 
-            // Opcional: Se precisar do ano para validações de períodos que viram o ano
+            // Opcional: Se precisar do ano para validações de Períodos que viram o ano
             int anoInicio = calAux.get(Calendar.YEAR);
 
             // Base limpa para a linha "Saldo Anterior" (Caixa/Banco)
@@ -738,7 +740,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
             double[] saldoAcumuladoEmprestimo = new double[12];
             double totalResultadoFinal = 0;
             // Define o passivo inicial de empréstimo (Ex: -600.00)
-            // Este é o valor vindo do período anterior, que será usado UMA VEZ no primeiro mês.
+            // Este é o valor vindo do Período anterior, que será usado UMA VEZ no primeiro mês.
             double saldoBaseEmprestimo = saldoInicialEmprestimo; // ? Usa o Saldo de Empréstimo Transportado
 
             double[] saldosIniciais = new double[12];
@@ -752,7 +754,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
                     // CÁLCULO SALDO DE CAIXA/BANCO (Onde o Saldo Anterior aparece)
                     saldosIniciais[i] = (mesAtual == mesInicio) ? saldoInicialCaixaBanco : saldosFinais[i - 1]; // Inicia com R$ 208,53
 
-                    double resultadoMes = totaisReceitas[i] + totaisDespesas[i]; // Fluxo de Caixa Mês
+                    double resultadoMes = totaisReceitas[i] + totaisDespesas[i]; // Fluxo de Caixa mês
                     saldosFinais[i] = saldosIniciais[i] + resultadoMes; // SOMA APENAS COM RESULTADO DE CAIXA/BANCO
 
                     // ?? CÁLCULO DO SALDO DE EMPRÉSTIMO ACUMULADO
@@ -800,7 +802,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
 
             // === SALDO ANTERIOR CORRETO (com efeito dos empréstimos) ===
             Object[] linhaSaldoAnt = new Object[14];
-            linhaSaldoAnt[0] = "Saldo Anterior(Cx/Bcos/Poup)S/Empr.";
+            linhaSaldoAnt[0] = "Saldo Anterior(Cx/Bcos/Poup/Aplics)S/Empr.";
 
             double saldoAnteriorTotal = saldoInicialPeriodo;
 
@@ -953,8 +955,8 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
             // === SALDO FINAL DO PERÍODO SEM EMPRÉSTIMO (CAIXA/BANCO) ===
             Object[] linhaSaldoFinal = new Object[14];
             // ATENÇÃO: Mudando o nome da linha para refletir a variável 'saldosFinais' (sem empréstimo)
-            linhaSaldoFinal[0] = "Saldo Final (Cx/Bcos/Poup)S/Empréstimos";
-            double saldoFinalTotalComEmprestimo = 0.0; // Variável para guardar o saldo TOTAL do último mês
+            linhaSaldoFinal[0] = "Saldo Final (Cx/Bcos/Poup/Aplics)S/Empréstimos";
+            double saldoFinalTotalComEmprestimo = 0.0; // variável para guardar o saldo TOTAL do último mês
 
             for (int i = 0; i < 12; i++) {
                 int mesAtual = i + 1;
@@ -976,13 +978,13 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
                 }
             }
 
-            // O total é o Saldo Final Total LIMPO do último mês do período calculado
+            // O total é o Saldo Final Total LIMPO do último mês do Período calculado
             linhaSaldoFinal[13] = dfCurrency.format(saldosFinais[mesFim - 1]);
             modelo.addRow(linhaSaldoFinal);
 
             // === SALDO TOTAL DISPONÍVEL (com efeito dos empréstimos) ===
             Object[] linhaSaldoTotal = new Object[14];
-            linhaSaldoTotal[0] = "Saldo Total Disponível(C/Empréstimos)";
+            linhaSaldoTotal[0] = "Saldo Total disponível(C/Empréstimos)";
 
             for (int i = 0; i < 12; i++) {
                 int mesAtual = i + 1;
@@ -1072,7 +1074,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
         symbols.setGroupingSeparator('.');
         DecimalFormat dfCurrency = new DecimalFormat("#,##0.00", symbols);
 
-        double valorExibir = (valor <= 0) ? valor : -valor;  // força negativo
+        double valorExibir = (valor <= 0) ? valor : -valor;  // Força negativo
 
         String formatado = dfCurrency.format(valorExibir);
         // Se quiser em vermelho (funciona com JTable + HTML)
@@ -1081,7 +1083,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
         return dfCurrency.format(valorExibir);
     }
 
-    // Só para deixar os empréstimos com sinal invertido na tela
+    // só para deixar os empréstimos com sinal invertido na tela
     private String formatarEmprestimoVisual(double valor, boolean inverterSinal) {
 
         // === FORMATADOR DE MOEDA ===
@@ -1117,7 +1119,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
         set.add(OrientationRequested.LANDSCAPE);
         //MessageFormat cabecalho = new MessageFormat("Referência Cruzada - " + infDt);
 
-        // Cabeçalho com as datas do período
+        // Cabeçalho com as datas do Período
         MessageFormat cabecalho = new MessageFormat(
                 "Referência Cruzada - Período: " + dataInicial + " a " + dataFinal);
 
@@ -1146,7 +1148,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
             if (temDados) {
                 XYLineChart graf = new XYLineChart(receitasMensais, despesasMensais, resultadosMensais);
             } else {
-                JOptionPane.showMessageDialog(this, "Não há dados para exibir no gráfico.");
+                JOptionPane.showMessageDialog(this, "não há dados para exibir no gráfico.");
             }
         } catch (Exception ex) {
             Logger.getLogger(Tela_de_Consulta_RC.class.getName()).log(Level.SEVERE, null, ex);
@@ -1191,8 +1193,10 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
 
     private void jButtonSalvaprevActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSalvaprevActionPerformed
 
-        jRadioButtonPrev.setSelected(true);
-        jButtonPesquisarActionPerformed(null);
+        if (jTablePesquisa.getRowCount() == 0) {
+            JOptionPane.showMessageDialog(this, "Gere a pesquisa primeiro (botao Pesquisar).");
+            return;
+        }
 
         String inflacaoStr = JOptionPane.showInputDialog(this, "Expectativa de Inflação/Reajuste (%) considerada:");
         if (inflacaoStr == null) {
@@ -1204,7 +1208,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
 
         // 2. Agora, vamos salvar os dados na tb_plano_diretor
         double inflacao = Double.parseDouble(inflacaoStr.replace(",", "."));
-        // Usa o ano da data inicial do filtro (perÃ­odo de vencimentos), não o ano corrente do sistema
+        // Usa o ano da data inicial do filtro (período de vencimentos), não o ano corrente do sistema
         java.text.SimpleDateFormat formatoEntrada = new java.text.SimpleDateFormat("dd/MM/yyyy");
         java.util.Date dataIni;
         try {
@@ -1236,7 +1240,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
                     }
                     String nomeConta = objConta.toString();
 
-                    // FILTRO DE SEGURANÇA: Só deixa passar o que não for Saldo/Resultado/Totais
+                    // FILTRO DE SEGURANÇA: só deixa passar o que não for Saldo/Resultado/Totais
                     if (nomeConta.startsWith("Saldo")
                             || nomeConta.startsWith("Resultado")
                             || nomeConta.startsWith("Receitas")
@@ -1251,8 +1255,21 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
                         if (valorObj != null && !valorObj.toString().trim().isEmpty()) {
                             String valorStr = valorObj.toString();
 
-                            // Limpeza para evitar o erro de "multiple points"
-                            valorStr = valorStr.replace(".", "").replace(",", ".");
+                            // Limpeza para evitar o erro de "multiple points" (aceita formato R$ 1.234,56)
+                            // Limpeza robusta (aceita "-150,83", "R$ 1.234,56", etc.)
+                            valorStr = valorStr.replace("R$", "").replace("\u00A0", "").replace(" ", "").trim();
+                            boolean hasComma = valorStr.indexOf(',') >= 0;
+                            boolean hasDot = valorStr.indexOf('.') >= 0;
+                            if (hasComma && hasDot) {
+                                valorStr = valorStr.replace(".", "").replace(",", ".");
+                            } else if (hasComma) {
+                                valorStr = valorStr.replace(",", ".");
+                            } else if (hasDot) {
+                                int first = valorStr.indexOf('.');
+                                int last = valorStr.lastIndexOf('.');
+                                if (first != last) { valorStr = valorStr.replace(".", ""); }
+                            }
+                            valorStr = valorStr.replaceAll("[^0-9.\\-]", "");
 
                             try {
                                 double valor = Double.parseDouble(valorStr);
@@ -1453,7 +1470,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
         double[] resultadosMensais;
 
         public XYLineChart(double[] receitasMensais, double[] despesasMensais, double[] resultadosMensais) throws ParseException, SQLException {
-            super("Gráfico de Resultados");
+            super("gráfico de Resultados");
             setSize(800, 600);
             setLayout(null);
             setResizable(false);
@@ -1483,7 +1500,7 @@ public class Tela_de_Consulta_RC extends javax.swing.JFrame {
             // Suponha que os meses sejam representados por números inteiros de 1 a 12
             for (int i = 0; i < 12; i++) {
                 int mes = i + 1; // Adicionando 1 para representar os meses de 1 a 12
-                // Adicionar o ponto (mês, valor formatado da receita) à série
+                // Adicionar o ponto (mês, valor formatado da receita) ÃƒÂ  série
                 seriesReceitas.add(mes, receitasMensais[i]);
                 seriesDespesas.add(mes, despesasMensais[i] * -1);
                 seriesResultados.add(mes, resultadosMensais[i]);

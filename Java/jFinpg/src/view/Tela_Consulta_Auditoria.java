@@ -86,9 +86,10 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Conta", "Previsto", "Realizado", "Diferança", "%"
+                "Conta", "Previsto", "Realizado", "Diferença", "%"
             }
         ));
+        jTablePesquisa.setToolTipText("");
         jTablePesquisa.setSelectionBackground(new java.awt.Color(255, 255, 204));
         jTablePesquisa.setSelectionForeground(new java.awt.Color(51, 51, 51));
         jScrollPane1.setViewportView(jTablePesquisa);
@@ -366,22 +367,22 @@ private void jButtonAnalisarActionPerformed(java.awt.event.ActionEvent evt) {//G
         int mesFim = getMesFromDate(jFormattedTextFieldDataFim.getText());
         int anoIni = getAnoFromDate(jFormattedTextFieldDataIni.getText());
 
-        // SQL adaptado para PostgreSQL
+        // SQL adaptado para MySQL
         String sql = "SELECT "
                 + "    p.conta AS \"Grupo de Conta\", "
                 + "    ROUND(SUM(p.valor_planejado)::numeric, 2) AS \"Previsto\", "
                 + "    ROUND(COALESCE(m.TotalRealizado, 0)::numeric, 2) AS \"Realizado\", "
-                + "    ROUND((COALESCE(m.TotalRealizado, 0)::numeric - SUM(p.valor_planejado)::numeric), 2) AS \"Desvio Abs.\", "
+                + "    ROUND((COALESCE(m.TotalRealizado, 0) - SUM(p.valor_planejado))::numeric, 2) AS \"Desvio Abs.\", "
                 + "    CASE "
                 + "        WHEN SUM(p.valor_planejado) = 0 THEN 0 "
-                + "        ELSE ROUND(CAST(((COALESCE(m.TotalRealizado, 0) / NULLIF(SUM(p.valor_planejado), 0)) - 1) * 100 AS numeric), 2) "
+                + "        ELSE ROUND((((COALESCE(m.TotalRealizado, 0) / NULLIF(SUM(p.valor_planejado), 0)) - 1) * 100)::numeric, 2) "
                 + "    END AS \"Var %\" "
                 + "FROM tb_plano_diretor p "
                 + "LEFT JOIN ("
                 + "    SELECT nome_c, SUM(valor) as TotalRealizado "
                 + "    FROM viewmovrd "
                 + "    WHERE prev = 'V' "
-                + "      AND " + campoData + "::date BETWEEN ?::date AND ?::date "
+                + "      AND " + campoData + " BETWEEN DATE(?) AND DATE(?) "
                 + "    GROUP BY nome_c"
                 + ") m ON p.conta = m.nome_c "
                 + "WHERE p.ano_referencia = ? "
@@ -407,7 +408,7 @@ private void jButtonAnalisarActionPerformed(java.awt.event.ActionEvent evt) {//G
 
         } catch (Exception e) {
             e.printStackTrace();
-            JOptionPane.showMessageDialog(null, "Erro ao processar auditoria no PostgreSQL: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Erro ao processar auditoria no MySQL: " + e.getMessage());
 }
     }
 

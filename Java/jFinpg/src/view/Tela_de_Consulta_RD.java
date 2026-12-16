@@ -99,7 +99,8 @@ public class Tela_de_Consulta_RD extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
 
-        jLabel2.setText("   PERÍODO DE VENCIMENTOS  de");
+        jLabel2.setText("  PERÍODO DE VENCIMENTOS  de");
+        jLabel2.setToolTipText("");
         jLabel2.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
 
         try {
@@ -109,6 +110,7 @@ public class Tela_de_Consulta_RD extends javax.swing.JFrame {
         }
 
         jLabel3.setText("até");
+        jLabel3.setToolTipText("");
 
         try {
             jFormattedTextFieldDataFim.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("##/##/####")));
@@ -223,6 +225,7 @@ public class Tela_de_Consulta_RD extends javax.swing.JFrame {
         });
 
         jButtonGraficoRec.setText("Gráfico Receitas");
+        jButtonGraficoRec.setToolTipText("");
         jButtonGraficoRec.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         jButtonGraficoRec.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -389,7 +392,7 @@ public class Tela_de_Consulta_RD extends javax.swing.JFrame {
                 "SELECT nome_s, SUM(valor) AS total "
                 + "FROM viewmovrd "
                 + "WHERE " + campoData + " BETWEEN ? AND ? "
-                + "  AND nome_p <> 'NULO' "
+                + "  AND UPPER(COALESCE(nome_p, '')) <> 'NULO' "
                 + "  AND classif NOT IN ('3.003.005', '4.008.011') "
                 + "GROUP BY nome_s"
         )) {
@@ -500,7 +503,7 @@ public class Tela_de_Consulta_RD extends javax.swing.JFrame {
                 "SELECT nome_p, nome_s, nome_c, SUM(valor) AS total "
                 + "FROM viewmovrd "
                 + "WHERE " + campoData + " BETWEEN ? AND ? "
-                + "  AND nome_p <> 'NULO' "
+                + "  AND UPPER(COALESCE(nome_p, '')) <> 'NULO' "
                 + "  AND classif NOT IN ('3.003.005','4.008.011') "
                 + "GROUP BY nome_p, nome_s, nome_c, classif "
                 + "ORDER BY classif"
