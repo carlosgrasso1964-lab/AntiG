@@ -1,4 +1,4 @@
-package com.carlos.finas.activities
+﻿package com.carlos.finas.activities
 
 import android.content.Context
 import android.content.pm.PackageManager
@@ -78,7 +78,7 @@ import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 
 private val resultadosMensais = DoubleArray(12) { 0.0 }
-private val monthlyFinalBalances = DoubleArray(12) { 0.0 }  // Saldo Final por mês
+private val monthlyFinalBalances = DoubleArray(12) { 0.0 }  // Saldo Final por mÃªs
 
 
 data class ConsultaRCItem(
@@ -126,7 +126,7 @@ data class ConsultaRCItem(
 }
 
 class ConsultaRCAdapter(
-    var items: List<ConsultaRCItem>, // Removi 'private' para tornar pública
+    var items: List<ConsultaRCItem>, // Removi 'private' para tornar pÃºblica
     private var months: List<String>,
     private var startMonth: Int,
     private var endMonth: Int
@@ -158,7 +158,7 @@ class ConsultaRCAdapter(
                 textSize = 8f
                 setPadding(8, 8, 8, 8)
 
-                // --- ALTERAÇÃO AQUI: Largura fixa de 100dp ---
+                // --- ALTERAÃ‡ÃƒO AQUI: Largura fixa de 100dp ---
                 val larguraEmPixels = (100 * resources.displayMetrics.density).toInt()
                 layoutParams = LinearLayout.LayoutParams(larguraEmPixels, LinearLayout.LayoutParams.WRAP_CONTENT)
             }
@@ -168,8 +168,8 @@ class ConsultaRCAdapter(
         // Negrito para linhas de resumo
         if (item.contas in listOf(
                 "Saldo Anterior", "Receitas", "Despesas", "Resultado",
-                "Emprést.Obt.C.Prazo-Recebidos", "Emprést.Obt.C.Prazo-Pagos",
-                "Saldo Empréstimos C.Prazo", "Resultado Período"
+                "EmprÃ©st.Obt.C.Prazo-Recebidos", "EmprÃ©st.Obt.C.Prazo-Pagos",
+                "Saldo EmprÃ©stimos C.Prazo", "Resultado PerÃ­odo"
             )
         ) {
             holder.binding.textViewContas.setTypeface(null, Typeface.BOLD)
@@ -232,7 +232,7 @@ class ConsultaRCPrintAdapter(
             document.setMargins(20f, 20f, 20f, 20f)
 
             document.add(
-                Paragraph("Relatório de Referência Cruzada")
+                Paragraph("RelatÃ³rio de ReferÃªncia Cruzada")
                     .setFontSize(12f)
                     .setBold()
                     .setTextAlignment(TextAlignment.CENTER)
@@ -307,7 +307,7 @@ class ConsultaRCActivity : AppCompatActivity() {
     private var mesFimAtual = 11
 
 
-    // CORREÇÃO: Use java.text.DecimalFormat SEM cast para android.icu
+    // CORREÃ‡ÃƒO: Use java.text.DecimalFormat SEM cast para android.icu
     private val decimalFormat = java.text.DecimalFormat("#,##0.00").apply {
         val symbols = java.text.DecimalFormatSymbols(Locale("pt", "BR"))
         symbols.groupingSeparator = '.'
@@ -410,7 +410,7 @@ class ConsultaRCActivity : AppCompatActivity() {
                     prefs.getFloat("saldo_emprestimo_transportado", 0f).toDouble()
 
 
-                // === CÁLCULO DINÂMICO DO SALDO ANTERIOR ===
+                // === CÃLCULO DINÃ‚MICO DO SALDO ANTERIOR ===
                 val hoje = Date()
                 val calInicio = Calendar.getInstance().apply { time = dataIniParsed }
                 val anoInicio = calInicio.get(Calendar.YEAR)
@@ -424,37 +424,38 @@ class ConsultaRCActivity : AppCompatActivity() {
                 val dataAntSQL = dateFormatOutput.format(calAnt.time)
                 val dataHojeSQL = dateFormatOutput.format(hoje)
 
-                // Variáveis para armazenar o que foi calculado
+                // VariÃ¡veis para armazenar o que foi calculado
                 var saldoCaixaBancoAnterior = 0.0
                 var saldoEmprestimoAnterior = 0.0
 
                 if (anoInicio > anoHoje) {
                     // === CASO 1: CONSULTANDO ANO FUTURO (Ex: 2026) ===
 
-                    // 1. Saldo REAL (efetivado) até HOJE - SEM EMPRÉSTIMO
+                    // 1. Saldo REAL (efetivado) atÃ© HOJE - SEM EMPRÃ‰STIMO
                     val sqlRealHoje = """
                     SELECT COALESCE(SUM(Valor), 0) FROM tbmovimento
                     WHERE dtlancto <= ? 
-                      AND vrecurso IN ('1.001.001', '1.001.002', '1.003.001', '2.001.004')
-                      AND recurso NOT IN ('0079', '0022', '0080')  -- RECURSO 0080 EXCLUÍDO AQUI
+                      AND (vrecurso IN ('1.001.001', '1.001.002', '1.003.001', '2.001.004')
+                           OR vrecurso BETWEEN '1.003.003' AND '1.003.009')
+                      AND recurso NOT IN ('0079', '0022', '0080')  -- RECURSO 0080 EXCLUÃDO AQUI
                       AND dtApr IS NOT NULL AND TRIM(COALESCE(dtApr,'')) <> ''
                 """.trimIndent()
 
-                    // 2. PROJEÇÕES (abertas) até 31/12/2025 - SEM EMPRÉSTIMO
+                    // 2. PROJEÃ‡Ã•ES (abertas) atÃ© 31/12/2025 - SEM EMPRÃ‰STIMO
                     val dataFimAnoCorrente = "$anoHoje-12-31"
                     val sqlProj = """
                     SELECT COALESCE(SUM(Valor), 0) FROM tbmovimento
                     WHERE vrecurso IN ('1.002.001', '2.001.002', '2.001.003')
-                      AND recurso NOT IN ('0080') -- GARANTINDO QUE NÃO PEGA EMPRÉSTIMO NAS PROJEÇÕES
+                      AND recurso NOT IN ('0080') -- GARANTINDO QUE NÃƒO PEGA EMPRÃ‰STIMO NAS PROJEÃ‡Ã•ES
                       AND dtVcto BETWEEN ? AND ? 
                       AND statusMov = ''
                 """.trimIndent()
 
-                    // 3. Saldo de EMPRÉSTIMO (0080) acumulado até o fim do ano corrente
+                    // 3. Saldo de EMPRÃ‰STIMO (0080) acumulado atÃ© o fim do ano corrente
                     val sqlEmp =
                         "SELECT COALESCE(SUM(Valor), 0) FROM tbmovimento WHERE recurso = '0080' AND dtlancto <= ?"
 
-                    // Execução para Saldo Limpo (Soma o Real + Projeções)
+                    // ExecuÃ§Ã£o para Saldo Limpo (Soma o Real + ProjeÃ§Ãµes)
                     db.rawQuery(sqlRealHoje, arrayOf(dataHojeSQL)).use { c ->
                         if (c.moveToFirst()) saldoCaixaBancoAnterior = c.getDouble(0)
                     }
@@ -463,7 +464,7 @@ class ConsultaRCActivity : AppCompatActivity() {
                         if (c.moveToFirst()) saldoCaixaBancoAnterior += c.getDouble(0)
                     }
 
-                    // Execução para Saldo de Empréstimo (Variável separada)
+                    // ExecuÃ§Ã£o para Saldo de EmprÃ©stimo (VariÃ¡vel separada)
                     db.rawQuery(sqlEmp, arrayOf(dataFimAnoCorrente)).use { c ->
                         if (c.moveToFirst()) {
                             //saldoEmprestimoAnterior = c.getDouble(0)
@@ -471,8 +472,8 @@ class ConsultaRCActivity : AppCompatActivity() {
                         }
                     }
 
-                    // SE por acaso o saldoCaixaBancoAnterior ainda contiver o empréstimo
-                    // devido a algum lançamento cruzado, você pode forçar a subtração aqui:
+                    // SE por acaso o saldoCaixaBancoAnterior ainda contiver o emprÃ©stimo
+                    // devido a algum lanÃ§amento cruzado, vocÃª pode forÃ§ar a subtraÃ§Ã£o aqui:
                     saldoCaixaBancoAnterior -= saldoEmprestimoAnterior
 
 
@@ -481,7 +482,7 @@ class ConsultaRCActivity : AppCompatActivity() {
                     val periodoNoPassado = calAnt.time.before(hoje)
 
                     if (periodoNoPassado) {
-                        // PERÍODO JÁ PASSOU: Segue exatamente o seu Java (apenas dtApr preenchido)
+                        // PERÃODO JÃ PASSOU: Segue exatamente o seu Java (apenas dtApr preenchido)
                         val sqlCaixa = """
                     SELECT COALESCE(SUM(Valor), 0) AS saldo
                     FROM tbmovimento
@@ -502,8 +503,8 @@ class ConsultaRCActivity : AppCompatActivity() {
                         }
 
                     } else {
-                        // PERÍODO FUTURO DENTRO DO ANO ATUAL (Projeções)
-                        // C1: Saldo efetivo consolidado até HOJE
+                        // PERÃODO FUTURO DENTRO DO ANO ATUAL (ProjeÃ§Ãµes)
+                        // C1: Saldo efetivo consolidado atÃ© HOJE
                         val sqlC1 = """
                         SELECT COALESCE(SUM(Valor), 0) AS saldo
                         FROM tbmovimento
@@ -514,14 +515,14 @@ class ConsultaRCActivity : AppCompatActivity() {
                           AND recurso NOT IN ('0079', '0022')
                     """.trimIndent()
 
-                        // C2: Projeções confirmadas (status vazio) até o dia anterior
+                        // C2: ProjeÃ§Ãµes confirmadas (status vazio) atÃ© o dia anterior
                         val sqlC2 = """
                         SELECT COALESCE(SUM(Valor), 0) FROM tbmovimento 
                         WHERE vrecurso IN ('1.002.001','2.001.002','2.001.003') 
                           AND dtVcto <= ? AND statusMov = ''
                     """.trimIndent()
 
-                        // C4: Empréstimos (Recurso 0080) até o dia anterior
+                        // C4: EmprÃ©stimos (Recurso 0080) atÃ© o dia anterior
                         val sqlC4 =
                             "SELECT COALESCE(SUM(Valor), 0) FROM tbmovimento WHERE recurso = '0080' AND dtlancto <= ?"
 
@@ -534,16 +535,16 @@ class ConsultaRCActivity : AppCompatActivity() {
                         db.rawQuery(sqlC4, arrayOf(dataAntSQL)).use { c ->
                             if (c.moveToFirst()) {
                                 saldoEmprestimoAnterior = c.getDouble(0)
-                                // No seu Java você soma o empréstimo ao caixa para o saldo líquido
+                                // No seu Java vocÃª soma o emprÃ©stimo ao caixa para o saldo lÃ­quido
                                 saldoCaixaBancoAnterior += saldoEmprestimoAnterior
                             }
                         }
                     }
                 }
 
-                // === ATRIBUIÇÃO PARA AS VARIÁVEIS QUE A TABELA USA ===
+                // === ATRIBUIÃ‡ÃƒO PARA AS VARIÃVEIS QUE A TABELA USA ===
                 // Importante: no seu Java, saldoInicialPeriodo recebe o saldo LIMPO
-                // e saldoInicialEmprestimo recebe a dívida.
+                // e saldoInicialEmprestimo recebe a dÃ­vida.
                 val saldoInicialPeriodoCalculado = saldoCaixaBancoAnterior
                 val saldoInicialEmprestimoCalculado = saldoEmprestimoAnterior
 
@@ -670,7 +671,7 @@ class ConsultaRCActivity : AppCompatActivity() {
                     if (c.moveToFirst()) for (i in 0..11) empPagos[i] = c.getDouble(i)
                 }
 
-                // === CÁLCULO ACUMULADO ===
+                // === CÃLCULO ACUMULADO ===
                 val saldosFinais = DoubleArray(12)
                 val saldoAcumuladoEmprestimo = DoubleArray(12)
                 var saldoAcumulado = saldoCaixaBancoAnterior
@@ -690,16 +691,16 @@ class ConsultaRCActivity : AppCompatActivity() {
                     }
                 }
 
-                // === TRANSPORTE CORRETO (só o limpo) ===
+                // === TRANSPORTE CORRETO (sÃ³ o limpo) ===
                 prefs.edit()
                     .putFloat(
                         "saldo_transportado",
                         saldosFinais[mesFim].toFloat()
-                    ) // 208,53 — só o limpo
+                    ) // 208,53 â€” sÃ³ o limpo
                     .putFloat(
                         "saldo_emprestimo_transportado",
                         saldoAcumuladoEmprestimo[mesFim].toFloat()
-                    ) // -600 — separado
+                    ) // -600 â€” separado
                     .apply()
 
                 // === LISTA ===
@@ -708,14 +709,14 @@ class ConsultaRCActivity : AppCompatActivity() {
                 // === LINHA SALDO ANTERIOR ===
                 val linhaAnt = Array(13) { "" }
 
-                // Para o primeiro mês do período, mostra o saldo anterior calculado
+                // Para o primeiro mÃªs do perÃ­odo, mostra o saldo anterior calculado
                 if (mesInicio > 0) {
-                    // Se não é janeiro, pega o saldo final do mês anterior
+                    // Se nÃ£o Ã© janeiro, pega o saldo final do mÃªs anterior
                     linhaAnt[mesInicio] =
                         decimalFormat.format(saldosFinais[mesInicio - 1]).toString()
                     linhaAnt[12] = decimalFormat.format(saldosFinais[mesInicio - 1]).toString()
                 } else {
-                    // Se é janeiro (mesInicio == 0), usa o saldo anterior transportado
+                    // Se Ã© janeiro (mesInicio == 0), usa o saldo anterior transportado
                     linhaAnt[mesInicio] = decimalFormat.format(saldoCaixaBancoAnterior).toString()
                     linhaAnt[12] = decimalFormat.format(saldoCaixaBancoAnterior).toString()
                 }
@@ -798,7 +799,7 @@ class ConsultaRCActivity : AppCompatActivity() {
                 addLinha("Resultado", receitas.zip(despesas) { r, d -> r + d }.toDoubleArray())
                 items.add(ConsultaRCItem("", "", "", "", "", "", "", "", "", "", "", "", "", ""))
 
-                // Saldo Inicial Empréstimo (sempre negativo)
+                // Saldo Inicial EmprÃ©stimo (sempre negativo)
                 val linhaEmpIni = Array(13) { "" }
                 val emprestimoInicialExibir =
                     if (saldoEmprestimoAnterior > 0) -saldoEmprestimoAnterior else saldoEmprestimoAnterior
@@ -806,7 +807,7 @@ class ConsultaRCActivity : AppCompatActivity() {
                 linhaEmpIni[12] = decimalFormat.format(emprestimoInicialExibir).toString()
                 items.add(
                     ConsultaRCItem(
-                        "Saldo Inicial Empréstimo",
+                        "Saldo Inicial EmprÃ©stimo",
                         linhaEmpIni[0],
                         linhaEmpIni[1],
                         linhaEmpIni[2],
@@ -823,7 +824,7 @@ class ConsultaRCActivity : AppCompatActivity() {
                     )
                 )
 
-                // Empréstimos Obtidos e Pagos
+                // EmprÃ©stimos Obtidos e Pagos
                 fun addEmp(nome: String, valores: DoubleArray, inverter: Boolean = false) {
                     val sinal = if (inverter) -1 else 1
                     val total = valores.sum() * sinal
@@ -848,10 +849,10 @@ class ConsultaRCActivity : AppCompatActivity() {
                     )
                 }
 
-                addEmp("Emprést.Obt.C.Prazo-Recebidos", empObtidos, inverter = true)
-                addEmp("Emprést.Obt.C.Prazo-Pagos", empPagos, inverter = true)
+                addEmp("EmprÃ©st.Obt.C.Prazo-Recebidos", empObtidos, inverter = true)
+                addEmp("EmprÃ©st.Obt.C.Prazo-Pagos", empPagos, inverter = true)
 
-                // Saldo Empréstimos C.Prazo (sempre negativo)
+                // Saldo EmprÃ©stimos C.Prazo (sempre negativo)
                 val linhaSaldoEmp = Array(13) { i ->
                     if (i in mesInicio..mesFim) {
                         val valor = saldoAcumuladoEmprestimo[i]
@@ -864,7 +865,7 @@ class ConsultaRCActivity : AppCompatActivity() {
                 ).toString()
                 items.add(
                     ConsultaRCItem(
-                        "Saldo Empréstimos C.Prazo",
+                        "Saldo EmprÃ©stimos C.Prazo",
                         linhaSaldoEmp[0],
                         linhaSaldoEmp[1],
                         linhaSaldoEmp[2],
@@ -883,7 +884,7 @@ class ConsultaRCActivity : AppCompatActivity() {
 
                 items.add(ConsultaRCItem("", "", "", "", "", "", "", "", "", "", "", "", "", ""))
 
-                // Saldo Final sem Empréstimos (só o limpo)
+                // Saldo Final sem EmprÃ©stimos (sÃ³ o limpo)
                 val linhaFinalSem = Array(13) { i ->
                     if (i in mesInicio..mesFim) decimalFormat.format(saldosFinais[i])
                         .toString() else ""
@@ -891,7 +892,7 @@ class ConsultaRCActivity : AppCompatActivity() {
                 linhaFinalSem[12] = decimalFormat.format(saldosFinais[mesFim]).toString()
                 items.add(
                     ConsultaRCItem(
-                        "Saldo Final sem Empréstimos",
+                        "Saldo Final sem EmprÃ©stimos",
                         linhaFinalSem[0],
                         linhaFinalSem[1],
                         linhaFinalSem[2],
@@ -908,7 +909,7 @@ class ConsultaRCActivity : AppCompatActivity() {
                     )
                 )
 
-                // Saldo Total Disponível (limpo + empréstimo)
+                // Saldo Total DisponÃ­vel (limpo + emprÃ©stimo)
                 val linhaTotal = Array(13) { i ->
                     if (i in mesInicio..mesFim) decimalFormat.format(saldosFinais[i] + saldoAcumuladoEmprestimo[i])
                         .toString() else ""
@@ -918,7 +919,7 @@ class ConsultaRCActivity : AppCompatActivity() {
                         .toString()
                 items.add(
                     ConsultaRCItem(
-                        "Saldo Total Disponível (com empréstimos)",
+                        "Saldo Total DisponÃ­vel (com emprÃ©stimos)",
                         linhaTotal[0],
                         linhaTotal[1],
                         linhaTotal[2],
@@ -935,12 +936,12 @@ class ConsultaRCActivity : AppCompatActivity() {
                     )
                 )
 
-                // === PREENCHER ARRAYS PARA O GRÁFICO ===
+                // === PREENCHER ARRAYS PARA O GRÃFICO ===
                 for (i in 0..11) {
                     receitasGrafico[i] = receitas[i]
                     despesasGrafico[i] = despesas[i]
 
-                    // preenchimento das variáveis globais:
+                    // preenchimento das variÃ¡veis globais:
                     saldosFinaisGrafico[i] = saldosFinais[i]
                     saldoAcumuladoEmprestimoGrafico[i] = saldoAcumuladoEmprestimo[i]
                     resultadosMensais[i] = receitas[i] + despesas[i]
@@ -978,7 +979,7 @@ class ConsultaRCActivity : AppCompatActivity() {
                         }.let(header::addView)
                     }
 
-                    // Atualiza o Adapter com as novas configurações de colunas
+                    // Atualiza o Adapter com as novas configuraÃ§Ãµes de colunas
                     (binding.recyclerViewConsultaRC.adapter as ConsultaRCAdapter).apply {
                         updateData(
                             this@ConsultaRCActivity.items,
@@ -1002,7 +1003,7 @@ class ConsultaRCActivity : AppCompatActivity() {
 
     private fun calcularSaldoFechamentoAnoAnterior(ano: Int): Pair<Double, Double> {
         val db = DatabaseHelper(this@ConsultaRCActivity).readableDatabase
-        // Para consultar 2026, o limite é 31/12/2025
+        // Para consultar 2026, o limite Ã© 31/12/2025
         val dataLimite = "${ano - 1}-12-31"
 
         // SQL 1: Saldo Caixa/Banco (IGUAL AO SEU JAVA)
@@ -1015,7 +1016,7 @@ class ConsultaRCActivity : AppCompatActivity() {
           AND dtApr IS NOT NULL AND TRIM(COALESCE(dtApr,'')) <> ''
     """.trimIndent()
 
-        // SQL 2: Saldo Empréstimo (IGUAL AO SEU JAVA)
+        // SQL 2: Saldo EmprÃ©stimo (IGUAL AO SEU JAVA)
         val sqlEmp = """
         SELECT COALESCE(SUM(Valor), 0) AS saldo
         FROM tbmovimento
@@ -1073,15 +1074,15 @@ class ConsultaRCActivity : AppCompatActivity() {
 
         try {
             val workbook = XSSFWorkbook()
-            val sheet = workbook.createSheet("Referência Cruzada")
+            val sheet = workbook.createSheet("ReferÃªncia Cruzada")
 
-            // 1. AJUSTE DE SEGURANÇA DOS ÍNDICES (Evita o erro fromIndex: 0, toIndex: 12)
-            // O subList(de, ate) no Kotlin/Java vai até 'ate - 1'.
-            // Se endMonth for 11 (Dezembro), usamos 12 para pegar até o índice 11.
+            // 1. AJUSTE DE SEGURANÃ‡A DOS ÃNDICES (Evita o erro fromIndex: 0, toIndex: 12)
+            // O subList(de, ate) no Kotlin/Java vai atÃ© 'ate - 1'.
+            // Se endMonth for 11 (Dezembro), usamos 12 para pegar atÃ© o Ã­ndice 11.
             val sMonth = startMonth.coerceAtLeast(0)
             val eMonth = endMonth.coerceIn(0, 11)
 
-            // 2. CABEÇALHO
+            // 2. CABEÃ‡ALHO
             val headerRow = sheet.createRow(0)
 
             // Months deve ser sua lista de strings ["Jan", "Fev", ...]
@@ -1100,7 +1101,7 @@ class ConsultaRCActivity : AppCompatActivity() {
                 // Coluna 0: Nome da Conta
                 row.createCell(0).setCellValue(item.contas)
 
-                // Lista fixa para mapear os índices
+                // Lista fixa para mapear os Ã­ndices
                 val values = listOf(
                     item.jan, item.fev, item.mar, item.abr, item.mai, item.jun,
                     item.jul, item.ago, item.set, item.out, item.nov, item.dez
@@ -1130,7 +1131,7 @@ class ConsultaRCActivity : AppCompatActivity() {
                 sheet.setColumnWidth(i, 18 * 256)
             }
 
-            // 5. GRAVAÇÃO DO ARQUIVO
+            // 5. GRAVAÃ‡ÃƒO DO ARQUIVO
             FileOutputStream(file).use { outputStream ->
                 workbook.write(outputStream)
             }
@@ -1147,7 +1148,7 @@ class ConsultaRCActivity : AppCompatActivity() {
 
     private fun mostrarGrafico() {
         if (mesInicioAtual > mesFimAtual || receitasGrafico.all { it == 0.0 } && despesasGrafico.all { it == 0.0 }) {
-            Toast.makeText(this, "Nenhum dado para exibir no gráfico.", Toast.LENGTH_SHORT)
+            Toast.makeText(this, "Nenhum dado para exibir no grÃ¡fico.", Toast.LENGTH_SHORT)
                 .show()
             return
         }
@@ -1194,14 +1195,14 @@ class ConsultaRCActivity : AppCompatActivity() {
             entradasResultados.add(Entry(x, res))
             entradasSaldos.add(Entry(x, s))
 
-            // Atualiza limites dinâmicos separadamente
+            // Atualiza limites dinÃ¢micos separadamente
             minOutros = minOf(minOutros, minOf(r, minOf(d, res)))
             maxOutros = maxOf(maxOutros, maxOf(r, maxOf(d, res)))
             minSaldo = minOf(minSaldo, s)
             maxSaldo = maxOf(maxSaldo, s)
         }
 
-        // Padding dinâmico para os eixos
+        // Padding dinÃ¢mico para os eixos
         val rangeOutros = maxOutros - minOutros
         val paddingOutros = if (rangeOutros == 0f) (if (maxOutros == 0f) 100f else Math.abs(maxOutros) * 0.2f) else rangeOutros * 0.15f
         val dynamicMinOutros = minOutros - paddingOutros
@@ -1241,7 +1242,7 @@ class ConsultaRCActivity : AppCompatActivity() {
             setCircleColor(color)
             lineWidth = 2f
             circleRadius = 3f
-            //setDrawValues(false) // Desabilitado para não poluir
+            //setDrawValues(false) // Desabilitado para nÃ£o poluir
             mode = LineDataSet.Mode.CUBIC_BEZIER
             axisDependency = YAxis.AxisDependency.LEFT
         }
@@ -1278,7 +1279,7 @@ class ConsultaRCActivity : AppCompatActivity() {
                 setDrawGridLines(true)
                 textSize = 8f
                 
-                // LIMITES INFORMADOS VIA CÓDIGO
+                // LIMITES INFORMADOS VIA CÃ“DIGO
                 axisMinimum = -20000f
                 axisMaximum = 20000f
                 
@@ -1297,7 +1298,7 @@ class ConsultaRCActivity : AppCompatActivity() {
             // EIXO DIREITO -> Saldo Total
             axisRight.apply {
                 isEnabled = true
-                setDrawGridLines(false) // Não desenhar grades duplicatedas
+                setDrawGridLines(false) // NÃ£o desenhar grades duplicatedas
                 textSize = 8f
                 textColor = Color.rgb(0, 70, 140)
                 axisMinimum = -20000f
@@ -1337,7 +1338,7 @@ class ConsultaRCActivity : AppCompatActivity() {
         }
 
         AlertDialog.Builder(this)
-            .setTitle("Gráfico de Referência Cruzada")
+            .setTitle("GrÃ¡fico de ReferÃªncia Cruzada")
             .setView(container)
             .setPositiveButton("Fechar", null)
             .show()
@@ -1350,23 +1351,23 @@ class ConsultaRCActivity : AppCompatActivity() {
         }
 
         val input = android.widget.EditText(this).apply {
-            hint = "Expectativa de Inflação/Reajuste (%)"
+            hint = "Expectativa de InflaÃ§Ã£o/Reajuste (%)"
             inputType = android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL
         }
 
         AlertDialog.Builder(this)
             .setTitle("Salvar Previstos")
-            .setMessage("Informe a expectativa de inflação/reajuste (%) considerada:")
+            .setMessage("Informe a expectativa de inflaÃ§Ã£o/reajuste (%) considerada:")
             .setView(input)
             .setPositiveButton("Salvar") { _, _ ->
                 val inflacaoStr = input.text.toString()
                 if (inflacaoStr.isEmpty()) {
-                    Toast.makeText(this, "Informe a inflação!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Informe a inflaÃ§Ã£o!", Toast.LENGTH_SHORT).show()
                     return@setPositiveButton
                 }
 
                 val inflacao = inflacaoStr.replace(",", ".").toDoubleOrNull() ?: 0.0
-                // Usa o ano da data inicial do filtro (período de vencimentos), não o ano corrente do sistema
+                // Usa o ano da data inicial do filtro (perÃ­odo de vencimentos), nÃ£o o ano corrente do sistema
                 val dataIni = binding.editTextDataInicial.text.toString().trim()
                 val cal = Calendar.getInstance()
                 cal.time = dateFormatInput.parse(dataIni)!!
@@ -1378,7 +1379,7 @@ class ConsultaRCActivity : AppCompatActivity() {
                     // Primeiro limpa dados do ano
                     db.deletePlanoDiretor(anoAtual)
 
-                    // Filtra apenas contas válidas (não totais/saldos)
+                    // Filtra apenas contas vÃ¡lidas (nÃ£o totais/saldos)
                     val contasValidas = items.filter { item ->
                         !item.contas.startsWith("Saldo") &&
                         !item.contas.startsWith("Resultado") &&
@@ -1419,7 +1420,7 @@ class ConsultaRCActivity : AppCompatActivity() {
                     withContext(Dispatchers.Main) {
                         Toast.makeText(
                             this@ConsultaRCActivity,
-                            "Salvo $inseridos registros para análise!",
+                            "Salvo $inseridos registros para anÃ¡lise!",
                             Toast.LENGTH_LONG
                         ).show()
                     }

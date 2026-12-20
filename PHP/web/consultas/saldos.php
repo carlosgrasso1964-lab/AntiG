@@ -29,17 +29,25 @@ try {
     $saldos = $stmt->fetchAll();
 
     // Empréstimos (saldo)
-    $stmtEmp = $db->query("
-        SELECT 
-            (COALESCE(SUM(CASE WHEN classif = '3.003.005' AND dtApr IS NOT NULL THEN Valor ELSE 0 END), 0) +
-            COALESCE(SUM(CASE WHEN classif = '4.008.011' AND dtApr IS NOT NULL THEN Valor ELSE 0 END), 0)) * -1 
-            AS saldo_emprestimos
-        FROM view_movimento
-        WHERE COALESCE(Prev, '') <> 'F'
-    ");
-    $saldoEmprestimos = (double)($stmtEmp->fetchColumn() ?: 0.0);
+        $stmtEmp = $db->query("
+            SELECT 
+                (COALESCE(SUM(CASE WHEN classif = '3.003.005' AND dtApr IS NOT NULL THEN Valor ELSE 0 END), 0) +
+                COALESCE(SUM(CASE WHEN classif = '4.008.011' AND dtApr IS NOT NULL THEN Valor ELSE 0 END), 0)) * -1 
+                AS saldo_emprestimos
+            FROM view_movimento
+            WHERE COALESCE(Prev, '') <> 'F'
+        ");
+        $saldoEmprestimos = (double)($stmtEmp->fetchColumn() ?: 0.0);
 
-if ($saldoEmprestimos != 0) {
+        // Aplicações / Imobilizado (saldo) — vrecurso 1.006.xxx
+        $stmtAplic = $db->query("
+            SELECT COALESCE(SUM(saldos), 0) AS saldo_aplicacoes
+            FROM vsaldos
+            WHERE vrecurso LIKE '1.006.%'
+        ");
+        $saldoAplicacoes = (double)($stmtAplic->fetchColumn() ?: 0.0);
+
+    if ($saldoEmprestimos != 0) {
     $saldos[] = [
         'principal'    => '',
         'subprincipal' => '',
@@ -112,6 +120,9 @@ foreach ($saldos as $s) {
 }
 $tableRows[] = ['type' => 'endblank'];
 $tableRows[] = ['type' => 'emprestimos', 'valor' => $saldoEmprestimos, 'acum' => $runningTotal + $saldoEmprestimos];
+if ($saldoAplicacoes != 0) {
+    $tableRows[] = ['type' => 'aplicacoes', 'valor' => $saldoAplicacoes, 'acum' => $runningTotal + $saldoEmprestimos + $saldoAplicacoes];
+}
 
 /* ---- Totais para os cards ---- */
 $totalGeral = array_sum(array_column($saldos, 'saldos'));
