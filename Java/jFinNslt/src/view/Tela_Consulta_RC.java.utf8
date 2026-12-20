@@ -1763,7 +1763,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
 
 
 
-    // SÃ³ para deixar os empréstimos com sinal invertido na tela
+    //só para deixar os empréstimos com sinal invertido na tela
 
     private String formatarEmprestimoVisual(double valor, boolean inverterSinal) {
 

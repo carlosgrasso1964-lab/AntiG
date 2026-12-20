@@ -34,7 +34,7 @@ public class MainCalendApp extends javax.swing.JFrame {
     /**
      * Creates new form MainCalendApp
      */
-    private final String[] MONTHS = {"Janeiro", "Fevereiro", "Maréo", "Abril",
+    private final String[] MONTHS = {"Janeiro", "Fevereiro", "Março", "Abril",
         "Maio", "Junho", "Julho", "Agosto", "Setembro",
         "Outubro", "Novembro", "Dezembro"
     };
@@ -173,7 +173,7 @@ public class MainCalendApp extends javax.swing.JFrame {
         topDAte.setBackground(new java.awt.Color(102, 204, 255));
         topDAte.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
         topDAte.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        topDAte.setText("Més");
+        topDAte.setText("mês");
 
         jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createEtchedBorder(javax.swing.border.EtchedBorder.RAISED, new java.awt.Color(204, 255, 255), new java.awt.Color(51, 51, 51)), "Saltar para", javax.swing.border.TitledBorder.CENTER, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Consolas", 1, 14), new java.awt.Color(102, 102, 102))); // NOI18N
 
@@ -189,7 +189,7 @@ public class MainCalendApp extends javax.swing.JFrame {
             }
         });
 
-        jLabel2.setText("Més");
+        jLabel2.setText("mês");
         jLabel2.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
         month.setEditable(true);

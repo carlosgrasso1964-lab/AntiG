@@ -412,6 +412,48 @@ public class Tela_Consulta_FlxCxD extends javax.swing.JFrame {
 
                 if (dataInicioRelatorio.before(hoje)) {
 
+                    // Saldo anterior ajustado para ser consistente com os lancamentos
+                    // exibidos no fluxo: saldo ate a data final menos a soma dos
+                    // lancamentos do periodo. Assim o saldo final nao altera quando o
+                    // periodo comeca antes (transferencias classif 9.001.* nao entram
+                    // no fluxo, mas entravam no saldo anterior).
+                    String dataIniBanco = formatoBanco.format(dataInicioRelatorio);
+                    String dataFimBanco = formatoBanco.format(formatoEntrada.parse(jFormattedTextFieldDataFim.getText()));
+
+                    double saldoAteDataFim = 0;
+                    double totalLancamentosPeriodo = 0;
+
+                    String sqlSaldoFim = "SELECT COALESCE(SUM(Valor), 0) FROM tbmovimento "
+                            + "WHERE dtlancto <= ? "
+                            + "AND vrecurso IN ('1.001.001', '1.001.002') "
+                            + "AND recurso NOT IN ('0079', '0022')";
+                    String sqlPeriodo = "SELECT COALESCE(SUM(Valor), 0) FROM tbmovimento "
+                            + "WHERE dtApr BETWEEN ? AND ? "
+                            + "AND recurso IN ('0079', '0022', '0080') "
+                            + "AND classif NOT IN ('9.001.000', '9.001.001', '9.001.002', '9.001.003') "
+                            + "AND UPPER(TRIM(COALESCE(Prev,''))) = 'V'";
+
+                    try (PreparedStatement stAjuste = con.prepareStatement(sqlSaldoFim)) {
+                        stAjuste.setString(1, dataFimBanco);
+                        try (ResultSet rsAjuste = stAjuste.executeQuery()) {
+                            if (rsAjuste.next()) {
+                                saldoAteDataFim = rsAjuste.getDouble(1);
+                            }
+                        }
+                    }
+                    try (PreparedStatement stAjuste = con.prepareStatement(sqlPeriodo)) {
+                        stAjuste.setString(1, dataIniBanco);
+                        stAjuste.setString(2, dataFimBanco);
+                        try (ResultSet rsAjuste = stAjuste.executeQuery()) {
+                            if (rsAjuste.next()) {
+                                totalLancamentosPeriodo = rsAjuste.getDouble(1);
+                            }
+                        }
+                    }
+
+                    sa = saldoAteDataFim - totalLancamentosPeriodo;
+                    jTextFieldSaldoAnterior.setText(dec.format(sa));
+
                     // SQL para o PASSADO:
 
                     sql = "SELECT * FROM tbmovimento WHERE dtApr BETWEEN ? AND ? "
@@ -419,6 +461,8 @@ public class Tela_Consulta_FlxCxD extends javax.swing.JFrame {
                             + "AND recurso IN ('0079', '0022', '0080') "
 
                             + "AND classif NOT IN ('9.001.000', '9.001.001', '9.001.002', '9.001.003') "
+
+                            + "AND UPPER(TRIM(COALESCE(Prev,''))) = 'V' "
 
                             + "ORDER BY dtApr";
 

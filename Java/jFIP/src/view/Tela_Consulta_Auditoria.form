@@ -132,10 +132,11 @@
                     <Column editable="true" title="Conta" type="java.lang.Object"/>
                     <Column editable="true" title="Previsto" type="java.lang.Object"/>
                     <Column editable="true" title="Realizado" type="java.lang.Object"/>
-                    <Column editable="true" title="Diferan&#xe7;a" type="java.lang.Object"/>
+                    <Column editable="true" title="Diferen&#xe7;a" type="java.lang.Object"/>
                     <Column editable="true" title="%" type="java.lang.Object"/>
                   </Table>
                 </Property>
+                <Property name="toolTipText" type="java.lang.String" value=""/>
                 <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
                   <TableColumnModel selectionModel="0">
                     <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
@@ -235,6 +236,7 @@
                   <ComponentRef name="buttonGroupRegime"/>
                 </Property>
                 <Property name="text" type="java.lang.String" value="Apresenta&#xe7;&#xe3;o"/>
+                <Property name="toolTipText" type="java.lang.String" value=""/>
               </Properties>
             </Component>
           </SubComponents>
@@ -339,7 +341,7 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Analisar"/>
             <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
-              <Color id="Cursor Padr&#xe3;o"/>
+              <Color id="Default Cursor"/>
             </Property>
           </Properties>
           <Events>
@@ -350,7 +352,7 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Imprimir"/>
             <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
-              <Color id="Cursor Padr&#xe3;o"/>
+              <Color id="Default Cursor"/>
             </Property>
           </Properties>
           <Events>
@@ -361,7 +363,7 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Limpar"/>
             <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
-              <Color id="Cursor Padr&#xe3;o"/>
+              <Color id="Default Cursor"/>
             </Property>
           </Properties>
           <Events>
@@ -372,7 +374,7 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Fechar"/>
             <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
-              <Color id="Cursor Padr&#xe3;o"/>
+              <Color id="Default Cursor"/>
             </Property>
           </Properties>
           <Events>
@@ -391,7 +393,7 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Analisar com Lia"/>
             <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
-              <Color id="Cursor Padr&#xe3;o"/>
+              <Color id="Default Cursor"/>
             </Property>
           </Properties>
           <Events>
@@ -402,7 +404,7 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Excluir"/>
             <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
-              <Color id="Cursor Padr&#xe3;o"/>
+              <Color id="Default Cursor"/>
             </Property>
           </Properties>
           <Events>
@@ -413,7 +415,7 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Salvar/Alterar"/>
             <Property name="cursor" type="java.awt.Cursor" editor="org.netbeans.modules.form.editors2.CursorEditor">
-              <Color id="Cursor Padr&#xe3;o"/>
+              <Color id="Default Cursor"/>
             </Property>
           </Properties>
           <Events>

@@ -9,7 +9,7 @@ public class ChamaPrinc {
     }
 
     public static void fazerAlgumaCoisa() {
-        // VocÃª pode acessar 'usuarioLogado' aqui
+        // você pode acessar 'usuarioLogado' aqui
         System.out.println("Usuário logado: " + usuarioLogado);
     }
 

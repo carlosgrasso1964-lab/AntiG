@@ -4,13 +4,13 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 /**
- * Representa uma sugestàƒàƒÃ‚Â‚à‚Ã‚Â£o inteligente de liquidaàƒàƒÃ‚Â‚à‚Ã‚Â§àƒàƒÃ‚Â‚à‚Ã‚Â£o para um tàƒàƒÃ‚Â‚à‚Ã‚Â­tulo a pagar no Painel DiàƒàƒÃ‚Â‚à‚Ã‚Â¡rio.
- * ContàƒàƒÃ‚Â‚à‚Ã‚Â©m a estratàƒàƒÃ‚Â‚à‚Ã‚Â©gia recomendada, contas envolvidas, valores, justificativa e status de autorizaàƒàƒÃ‚Â‚à‚Ã‚Â§àƒàƒÃ‚Â‚à‚Ã‚Â£o.
+ * Representa uma sugestão inteligente de liquidação para um título a pagar no Painel Diário.
+ * Contém a estratégia recomendada, contas envolvidas, valores, justificativa e status de autorização.
  *
  * @author Carlos (Hermes)
  */
 public class SugestaoLiquidacao {
-    // IdentificaàƒàƒÃ‚Â‚à‚Ã‚Â§àƒàƒÃ‚Â‚à‚Ã‚Â£o do tàƒàƒÃ‚Â‚à‚Ã‚Â­tulo original
+    // Identificação do título original
     private int idMovimento;
     private String documento;
     private String descricao;
@@ -19,25 +19,25 @@ public class SugestaoLiquidacao {
     private String cliforCodigo;
     private String cliforNome;
 
-    // Conta preferencial do tàƒàƒÃ‚Â‚à‚Ã‚Â­tulo (definida no cadastro ou aprendida)
+    // Conta preferencial do título (definida no cadastro ou aprendida)
     private String contaPreferencialId;
     private String contaPreferencialNome;
     private double saldoContaPreferencial;
     private ModoPagamento modoPreferencial;
 
-    // Conta que efetivamente pagaràƒàƒÃ‚Â‚à‚Ã‚Â¡ (pode ser diferente da preferencial)
+    // Conta que efetivamente pagará (pode ser diferente da preferencial)
     private String contaPagadoraId;
     private String contaPagadoraNome;
     private double saldoContaPagadora;
     private ModoPagamento modoEfetivo;
 
-    // Conta de complemento (se houver transferàƒàƒÃ‚Â‚à‚Ã‚Âªncia)
+    // Conta de complemento (se houver transferência)
     private String contaComplementoId;
     private String contaComplementoNome;
     private double valorComplemento;
     private ModoPagamento modoComplemento;
 
-    // EstratàƒàƒÃ‚Â‚à‚Ã‚Â©gia e decisàƒàƒÃ‚Â‚à‚Ã‚Â£o
+    // estratégia e decisão
     private EstrategiaExecucao estrategia;
     private String justificativa;
     private boolean autorizado = false;
@@ -49,11 +49,11 @@ public class SugestaoLiquidacao {
     private int vezesUsadaHistorico = 0;
     private double scoreConfianca = 0.0; // 0.0 a 1.0
 
-    // Construtor padràƒàƒÃ‚Â‚à‚Ã‚Â£o
+    // Construtor padrão
     public SugestaoLiquidacao() {
     }
 
-    // Construtor principal para tàƒàƒÃ‚Â‚à‚Ã‚Â­tulo a pagar
+    // Construtor principal para título a pagar
     public SugestaoLiquidacao(int idMovimento, String documento, String descricao,
                                double valorTitulo, LocalDate dtVencimento,
                                String cliforCodigo, String cliforNome) {
@@ -284,35 +284,35 @@ public class SugestaoLiquidacao {
     }
 
     /**
-     * Retorna resumo textual para exibiàƒàƒÃ‚Â‚à‚Ã‚Â§àƒàƒÃ‚Â‚à‚Ã‚Â£o na UI
+     * Retorna resumo textual para exibição na UI
      */
     public String getResumoExibicao() {
         StringBuilder sb = new StringBuilder();
         sb.append("Doc: ").append(documento != null ? documento : "-")
           .append(" | Venc: ").append(dtVencimento != null ? dtVencimento.toString() : "-")
           .append(" | Valor: R$ ").append(String.format("%,.2f", valorTitulo))
-          .append(" | EstratàƒàƒÃ‚Â‚à‚Ã‚Â©gia: ").append(estrategia != null ? estrategia.getNome() : "-");
+          .append(" | estratégia: ").append(estrategia != null ? estrategia.getNome() : "-");
         if (contaPagadoraNome != null) {
-            sb.append(" àƒàƒÃ‚Â‚à‚Ã‚Â  Conta: ").append(contaPagadoraNome);
+            sb.append(" à Conta: ").append(contaPagadoraNome);
         }
         if (valorComplemento > 0) {
-            sb.append(" (+ TransferàƒàƒÃ‚Â‚à‚Ã‚Âªncia R$ ").append(String.format("%,.2f", valorComplemento)).append(")");
+            sb.append(" (+ transferência R$ ").append(String.format("%,.2f", valorComplemento)).append(")");
         }
         return sb.toString();
     }
 
     /**
-     * Retorna descriàƒàƒÃ‚Â‚à‚Ã‚Â§àƒàƒÃ‚Â‚à‚Ã‚Â£o detalhada para tooltip ou painel lateral
+     * Retorna descrição detalhada para tooltip ou painel lateral
      */
     public String getDetalhamentoCompleto() {
         StringBuilder sb = new StringBuilder();
-        sb.append("=== SUGESTàƒàƒÃ‚Â‚à‚Ã‚ÂƒO DE LIQUIDAàƒàƒÃ‚Â‚à‚Ã‚Â‡àƒàƒÃ‚Â‚à‚Ã‚ÂƒO ===\n");
-        sb.append("TàƒàƒÃ‚Â‚à‚Ã‚Â­tulo: ").append(documento).append(" - ").append(descricao).append("\n");
+        sb.append("=== SUGESTÃO DE LIQUIDAÇÃO ===\n");
+        sb.append("título: ").append(documento).append(" - ").append(descricao).append("\n");
         sb.append("Valor: R$ ").append(String.format("%,.2f", valorTitulo)).append("\n");
         sb.append("Vencimento: ").append(dtVencimento).append("\n");
         sb.append("Fornecedor: ").append(cliforNome).append(" (").append(cliforCodigo).append(")\n\n");
         
-        sb.append("CONTA PREFERENCIAL: ").append(contaPreferencialNome != null ? contaPreferencialNome : "NàƒàƒÃ‚Â‚à‚Ã‚ÂƒO DEFINIDA").append("\n");
+        sb.append("CONTA PREFERENCIAL: ").append(contaPreferencialNome != null ? contaPreferencialNome : "NÃO DEFINIDA").append("\n");
         sb.append("  Saldo: R$ ").append(String.format("%,.2f", saldoContaPreferencial)).append("\n");
         sb.append("  Modo preferido: ").append(modoPreferencial != null ? modoPreferencial.getCodigo() : "-").append("\n\n");
         
@@ -321,18 +321,18 @@ public class SugestaoLiquidacao {
         sb.append("  Modo: ").append(modoEfetivo != null ? modoEfetivo.getCodigo() : "-").append("\n\n");
         
         if (valorComplemento > 0) {
-            sb.append("COMPLEMENTO (TransferàƒàƒÃ‚Â‚à‚Ã‚Âªncia):\n");
+            sb.append("COMPLEMENTO (transferência):\n");
             sb.append("  De: ").append(contaComplementoNome).append("\n");
             sb.append("  Valor: R$ ").append(String.format("%,.2f", valorComplemento)).append("\n");
             sb.append("  Modo: ").append(modoComplemento != null ? modoComplemento.getCodigo() : "-").append("\n\n");
         }
         
-        sb.append("ESTRATàƒàƒÃ‚Â‚à‚Ã‚Â‰GIA: ").append(estrategia != null ? estrategia.getNome() : "-").append("\n");
+        sb.append("ESTRATÉGIA: ").append(estrategia != null ? estrategia.getNome() : "-").append("\n");
         sb.append("JUSTIFICATIVA: ").append(justificativa).append("\n");
-        sb.append("CONFIANàƒàƒÃ‚Â‚à‚Ã‚Â‡A: ").append(String.format("%.0f%%", scoreConfianca * 100)).append("\n");
+        sb.append("CONFIANÇA: ").append(String.format("%.0f%%", scoreConfianca * 100)).append("\n");
         
         if (autorizado) {
-            sb.append("\nà¢àƒÃ‚Â‚à‚Ã‚ÂœàƒÃ‚Â‚à‚Ã‚Â“ AUTORIZADO em ").append(dataAutorizacao).append(" por ").append(usuarioAutorizador);
+            sb.append("\nÉ AUTORIZADO em ").append(dataAutorizacao).append(" por ").append(usuarioAutorizador);
         }
         
         return sb.toString();

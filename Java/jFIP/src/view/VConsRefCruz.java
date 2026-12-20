@@ -117,6 +117,7 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
         jLabel5.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel5.setText("CONSULTA - REFERÊNCIA CRUZADA");
+        jLabel5.setToolTipText("");
 
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel2.setText("   PERÍODO DE VENCIMENTOS     de");
@@ -129,6 +130,7 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
         }
 
         jLabel3.setText("até");
+        jLabel3.setToolTipText("");
 
         try {
             jFormattedTextFieldDataFim.setFormatterFactory(new javax.swing.text.DefaultFormatterFactory(new javax.swing.text.MaskFormatter("##/##/####")));
@@ -169,6 +171,7 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
         });
 
         jButtonGrafico.setText("Gráfico");
+        jButtonGrafico.setToolTipText("");
         jButtonGrafico.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         jButtonGrafico.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -234,6 +237,7 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
                 "Contas", "janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro", "Total"
             }
         ));
+        jTablePesquisa.setToolTipText("");
         jTablePesquisa.setSelectionBackground(new java.awt.Color(255, 255, 204));
         jScrollPane1.setViewportView(jTablePesquisa);
 
@@ -379,30 +383,30 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
             // === DEFINIÇÃO DINÂMICA DO FILTRO DE STATUS ===
             String filtroStatus = "";
             if (jRadioButtonConf.isSelected()) {
-                filtroStatus = " AND Prev = 'V' ";
+                filtroStatus = " AND UPPER(TRIM(COALESCE(Prev,''))) = 'V' ";
             } else if (jRadioButtonPrev.isSelected()) {
-                filtroStatus = " AND Prev = 'F' ";
+                filtroStatus = " AND UPPER(TRIM(COALESCE(Prev,''))) = 'F' ";
             }
 
             // === ABRIR CONEXÃO ===
             con = Conexao.faz_conexao();
 
-            // === 1. BUSCAR SALDO ANTERIOR (ATÉ O DIA ANTES DO PERÍODO) ===
+            // === 1. BUSCAR SALDO ANTERIOR (ATé O DIA ANTES DO período) ===
             Calendar cal = Calendar.getInstance();
             cal.setTime(dataIni);
             cal.add(Calendar.DAY_OF_MONTH, -1);
             String dataDiaAnterior = formatoSaida.format(cal.getTime());
 
-            // Variáveis que vão receber os saldos transportados
+            // VARIÁVEIS que véo receber os saldos transportados
             double saldoCaixaBancoAnterior = 0.0;     // Saldo LIMPO (sem empréstimo)
             double saldoEmprestimoAnterior = 0.0;     // Passivo de empréstimo (negativo)
 
-            // === DECISÃO: Período já passou ou é futuro? ===
+            // === DECIsão: período já passou ou é futuro? ===
             Date dataHoje = new Date();
             boolean periodoNoPassado = cal.getTime().before(dataHoje); // até dia anterior < hoje?
 
             if (periodoNoPassado) {
-                // === PERÃODO NO PASSADO: usa apenas movimentos efetivados (dtApr nÃ£o nulo) ===
+                // === PERÍODO NO PASSADO: usa apenas movimentos efetivados (dtApr não nulo) ===
                 String sqlSaldoCaixa
                         = "SELECT COALESCE(SUM(Valor), 0) AS saldo "
                         + "FROM tbmovimento "
@@ -433,7 +437,7 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
                 }
 
             } else {
-                // === PERÍODO ATUAL OU FUTURO: projeção confirmada + empréstimos até o dia anterior ===
+                // === período ATUAL OU FUTURO: projeção confirmada + empréstimos até o dia anterior ===
 
                 // C1 - Saldo efetivo consolidado (caixa/banco + parcelas recebidas)
                 String sqlC1 = "SELECT COALESCE(SUM(Valor), 0) AS saldo "
@@ -498,22 +502,22 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
             // Atualiza também o transporte (caso esteja abrindo o mesmo período novamente)
             // === 2. CONSULTA PRINCIPAL (CONTAS) ===
             String sql = "SELECT nome_C AS Contas, "
-                    + "SUM(CASE WHEN MONTH(dtVcto) = '01' THEN Valor ELSE 0 END) AS janeiro, "
-                    + "SUM(CASE WHEN MONTH(dtVcto) = '02' THEN Valor ELSE 0 END) AS fevereiro, "
-                    + "SUM(CASE WHEN MONTH(dtVcto) = '03' THEN Valor ELSE 0 END) AS marco, "
-                    + "SUM(CASE WHEN MONTH(dtVcto) = '04' THEN Valor ELSE 0 END) AS abril, "
-                    + "SUM(CASE WHEN MONTH(dtVcto) = '05' THEN Valor ELSE 0 END) AS maio, "
-                    + "SUM(CASE WHEN MONTH(dtVcto) = '06' THEN Valor ELSE 0 END) AS junho, "
-                    + "SUM(CASE WHEN MONTH(dtVcto) = '07' THEN Valor ELSE 0 END) AS julho, "
-                    + "SUM(CASE WHEN MONTH(dtVcto) = '08' THEN Valor ELSE 0 END) AS agosto, "
-                    + "SUM(CASE WHEN MONTH(dtVcto) = '09' THEN Valor ELSE 0 END) AS setembro, "
-                    + "SUM(CASE WHEN MONTH(dtVcto) = '10' THEN Valor ELSE 0 END) AS outubro, "
-                    + "SUM(CASE WHEN MONTH(dtVcto) = '11' THEN Valor ELSE 0 END) AS novembro, "
-                    + "SUM(CASE WHEN MONTH(dtVcto) = '12' THEN Valor ELSE 0 END) AS dezembro, "
+                    + "SUM(CASE WHEN MONTH(dtVcto) = 1 THEN Valor ELSE 0 END) AS janeiro, "
+                    + "SUM(CASE WHEN MONTH(dtVcto) = 2 THEN Valor ELSE 0 END) AS fevereiro, "
+                    + "SUM(CASE WHEN MONTH(dtVcto) = 3 THEN Valor ELSE 0 END) AS marco, "
+                    + "SUM(CASE WHEN MONTH(dtVcto) = 4 THEN Valor ELSE 0 END) AS abril, "
+                    + "SUM(CASE WHEN MONTH(dtVcto) = 5 THEN Valor ELSE 0 END) AS maio, "
+                    + "SUM(CASE WHEN MONTH(dtVcto) = 6 THEN Valor ELSE 0 END) AS junho, "
+                    + "SUM(CASE WHEN MONTH(dtVcto) = 7 THEN Valor ELSE 0 END) AS julho, "
+                    + "SUM(CASE WHEN MONTH(dtVcto) = 8 THEN Valor ELSE 0 END) AS agosto, "
+                    + "SUM(CASE WHEN MONTH(dtVcto) = 9 THEN Valor ELSE 0 END) AS setembro, "
+                    + "SUM(CASE WHEN MONTH(dtVcto) = 10 THEN Valor ELSE 0 END) AS outubro, "
+                    + "SUM(CASE WHEN MONTH(dtVcto) = 11 THEN Valor ELSE 0 END) AS novembro, "
+                    + "SUM(CASE WHEN MONTH(dtVcto) = 12 THEN Valor ELSE 0 END) AS dezembro, "
                     + "SUM(CASE WHEN Valor != 0 THEN Valor ELSE 0 END) AS total "
                     + "FROM viewmovrd "
-                    + "WHERE dtVcto BETWEEN ? AND ? AND nome_P <> 'NULO' " + filtroStatus
-                    + "AND ((classif NOT IN ('3.003.005', '4.008.011')) "
+                    + "WHERE dtVcto BETWEEN ? AND ? AND UPPER(COALESCE(nome_P, '')) <> 'NULO' " + filtroStatus
+                    + "AND ((TRIM(COALESCE(classif, '')) NOT IN ('3.003.005', '4.008.011')) "
                     + " OR (classif = '4.008.011' AND (dtApr IS NULL OR TRIM(dtApr) = ''))) "
                     + "GROUP BY nome_C ORDER BY nome_C;";
 
@@ -538,23 +542,23 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
                 jTablePesquisa.getColumnModel().getColumn(i).setCellRenderer(rightRenderer);
             }
 
-            // === 5. CONSULTAS DE RECEITAS, DESPESAS E EMPRÉSTIMOS ===
+            // === 5. CONSULTAS DE RECEITAS, DESPESAS E EMPRéSTIMOS ===
             // === QUERY RECEITAS (MySQL) ===
             String queryReceitas = "SELECT "
-                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 1 AND Valor > 0 AND classif LIKE '3.%' AND classif != '3.003.005' THEN Valor ELSE 0 END), 2) AS janeiro,"
-                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 2 AND Valor > 0 AND classif LIKE '3.%' AND classif != '3.003.005' THEN Valor ELSE 0 END), 2) AS fevereiro,"
-                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 3 AND Valor > 0 AND classif LIKE '3.%' AND classif != '3.003.005' THEN Valor ELSE 0 END), 2) AS marco,"
-                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 4 AND Valor > 0 AND classif LIKE '3.%' AND classif != '3.003.005' THEN Valor ELSE 0 END), 2) AS abril,"
-                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 5 AND Valor > 0 AND classif LIKE '3.%' AND classif != '3.003.005' THEN Valor ELSE 0 END), 2) AS maio,"
-                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 6 AND Valor > 0 AND classif LIKE '3.%' AND classif != '3.003.005' THEN Valor ELSE 0 END), 2) AS junho,"
-                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 7 AND Valor > 0 AND classif LIKE '3.%' AND classif != '3.003.005' THEN Valor ELSE 0 END), 2) AS julho,"
-                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 8 AND Valor > 0 AND classif LIKE '3.%' AND classif != '3.003.005' THEN Valor ELSE 0 END), 2) AS agosto,"
-                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 9 AND Valor > 0 AND classif LIKE '3.%' AND classif != '3.003.005' THEN Valor ELSE 0 END), 2) AS setembro,"
-                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 10 AND Valor > 0 AND classif LIKE '3.%' AND classif != '3.003.005' THEN Valor ELSE 0 END), 2) AS outubro,"
-                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 11 AND Valor > 0 AND classif LIKE '3.%' AND classif != '3.003.005' THEN Valor ELSE 0 END), 2) AS novembro,"
-                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 12 AND Valor > 0 AND classif LIKE '3.%' AND classif != '3.003.005' THEN Valor ELSE 0 END), 2) AS dezembro,"
-                    + "ROUND(SUM(CASE WHEN Valor > 0 AND classif LIKE '3.%' AND classif != '3.003.005' THEN Valor ELSE 0 END), 2) AS total_receitas "
-                    + "FROM viewmovrd WHERE dtVcto BETWEEN ? AND ? AND nome_P <> 'NULO' " + filtroStatus + ";";
+                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 1 AND Valor > 0 AND classif LIKE '3.%' AND COALESCE(classif, '') <> '3.003.005' THEN Valor ELSE 0 END), 2) AS janeiro,"
+                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 2 AND Valor > 0 AND classif LIKE '3.%' AND COALESCE(classif, '') <> '3.003.005' THEN Valor ELSE 0 END), 2) AS fevereiro,"
+                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 3 AND Valor > 0 AND classif LIKE '3.%' AND COALESCE(classif, '') <> '3.003.005' THEN Valor ELSE 0 END), 2) AS marco,"
+                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 4 AND Valor > 0 AND classif LIKE '3.%' AND COALESCE(classif, '') <> '3.003.005' THEN Valor ELSE 0 END), 2) AS abril,"
+                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 5 AND Valor > 0 AND classif LIKE '3.%' AND COALESCE(classif, '') <> '3.003.005' THEN Valor ELSE 0 END), 2) AS maio,"
+                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 6 AND Valor > 0 AND classif LIKE '3.%' AND COALESCE(classif, '') <> '3.003.005' THEN Valor ELSE 0 END), 2) AS junho,"
+                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 7 AND Valor > 0 AND classif LIKE '3.%' AND COALESCE(classif, '') <> '3.003.005' THEN Valor ELSE 0 END), 2) AS julho,"
+                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 8 AND Valor > 0 AND classif LIKE '3.%' AND COALESCE(classif, '') <> '3.003.005' THEN Valor ELSE 0 END), 2) AS agosto,"
+                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 9 AND Valor > 0 AND classif LIKE '3.%' AND COALESCE(classif, '') <> '3.003.005' THEN Valor ELSE 0 END), 2) AS setembro,"
+                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 10 AND Valor > 0 AND classif LIKE '3.%' AND COALESCE(classif, '') <> '3.003.005' THEN Valor ELSE 0 END), 2) AS outubro,"
+                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 11 AND Valor > 0 AND classif LIKE '3.%' AND COALESCE(classif, '') <> '3.003.005' THEN Valor ELSE 0 END), 2) AS novembro,"
+                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 12 AND Valor > 0 AND classif LIKE '3.%' AND COALESCE(classif, '') <> '3.003.005' THEN Valor ELSE 0 END), 2) AS dezembro,"
+                    + "ROUND(SUM(CASE WHEN Valor > 0 AND classif LIKE '3.%' AND COALESCE(classif, '') <> '3.003.005' THEN Valor ELSE 0 END), 2) AS total_receitas "
+                    + "FROM viewmovrd WHERE dtVcto BETWEEN ? AND ? AND UPPER(COALESCE(nome_P, '')) <> 'NULO' " + filtroStatus + ";";
 
             stmtReceitas = con.prepareStatement(queryReceitas);
             stmtReceitas.setString(1, dataIniFormatada);
@@ -562,20 +566,20 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
             rsReceitas = stmtReceitas.executeQuery();
 
             String queryDespesas = "SELECT "
-                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 1 AND Valor < 0 AND classif LIKE '4.%' AND classif != '4.008.011' THEN Valor ELSE 0 END), 2) AS janeiro,"
-                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 2 AND Valor < 0 AND classif LIKE '4.%' AND classif != '4.008.011' THEN Valor ELSE 0 END), 2) AS fevereiro,"
-                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 3 AND Valor < 0 AND classif LIKE '4.%' AND classif != '4.008.011' THEN Valor ELSE 0 END), 2) AS marco,"
-                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 4 AND Valor < 0 AND classif LIKE '4.%' AND classif != '4.008.011' THEN Valor ELSE 0 END), 2) AS abril,"
-                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 5 AND Valor < 0 AND classif LIKE '4.%' AND classif != '4.008.011' THEN Valor ELSE 0 END), 2) AS maio,"
-                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 6 AND Valor < 0 AND classif LIKE '4.%' AND classif != '4.008.011' THEN Valor ELSE 0 END), 2) AS junho,"
-                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 7 AND Valor < 0 AND classif LIKE '4.%' AND classif != '4.008.011' THEN Valor ELSE 0 END), 2) AS julho,"
-                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 8 AND Valor < 0 AND classif LIKE '4.%' AND classif != '4.008.011' THEN Valor ELSE 0 END), 2) AS agosto,"
-                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 9 AND Valor < 0 AND classif LIKE '4.%' AND classif != '4.008.011' THEN Valor ELSE 0 END), 2) AS setembro,"
-                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 10 AND Valor < 0 AND classif LIKE '4.%' AND classif != '4.008.011' THEN Valor ELSE 0 END), 2) AS outubro,"
-                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 11 AND Valor < 0 AND classif LIKE '4.%' AND classif != '4.008.011' THEN Valor ELSE 0 END), 2) AS novembro,"
-                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 12 AND Valor < 0 AND classif LIKE '4.%' AND classif != '4.008.011' THEN Valor ELSE 0 END), 2) AS dezembro,"
-                    + "ROUND(SUM(CASE WHEN Valor < 0 AND classif LIKE '4.%' AND classif != '4.008.011' THEN Valor ELSE 0 END), 2) AS total_despesas "
-                    + "FROM viewmovrd WHERE dtVcto BETWEEN ? AND ? AND nome_P <> 'NULO' " + filtroStatus + ";"; 
+                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 1 AND Valor < 0 AND classif LIKE '4.%' AND COALESCE(classif, '') <> '4.008.011' THEN Valor ELSE 0 END), 2) AS janeiro,"
+                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 2 AND Valor < 0 AND classif LIKE '4.%' AND COALESCE(classif, '') <> '4.008.011' THEN Valor ELSE 0 END), 2) AS fevereiro,"
+                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 3 AND Valor < 0 AND classif LIKE '4.%' AND COALESCE(classif, '') <> '4.008.011' THEN Valor ELSE 0 END), 2) AS marco,"
+                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 4 AND Valor < 0 AND classif LIKE '4.%' AND COALESCE(classif, '') <> '4.008.011' THEN Valor ELSE 0 END), 2) AS abril,"
+                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 5 AND Valor < 0 AND classif LIKE '4.%' AND COALESCE(classif, '') <> '4.008.011' THEN Valor ELSE 0 END), 2) AS maio,"
+                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 6 AND Valor < 0 AND classif LIKE '4.%' AND COALESCE(classif, '') <> '4.008.011' THEN Valor ELSE 0 END), 2) AS junho,"
+                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 7 AND Valor < 0 AND classif LIKE '4.%' AND COALESCE(classif, '') <> '4.008.011' THEN Valor ELSE 0 END), 2) AS julho,"
+                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 8 AND Valor < 0 AND classif LIKE '4.%' AND COALESCE(classif, '') <> '4.008.011' THEN Valor ELSE 0 END), 2) AS agosto,"
+                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 9 AND Valor < 0 AND classif LIKE '4.%' AND COALESCE(classif, '') <> '4.008.011' THEN Valor ELSE 0 END), 2) AS setembro,"
+                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 10 AND Valor < 0 AND classif LIKE '4.%' AND COALESCE(classif, '') <> '4.008.011' THEN Valor ELSE 0 END), 2) AS outubro,"
+                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 11 AND Valor < 0 AND classif LIKE '4.%' AND COALESCE(classif, '') <> '4.008.011' THEN Valor ELSE 0 END), 2) AS novembro,"
+                    + "ROUND(SUM(CASE WHEN MONTH(dtVcto) = 12 AND Valor < 0 AND classif LIKE '4.%' AND COALESCE(classif, '') <> '4.008.011' THEN Valor ELSE 0 END), 2) AS dezembro,"
+                    + "ROUND(SUM(CASE WHEN Valor < 0 AND classif LIKE '4.%' AND COALESCE(classif, '') <> '4.008.011' THEN Valor ELSE 0 END), 2) AS total_despesas "
+                    + "FROM viewmovrd WHERE dtVcto BETWEEN ? AND ? AND UPPER(COALESCE(nome_P, '')) <> 'NULO' " + filtroStatus + ";"; 
 
             stmtDespesas = con.prepareStatement(queryDespesas);
             stmtDespesas.setString(1, dataIniFormatada);
@@ -664,8 +668,8 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
             }
 
             // === CÁLCULO ACUMULATIVO ===
-            // A base de cálculo para o Saldo de Caixa/Banco (Limpo) e o Saldo de Empréstimo (Passivo)
-            // foram carregadas no bloco anterior (período contínuo/futuro) através das variáveis de transporte.
+            // A base de CÁLCULO para o Saldo de Caixa/Banco (Limpo) e o Saldo de Empréstimo (Passivo)
+            // foram carregadas no bloco anterior (período conténuo/futuro) através das VARIÁVEIS de transporte.
             int mesFim = Integer.parseInt(dataFimFormatada.substring(5, 7));
             int mesInicio = Integer.parseInt(dataIniFormatada.substring(5, 7));
 
@@ -675,7 +679,7 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
             double[] saldoAcumuladoEmprestimo = new double[12];
             double totalResultadoFinal = 0;
             // Define o passivo inicial de empréstimo (Ex: -600.00)
-            // Este é o valor vindo do período anterior, que será usado UMA VEZ no primeiro mês.
+            // Este é o valor vindo do período anterior, que seré usado UMA VEZ no primeiro mês.
             double saldoBaseEmprestimo = saldoInicialEmprestimo; // ? Usa o Saldo de Empréstimo Transportado
 
             double[] saldosIniciais = new double[12];
@@ -691,13 +695,13 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
                     // CALCULA SALDO CAIXA/BANCO (Limpo)
                     saldosIniciais[i] = (mesAtual == mesInicio) ? saldoInicialCaixaBanco : saldosFinais[i - 1]; // Inicia com R$ 233,40
 
-                    double resultadoMes = totaisReceitas[i] + totaisDespesas[i]; // Fluxo de Caixa Mês
+                    double resultadoMes = totaisReceitas[i] + totaisDespesas[i]; // Fluxo de Caixa mês
                     saldosFinais[i] = saldosIniciais[i] + resultadoMes; // SOMA APENAS COM RESULTADO DE CAIXA/BANCO
 
-                    // ?? CÁLCULO DO SALDO DE EMPRÉSTIMO ACUMULADO
+                    // ?? CÁLCULO DO SALDO DE EMPRéSTIMO ACUMULADO
                     double emprestimoMes = (totaisEmprestimosObtidos[i]) + totaisEmprestimosPagos[i];
 
-                    // CALCULA EMPRÉSTIMO ACUMULADO
+                    // CALCULA EMPRéSTIMO ACUMULADO
                     if (i == 0) {
                         saldoAcumuladoEmprestimo[i] = saldoBaseEmprestimo + emprestimoMes; // Inicia com -R$ 600,00
                     } else {
@@ -741,7 +745,7 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
             Object[] linhaSaldoAnt = new Object[14];
             linhaSaldoAnt[0] = "Saldo Anterior(Cx/Bcos/Poup)S/Empr.";
 
-            double saldoAnteriorTotal = saldoInicialPeriodo; // + saldoInicialEmprestimo; // ? soma limpo + dívida
+            double saldoAnteriorTotal = saldoInicialPeriodo; // + saldoInicialEmprestimo; // ? soma limpo + dévida
 
             for (int i = 0; i < 12; i++) {
                 int mesAtual = i + 1;
@@ -749,7 +753,7 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
                     if (mesAtual == mesInicio) {
                         linhaSaldoAnt[i + 1] = dfCurrency.format(saldoAnteriorTotal);
                     } else {
-                        // Mostra o acumulado até o mês anterior (limpo + dívida)
+                        // Mostra o acumulado até o mês anterior (limpo + dévida)
                         linhaSaldoAnt[i + 1] = dfCurrency.format(saldosFinais[i - 1] + saldoAcumuladoEmprestimo[i - 1]);
 
                     }
@@ -785,7 +789,7 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
             }
             modelo.addRow(new Object[14]); // linha em branco
 
-            // === ADICIONAR RECEITAS, DESPESAS, RESULTADO, EMPRÉSTIMOS ===
+            // === ADICIONAR RECEITAS, DESPESAS, RESULTADO, EMPRéSTIMOS ===
             modelo.addRow(new Object[]{
                 "Receitas",
                 dfCurrency.format(totaisReceitas[0]), dfCurrency.format(totaisReceitas[1]), dfCurrency.format(totaisReceitas[2]),
@@ -820,14 +824,14 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
             });
             modelo.addRow(new Object[14]); // linha em branco
 
-            // === ADICIONAR LINHA DE SALDO INICIAL DE EMPRÉSTIMO ===
+            // === ADICIONAR LINHA DE SALDO INICIAL DE EMPRéSTIMO ===
             Object[] linhaSaldoEmprestimo = new Object[14];
             linhaSaldoEmprestimo[0] = "Saldo Inicial Empréstimo";
 
             for (int i = 0; i < 12; i++) {
                 int mesAtual = i + 1;
                 if (mesAtual == mesInicio) {
-                    // Força aparecer negativo (mesmo que o valor já seja negativo)
+                    // força aparecer negativo (mesmo que o valor já seja negativo)
                     double valorExibir = saldoInicialEmprestimo <= 0 ? saldoInicialEmprestimo : -saldoInicialEmprestimo;
                     linhaSaldoEmprestimo[i + 1] = dfCurrency.format(valorExibir);
                 } else {
@@ -837,7 +841,7 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
             linhaSaldoEmprestimo[13] = dfCurrency.format(saldoInicialEmprestimo <= 0 ? saldoInicialEmprestimo : -saldoInicialEmprestimo);
             modelo.addRow(linhaSaldoEmprestimo);
 
-            // === EMPRÉSTIMOS RECEBIDOS (apresentar como negativo) ===
+            // === EMPRéSTIMOS RECEBIDOS (apresentar como negativo) ===
             modelo.addRow(new Object[]{
                 "Emprést.Obt.C.Prazo-Recebidos",
                 formatarEmprestimoVisual(totaisEmprestimosObtidos[0], true),
@@ -854,7 +858,7 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
                 formatarEmprestimoVisual(totaisEmprestimosObtidos[11], true),
                 formatarEmprestimoVisual(totalEmprestimosObtidos, true)
             });
-            // === EMPRÉSTIMOS PAGOS (apresentar como positivo) ===
+            // === EMPRéSTIMOS PAGOS (apresentar como positivo) ===
             modelo.addRow(new Object[]{
                 "Emprést.Obt.C.Prazo-Pagos",
                 formatarEmprestimoVisual(totaisEmprestimosPagos[0], true), // true = inverte o sinal (de negativo vira positivo)
@@ -889,11 +893,11 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
             });
             modelo.addRow(new Object[14]); // linha em branco
 
-            // === SALDO FINAL DO PERÍODO SEM EMPRÉSTIMO (CAIXA/BANCO) ===
+            // === SALDO FINAL DO período SEM EMPRéSTIMO (CAIXA/BANCO) ===
             Object[] linhaSaldoFinal = new Object[14];
-            // ATENÇÃO: Mudando o nome da linha para refletir a variável 'saldosFinais' (sem empréstimo)
+            // Atenção: Mudando o nome da linha para refletir a variével 'saldosFinais' (sem empréstimo)
             linhaSaldoFinal[0] = "Saldo Final (Cx/Bcos/Poup)S/Empréstimos";
-            double saldoFinalTotalComEmprestimo = 0.0; // Variável para guardar o saldo TOTAL do último mês
+            double saldoFinalTotalComEmprestimo = 0.0; // Variével para guardar o saldo TOTAL do último mês
 
             for (int i = 0; i < 12; i++) {
                 int mesAtual = i + 1;
@@ -902,12 +906,12 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
                     // 1. Linha do Saldo Limpo (Caixa/Banco)
                     linhaSaldoFinal[i + 1] = dfCurrency.format(saldosFinais[i]); // ? Usa o array de Saldo Limpo
 
-                    // 2. Cálculo do Saldo TOTAL (Caixa/Banco Limpo + Empréstimo Acumulado)
+                    // 2. CÁLCULO do Saldo TOTAL (Caixa/Banco Limpo + Empréstimo Acumulado)
                     // O saldo final total de cada mês é a soma dos dois acumulados:
                     //saldoFinalTotalComEmprestimo = saldosFinais[i] + saldoAcumuladoEmprestimo[i];
-                    // 3. TRANSPORTE: O valor FINAL que será transportado é o TOTAL (com empréstimo)
+                    // 3. TRANSPORTE: O valor FINAL que seré transportado é o TOTAL (com empréstimo)
                     // Isso deve ser feito APENAS para o último mês do loop, mas vamos calcular 
-                    // em cada iteração e o último valor prevalecerá.
+                    // em cada iteraééo e o último valor prevaleceré.
                     //pegaSaldoFinal = saldoFinalTotalComEmprestimo;
                     //saldoTransportado = pegaSaldoFinal;
                 } else {
@@ -919,7 +923,7 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
             linhaSaldoFinal[13] = dfCurrency.format(saldosFinais[mesFim - 1]);
             modelo.addRow(linhaSaldoFinal);
 
-            // === SALDO TOTAL DISPONÍVEL (com efeito dos empréstimos) ===
+            // === SALDO TOTAL Disponível (com efeito dos empréstimos) ===
             Object[] linhaSaldoTotal = new Object[14];
             linhaSaldoTotal[0] = "Saldo Total Disponível(C/Empréstimos)";
 
@@ -935,12 +939,12 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
             linhaSaldoTotal[13] = dfCurrency.format(saldosFinais[mesFim - 1] + saldoAcumuladoEmprestimo[mesFim - 1]);
             modelo.addRow(linhaSaldoTotal);
 
-            // TRANSPORTE CORRETO PARA O PRÓXIMO PERÍODO
+            // TRANSPORTE CORRETO PARA O PRÓXIMO período
             double saldoTotalFinal = saldosFinais[mesFim - 1] + saldoAcumuladoEmprestimo[mesFim - 1];
 
             // === TRANSPORTE CORRETO (APENAS O SALDO PRÓPRIO) ===
             saldoTransportado = saldosFinais[mesFim - 1];                    // ? 233,40  (só o que é realmente seu)
-            saldoTransportadoEmprestimo = saldoAcumuladoEmprestimo[mesFim - 1]; // ? ?600,00 (só para mostrar na tela)
+            saldoTransportadoEmprestimo = saldoAcumuladoEmprestimo[mesFim - 1]; // ? ?600,00 (sé para mostrar na tela)
 
             // === CORES NA TABELA ===
             ColorearTabla colorearTabla = new ColorearTabla();
@@ -1016,11 +1020,11 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
         String formatado = dfCurrency.format(valorExibir);
         // Se quiser em vermelho (funciona com JTable + HTML)
         //return "<html><font color=" + (valorExibir < 0 ? "red" : "green") + ">" + formatado + "</font></html>";
-        // Ou sem cor (só negativo):
+        // Ou sem cor (sé negativo):
         return dfCurrency.format(valorExibir);
     }
     
-    // Só para deixar os empréstimos com sinal invertido na tela
+    // Sé para deixar os empréstimos com sinal invertido na tela
     private String formatarEmprestimoVisual(double valor, boolean inverterSinal) {
 
         // === FORMATADOR DE MOEDA ===
@@ -1033,7 +1037,7 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
         DecimalFormat dfCurrency = new DecimalFormat("#,##0.00", symbols);
         DecimalFormat dfNumero = new DecimalFormat("#,##0.00", br);
         double valorExibir = inverterSinal ? -valor : valor;
-        return dfNumero.format(valorExibir);  // ? só retorna " -1.300,00 " ou " 700,00 "
+        return dfNumero.format(valorExibir);  // ? sé retorna " -1.300,00 " ou " 700,00 "
     }
 
 
@@ -1049,16 +1053,16 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
         PrintRequestAttributeSet set = new HashPrintRequestAttributeSet();
         set.add(OrientationRequested.LANDSCAPE);
         
-        //MessageFormat cabecalho = new MessageFormat("Referência Cruzada - " + infDt);
+        //MessageFormat cabecalho = new MessageFormat("Referéncia Cruzada - " + infDt);
         
-        //MessageFormat rodape = new MessageFormat("Página {0,number,integer}");
+        //MessageFormat rodape = new MessageFormat("Pégina {0,number,integer}");
         
-        // Cabeçalho com as datas do período
+        // Cabeéalho com as datas do período
         MessageFormat cabecalho = new MessageFormat(
-                "Referência Cruzada - Período: " + dataInicial + " a " + dataFinal );
+                "Referéncia Cruzada - período: " + dataInicial + " a " + dataFinal );
 
         MessageFormat rodape = new MessageFormat(
-                "Página {0,number,integer}" + " - Impressão: " + infDt );
+                "Pégina {0,number,integer}" + " - Impressão: " + infDt );
         
         try {
             jTablePesquisa.print(JTable.PrintMode.FIT_WIDTH, cabecalho, rodape, false, set, false);
@@ -1079,7 +1083,7 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
 
     private void jButtonGraficoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonGraficoActionPerformed
         try {
-            // Verifica se há dados
+            // Verifica se hé dados
             boolean temDados = false;
             for (int i = 0; i < 12; i++) {
                 if (receitasMensais[i] != 0 || despesasMensais[i] != 0 || saldoFinalMensal[i] != 0) {
@@ -1091,11 +1095,11 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
             if (temDados) {
                 XYLineChart graf = new XYLineChart(receitasMensais, despesasMensais, resultadosMensais);
             } else {
-                JOptionPane.showMessageDialog(this, "Não há dados para exibir no gráfico.");
+                JOptionPane.showMessageDialog(this, "não hé dados para exibir no GRÁFICO.");
             }
         } catch (Exception ex) {
             Logger.getLogger(VConsRefCruz.class.getName()).log(Level.SEVERE, null, ex);
-            JOptionPane.showMessageDialog(this, "Erro ao gerar gráfico: " + ex.getMessage());
+            JOptionPane.showMessageDialog(this, "Erro ao gerar GRÁFICO: " + ex.getMessage());
         }
     }//GEN-LAST:event_jButtonGraficoActionPerformed
 
@@ -1135,8 +1139,10 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
 
     private void jButtonSalvaprevActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSalvaprevActionPerformed
 
-        jRadioButtonPrev.setSelected(true);
-        jButtonPesquisarActionPerformed(null);
+        if (jTablePesquisa.getRowCount() == 0) {
+            JOptionPane.showMessageDialog(this, "Gere a pesquisa primeiro (botão Pesquisar).");
+            return;
+        }
 
         String inflacaoStr = JOptionPane.showInputDialog(this, "Expectativa de Inflação/Reajuste (%) considerada:");
         if (inflacaoStr == null) {
@@ -1146,15 +1152,15 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
         // 1. Primeiro, geramos o PDF como você já faz
         gerarPDFSnapshot(inflacaoStr);
 
-        // 2. Agora, vamos salvar os dados na tb_plano_diretor
+        // 2. Agora, vamos salvar os dados na tb_plano_diretor (a partir do que está na jTable)
         double inflacao = Double.parseDouble(inflacaoStr.replace(",", "."));
-        // Usa o ano da data inicial do filtro (perÃ­odo de vencimentos), não o ano corrente do sistema
+        // Usa o ano da data inicial do filtro (período de vencimentos), não o ano corrente do sistema
         java.text.SimpleDateFormat formatoEntrada = new java.text.SimpleDateFormat("dd/MM/yyyy");
         java.util.Date dataIni;
         try {
             dataIni = formatoEntrada.parse(jFormattedTextFieldDataIni.getText().trim());
         } catch (java.text.ParseException e) {
-            JOptionPane.showMessageDialog(this, "Data inicial invÃ¡lida: " + e.getMessage());
+            JOptionPane.showMessageDialog(this, "Data inicial inválida: " + e.getMessage());
             return;
         }
         java.util.Calendar cal = java.util.Calendar.getInstance();
@@ -1165,78 +1171,81 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
         PreparedStatement pst = null;
 
         try {
+            conn = Conexao.faz_conexao();
+            String sql = "INSERT INTO tb_plano_diretor (ano_referencia, mes, conta, valor_planejado, inflacao_premissa) VALUES (?, ?, ?, ?, ?)";
+            pst = conn.prepareStatement(sql);
 
-            try {
-                conn = Conexao.faz_conexao();
-                String sql = "INSERT INTO tb_plano_diretor (ano_referencia, mes, conta, valor_planejado, inflacao_premissa) VALUES (?, ?, ?, ?, ?)";
-                pst = conn.prepareStatement(sql);
+            for (int i = 0; i < jTablePesquisa.getRowCount(); i++) {
+                // Captura o nome da conta com segurança
+                Object objConta = jTablePesquisa.getValueAt(i, 0);
+                if (objConta == null) {
+                    continue; // Pula se a linha estiver totalmente vazia
+                }
+                String nomeConta = objConta.toString();
 
-                for (int i = 0; i < jTablePesquisa.getRowCount(); i++) {
-                    // Captura o nome da conta com segurança
-                    Object objConta = jTablePesquisa.getValueAt(i, 0);
-                    if (objConta == null) {
-                        continue; // Pula se a linha estiver totalmente vazia
-                    }
-                    String nomeConta = objConta.toString();
-
-                    // FILTRO DE SEGURANÇA: Só deixa passar o que não for Saldo/Resultado/Totais
-                    if (nomeConta.startsWith("Saldo")
+                // FILTRO DE SEGURANÇA:só deixa passar o que não for Saldo/Resultado/Totais
+                if (nomeConta.startsWith("Saldo")
                         || nomeConta.startsWith("Resultado")
                         || nomeConta.startsWith("Receitas")
                         || nomeConta.startsWith("Despesas")) {
-                        continue; // Pula para a próxima linha da tabela sem salvar essa
-                    }
+                    continue; // Pula para a próxima linha da tabela sem salvar essa
+                }
 
-                    for (int mes = 1; mes <= 12; mes++) {
-                        Object valorObj = jTablePesquisa.getValueAt(i, mes);
+                for (int mes = 1; mes <= 12; mes++) {
+                    Object valorObj = jTablePesquisa.getValueAt(i, mes);
 
-                        // Verifica se a célula não está nula antes de processar
-                        if (valorObj != null && !valorObj.toString().trim().isEmpty()) {
-                            String valorStr = valorObj.toString();
+                    // Verifica se a célula não está nula antes de processar
+                    if (valorObj != null && !valorObj.toString().trim().isEmpty()) {
+                        String valorStr = valorObj.toString();
 
-                            // Limpeza para evitar o erro de "multiple points"
+                        // Limpeza robusta (aceita "-150,83", "R$ 1.234,56", etc.)
+                        valorStr = valorStr.replace("R$", "").replace("\u00A0", "").replace(" ", "").trim();
+                        boolean hasComma = valorStr.indexOf(',') >= 0;
+                        boolean hasDot = valorStr.indexOf('.') >= 0;
+                        if (hasComma && hasDot) {
                             valorStr = valorStr.replace(".", "").replace(",", ".");
-
-                            try {
-                                double valor = Double.parseDouble(valorStr);
-
-                                if (valor != 0) {
-                                    pst.setInt(1, anoAtual);
-                                    pst.setInt(2, mes);
-                                    pst.setString(3, nomeConta);
-                                    pst.setDouble(4, valor);
-                                    pst.setDouble(5, inflacao);
-                                    pst.addBatch();
-                                }
-                            } catch (NumberFormatException nfe) {
-                                // Ignora valores que não sejam números (ex: strings acidentais)
-                                continue;
+                        } else if (hasComma) {
+                            valorStr = valorStr.replace(",", ".");
+                        } else if (hasDot) {
+                            int first = valorStr.indexOf('.');
+                            int last = valorStr.lastIndexOf('.');
+                            if (first != last) {
+                                valorStr = valorStr.replace(".", "");
                             }
+                        }
+                        valorStr = valorStr.replaceAll("[^0-9.\\-]", "");
+
+                        try {
+                            double valor = Double.parseDouble(valorStr);
+
+                            if (valor != 0) {
+                                pst.setInt(1, anoAtual);
+                                pst.setInt(2, mes);
+                                pst.setString(3, nomeConta);
+                                pst.setDouble(4, valor);
+                                pst.setDouble(5, inflacao);
+                                pst.addBatch();
+                            }
+                        } catch (NumberFormatException nfe) {
+                            // Ignora valores que não sejam números (ex: strings acidentais)
+                            continue;
                         }
                     }
                 }
-
-                pst.executeBatch();
-                JOptionPane.showMessageDialog(null, "Snapshot salvo com sucesso para análise da Lia!");
-
-            } catch (Exception e) {
-                e.printStackTrace(); // Mostra o erro detalhado no console do NetBeans
-                JOptionPane.showMessageDialog(null, "Erro ao salvar no banco: " + e.getMessage());
             }
 
-            pst.executeBatch(); // Executa tudo de uma vez
-            JOptionPane.showMessageDialog(null, "Snapshot salvo com sucesso no banco de dados para análise da Lia!");
+            pst.executeBatch();
+            JOptionPane.showMessageDialog(null, "Snapshot salvo no banco (tb_plano_diretor) para o ano " + anoAtual + "!");
 
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, "Erro ao salvar snapshot no banco: " + e.getMessage());
         } finally {
-            // Fechar conexões (ajuste conforme seus métodos de fechar)
             try {
-                if (conn != null) {
-                    conn.close();
-                }
                 if (pst != null) {
                     pst.close();
+                }
+                if (conn != null) {
+                    conn.close();
                 }
             } catch (Exception e) {
             }
@@ -1366,7 +1375,7 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
             DecimalFormatSymbols otherSymbols = new DecimalFormatSymbols(Locale.getDefault());
             otherSymbols.setDecimalSeparator('.');
 
-            // Suponha que os meses sejam representados por números inteiros de 1 a 12
+            // Suponha que os meses sejam representados por némeros inteiros de 1 a 12
             for (int i = 0; i < 12; i++) {
                 int mes = i + 1; // Adicionando 1 para representar os meses de 1 a 12
                 // Adicionar o ponto (mês, valor formatado da receita) à série
@@ -1408,7 +1417,7 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
             // Ajusta o renderer para o plot
             plot.setRenderer(renderer);
 
-            // Ajusta o formato dos números no eixo vertical (valores)
+            // Ajusta o formato dos némeros no eixo vertical (valores)
             NumberAxis rangeAxis = (NumberAxis) plot.getRangeAxis();
             rangeAxis.setNumberFormatOverride(new DecimalFormat("#,##0.00"));
         }
@@ -1436,7 +1445,7 @@ public class VConsRefCruz extends javax.swing.JInternalFrame {
                     this.setHorizontalAlignment(RIGHT);
                 }
             } else {
-                // Se o valor for uma string vazia, mantenha a cor padrão e a formatação
+                // Se o valor for uma string vazia, mantenha a cor Padrão e a formatação
                 this.setForeground(table.getForeground());
                 this.setHorizontalAlignment(RIGHT);
             }

@@ -1550,10 +1550,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
     }//GEN-LAST:event_jButtonAnualActionPerformed
     private void jButtonSalvaprevActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSalvaprevActionPerformed
 
-        jRadioButtonPrev.setSelected(true);
-        jButtonPesquisarActionPerformed(null);
-
-        String inflacaoStr = JOptionPane.showInputDialog(this, "Expectativa de Inflação/Reajuste (%) considerada:");
+        String inflacaoStr = JOptionPane.showInputDialog(this, "Expectativa de Infla\u00e7\u00e3o/Reajuste (%) considerada:");
         if (inflacaoStr == null) {
             return;
         }
@@ -1569,7 +1566,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
         try {
             dataIni = formatoEntrada.parse(jFormattedTextFieldDataIni.getText().trim());
         } catch (java.text.ParseException e) {
-            JOptionPane.showMessageDialog(this, "Data inicial invÃ¡lida: " + e.getMessage());
+            JOptionPane.showMessageDialog(this, "Data inicial inválida: " + e.getMessage());
             return;
         }
         java.util.Calendar cal = java.util.Calendar.getInstance();
@@ -1580,15 +1577,12 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
         PreparedStatement pst = null;
 
         try {
-            // Use a sua classe de conexão (ex: ModuloConexao.conector())
+            // Use a sua classe de conexï¿½o (ex: ModuloConexao.conector())
             conexao.abrirConexao();
 
-            //conn = conexao.getConexao();
-            //conn = net.proj.dal.ModuloConexao.conector();
-            try {
-                conn = conexao.getConexao();
-                String sql = "INSERT INTO tb_plano_diretor (ano_referencia, mes, conta, valor_planejado, inflacao_premissa) VALUES (?, ?, ?, ?, ?)";
-                pst = conn.prepareStatement(sql);
+            conn = conexao.getConexao();
+            String sql = "INSERT INTO tb_plano_diretor (ano_referencia, mes, conta, valor_planejado, inflacao_premissa) VALUES (?, ?, ?, ?, ?)";
+            pst = conn.prepareStatement(sql);
 
                 for (int i = 0; i < jTablePesquisa.getRowCount(); i++) {
                     // Captura o nome da conta com segurança
@@ -1636,15 +1630,7 @@ public class Tela_Consulta_RC extends javax.swing.JFrame {
                 }
 
                 pst.executeBatch();
-                JOptionPane.showMessageDialog(null, "Snapshot salvo com sucesso para análise da Lia!");
-
-            } catch (Exception e) {
-                e.printStackTrace(); // Mostra o erro detalhado no console do NetBeans
-                JOptionPane.showMessageDialog(null, "Erro ao salvar no banco: " + e.getMessage());
-            }
-
-            pst.executeBatch(); // Executa tudo de uma vez
-            JOptionPane.showMessageDialog(null, "Snapshot salvo com sucesso no banco de dados para análise da Lia!");
+                JOptionPane.showMessageDialog(null, "Snapshot salvo com sucesso no banco de dados para an\u00e1lise da Lia!");
 
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, "Erro ao salvar snapshot no banco: " + e.getMessage());

@@ -1,7 +1,7 @@
 package model;
 
 /**
- * Representa um recurso financeiro (conta bancàƒàƒÃ‚Â‚à‚Ã‚Â¡ria, caixa, cartàƒàƒÃ‚Â‚à‚Ã‚Â£o, etc.)
+ * Representa um recurso financeiro (conta bancária, caixa, cartão, etc.)
  * Mapeia a tabela tbrecursos do MySQL.
  *
  * @author Carlos (Hermes)

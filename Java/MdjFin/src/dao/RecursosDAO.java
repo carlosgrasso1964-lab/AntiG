@@ -11,8 +11,8 @@ import model.Recursos;
 import model.Placon;
 
 /**
- * DAO para recursos (contas bancàƒàƒÃ‚Â‚à‚Ã‚Â¡rias/caixas) no jFIP.
- * Usa o padràƒàƒÃ‚Â‚à‚Ã‚Â£o de conexàƒàƒÃ‚Â‚à‚Ã‚Â£o estàƒàƒÃ‚Â‚à‚Ã‚Â¡tico do jFIP (Conexao.faz_conexao()).
+ * DAO para recursos (contas bancárias/caixas) no jFIP.
+ * Usa o padrão de conexão estático do jFIP (Conexao.faz_conexao()).
  *
  * @author Carlos (Hermes)
  */

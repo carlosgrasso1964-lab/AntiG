@@ -2943,7 +2943,7 @@ public class Tela_Mov extends javax.swing.JFrame {
 
         }
 
-        // Validaééo: data de apresentação deve estar preenchida
+        // VALIDAÇÃO: data de apresentação deve estar preenchida
         String dataApresentacao = tfApresentacao.getText().trim();
 
         if (dataApresentacao.isEmpty() || dataApresentacao.equals("  /  /    ")) {

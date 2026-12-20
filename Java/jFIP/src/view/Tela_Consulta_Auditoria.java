@@ -86,9 +86,10 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
 
             },
             new String [] {
-                "Conta", "Previsto", "Realizado", "Diferança", "%"
+                "Conta", "Previsto", "Realizado", "Diferença", "%"
             }
         ));
+        jTablePesquisa.setToolTipText("");
         jTablePesquisa.setSelectionBackground(new java.awt.Color(255, 255, 204));
         jTablePesquisa.setSelectionForeground(new java.awt.Color(51, 51, 51));
         jScrollPane1.setViewportView(jTablePesquisa);
@@ -107,6 +108,7 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
 
         buttonGroupRegime.add(jRadioButtonApresent);
         jRadioButtonApresent.setText("Apresentação");
+        jRadioButtonApresent.setToolTipText("");
 
         javax.swing.GroupLayout jPanelRegimeLayout = new javax.swing.GroupLayout(jPanelRegime);
         jPanelRegime.setLayout(jPanelRegimeLayout);
@@ -360,7 +362,7 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
         String campoData = jRadioButtonVcto.isSelected() ? "dtVcto" : "dtApr";
 
         // O filtro de data é aplicado individualmente para não haver "perda" de somas.
-        // O segredo está em tirar o "p.mes = m.mes" do JOIN
+        // O segredo esté em tirar o "p.mes = m.mes" do JOIN
         String sql = "SELECT "
                 + "    p.conta AS 'Grupo de Conta', "
                 + "    ROUND(SUM(p.valor_planejado), 2) AS 'Previsto', "
@@ -376,9 +378,9 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
                 + "      AND " + campoData + " BETWEEN ? AND ? "
                 + "    GROUP BY nome_C"
                 //                + ") m ON p.conta = m.nome_C "
-                //                + "WHERE p.ano_referencia = 2026 "
+                //                + "WHERE p.ano_referencia = YEAR(?) "
                 + ") m ON p.conta = m.nome_C COLLATE utf8mb4_general_ci " // Forçamos uma intercalação comum
-                + "WHERE p.ano_referencia = 2026 "
+                + "WHERE p.ano_referencia = YEAR(?) "
                 + "  AND p.mes BETWEEN MONTH(?) AND MONTH(?) " // Mudança aqui: MONTH(?) em vez de strftime
                 + "  AND p.conta NOT LIKE 'Receitas%' "
                 + "  AND p.conta NOT LIKE 'Despesas%' "
@@ -401,10 +403,11 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
             }
 
             // Agora são 4 parâmetros na ordem do SQL acima
-            pst.setString(1, dataIni); // Para o m.dtVcto BETWEEN
-            pst.setString(2, dataFim); // Para o m.dtVcto BETWEEN
-            pst.setString(3, dataIni); // Para o p.mes BETWEEN
-            pst.setString(4, dataFim); // Para o p.mes BETWEEN
+            pst.setString(1, dataIni); // Para o realizado BETWEEN
+            pst.setString(2, dataFim); // Para o realizado BETWEEN
+            pst.setString(3, dataIni); // ano_referencia (YEAR)
+            pst.setString(4, dataIni); // mes inicial
+            pst.setString(5, dataFim); // mes final
 
             java.sql.ResultSet rs = pst.executeQuery();
             jTablePesquisa.setModel(net.proteanit.sql.DbUtils.resultSetToTableModel(rs));
@@ -427,7 +430,7 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
             String[] partes = dataBr.split("/");
             return partes[2] + "-" + partes[1] + "-" + partes[0];
         } catch (Exception e) {
-            return "1900-01-01"; // Retornar uma data padrão evita erros de sintaxe
+            return "1900-01-01"; // Retornar uma data Padrão evita erros de sintaxe
         }
     }//GEN-LAST:event_jButtonAnalisarActionPerformed
 
@@ -460,12 +463,12 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
 
         set.add(OrientationRequested.LANDSCAPE);
 
-        // Cabeçalho com as datas do período
+        // Cabeéalho com as datas do período
         MessageFormat cabecalho = new MessageFormat(
-                "Auditoria - Período: " + dataInicial + " a " + dataFinal);
+                "Auditoria - período: " + dataInicial + " a " + dataFinal);
 
         MessageFormat rodape = new MessageFormat(
-                "Página {0,number,integer}" + " - Impressão: " + infDt);
+                "Pégina {0,number,integer}" + " - Impressão: " + infDt);
 
         try {
 
@@ -536,15 +539,15 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
         double inflacaoPeriodo = (inflacaoAnual / 12) * qtdMeses;
         // ---------------------------------------
 
-        // 1. Contextualização para a IA
+        // 1. Contextualizaééo para a IA
         relatorioParaLia.append("Lia, atue como minha analista financeira pessoal. ")
                 .append("Analise meus desvios financeiros no período de ")
                 .append(dataInicial).append(" a ").append(dataFinal).append(". ")
                 .append("Atenção: valores negativos são despesas. Se o desvio for negativo e o valor realizado for maior que o previsto, isso é um aumento de gasto. ")
-                .append("Minha premissa de inflação ANUAL é de ").append(String.format("%.2f", inflacaoAnual)).append("%, ")
-                .append("o que equivale a uma inflação de ").append(String.format("%.2f", inflacaoPeriodo))
+                .append("Minha premissa de INFLAÇÃO ANUAL é de ").append(String.format("%.2f", inflacaoAnual)).append("%, ")
+                .append("o que equivale a uma INFLAÇÃO de ").append(String.format("%.2f", inflacaoPeriodo))
                 .append("% para este período de ").append(qtdMeses).append(" mês(es).\n\n")
-                .append("Lia, quando o desvio da Aposentadoria for negativo, chame isso de 'Achatamento' e analise o impacto disso no meu consumo de itens básicos como Energia e Gás.\n\n")
+                .append("Lia, quando o desvio da Aposentadoria for negativo, chame isso de 'Achatamento' e analise o impacto disso no meu consumo de itens bésicos como Energia e Gés.\n\n")
                 .append("Dados da Auditoria:\n");
 
         // 2. Captura os dados da jTablePesquisa
@@ -561,12 +564,12 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
         }
 
         // 3. Pergunta final focada no seu objetivo (Achatamento)
-        relatorioParaLia.append("\nCom base na inflação de ").append(String.format("%.2f", inflacaoPeriodo))
-                .append("%, identifique onde meu poder de compra está sendo mais 'achatado'.");
+        relatorioParaLia.append("\nCom base na INFLAÇÃO de ").append(String.format("%.2f", inflacaoPeriodo))
+                .append("%, identifique onde meu poder de compra esté sendo mais 'achatado'.");
         setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
 
         // 4. Chamada da Interface da Lia
-        // Aqui você chama o método que envia o texto para o seu modelo (Gemma 2)
+        // Aqui vocé chama o método que envia o texto para o seu modelo (Gemma 2)
         enviarParaLia(relatorioParaLia.toString());
 
     }//GEN-LAST:event_jButtonLiaActionPerformed
@@ -588,7 +591,7 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
     private void enviarParaLia(String prompt) {
         new Thread(() -> {
             try {
-                // Rota de geração simples, sem histórico (mais leve)
+                // Rota de geraééo simples, sem histérico (mais leve)
                 @SuppressWarnings("deprecation")
                 java.net.URL url = new java.net.URL("http://127.0.0.1:11434/api/generate");
                 java.net.HttpURLConnection conn = (java.net.HttpURLConnection) url.openConnection();
@@ -596,7 +599,7 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
                 conn.setRequestProperty("Content-Type", "application/json");
                 conn.setDoOutput(true);
 
-                // Timeout de conexão curto, mas SEM timeout de leitura (infinito)
+                // Timeout de CONEXÃO curto, mas SEM timeout de leitura (infinito)
                 conn.setConnectTimeout(10000);
                 conn.setReadTimeout(0);
 
@@ -614,16 +617,16 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
                 java.util.Scanner s = new java.util.Scanner(conn.getInputStream(), "UTF-8").useDelimiter("\\A");
                 String response = s.hasNext() ? s.next() : "";
 
-                // Extração simplificada da resposta
+                // Extraééo simplificada da resposta
                 String finalAnswer = response.split("\"response\":\"")[1].split("\",\"done\"")[0];
                 finalAnswer = finalAnswer.replace("\\n", "\n").replace("\\\"", "\"");
 
                 final String resultado = finalAnswer;
                 javax.swing.SwingUtilities.invokeLater(() -> {
-                    // Se estiver dentro de uma classe anônima, use NomeDaSuaTela.this.setCursor(...)
+                    // Se estiver dentro de uma classe anénima, use NomeDaSuaTela.this.setCursor(...)
                     setCursor(java.awt.Cursor.getDefaultCursor());
-                    // Salva automaticamente para não perder a análise
-                    // 2. Salva sozinho na pasta do executável
+                    // Salva automaticamente para não perder a anélise
+                    // 2. Salva sozinho na pasta do executével
                     salvarParecerAutomatico(resultado);
 
                     javax.swing.JTextArea textArea = new javax.swing.JTextArea(20, 50);
@@ -636,7 +639,7 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
             } catch (Exception e) {
                 e.printStackTrace();
                 javax.swing.SwingUtilities.invokeLater(() -> {
-                    JOptionPane.showMessageDialog(null, "Lia está exausta (Erro): " + e.getMessage());
+                    JOptionPane.showMessageDialog(null, "Lia esté exausta, conferir se o modelo está carregado (Erro): " + e.getMessage());
                 });
             }
         }).start();
@@ -644,16 +647,16 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
     }
 
     private double buscarInflacaoPremissa() {
-        double inflacao = 5.0; // Valor padrão caso falhe
+        double inflacao = 5.0; // Valor Padrão caso falhe
         String sql = "SELECT inflacao_premissa FROM tb_plano_diretor LIMIT 1";
         //Connection conexao = Conexao.faz_conexao();
-        try (java.sql.Connection con = Conexao.faz_conexao(); // Use sua classe de conexão
+        try (java.sql.Connection con = Conexao.faz_conexao(); // Use sua classe de CONEXÃO
                  java.sql.PreparedStatement pst = con.prepareStatement(sql); java.sql.ResultSet rs = pst.executeQuery()) {
             if (rs.next()) {
                 inflacao = rs.getDouble("inflacao_premissa");
             }
         } catch (Exception e) {
-            System.err.println("Erro ao buscar inflação: " + e.getMessage());
+            System.err.println("Erro ao buscar INFLAÇÃO: " + e.getMessage());
         }
         return inflacao;
     }
@@ -671,13 +674,13 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
 
             java.io.File arquivo = new java.io.File(nomeArquivo);
             try (java.io.PrintWriter out = new java.io.PrintWriter(new java.io.FileWriter(arquivo))) {
-                out.println("AUDITORIA LIA - JFINNSLT");
+                out.println("AUDITORIA LIA - JFIP");
                 out.println("DATA: " + new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(new java.util.Date()));
                 out.println("------------------------------------------\n");
                 out.println(texto);
                 out.flush();
             }
-            // Log apenas no console do NetBeans para você saber que funcionou
+            // Log apenas no console do NetBeans para vocé saber que funcionou
             System.out.println("Parecer arquivado em: " + arquivo.getAbsolutePath());
 
         } catch (java.io.IOException e) {

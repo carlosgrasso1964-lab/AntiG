@@ -4,35 +4,35 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 /**
- * Registro histàƒàƒÃ‚Â‚à‚Ã‚Â³rico de uma decisàƒàƒÃ‚Â‚à‚Ã‚Â£o de pagamento efetivada.
- * Usado para aprender preferàƒàƒÃ‚Â‚à‚Ã‚Âªncias do usuàƒàƒÃ‚Â‚à‚Ã‚Â¡rio e melhorar sugestàƒàƒÃ‚Â‚à‚Ã‚Âµes futuras.
- * FrequàƒàƒÃ‚Â‚à‚Ã‚Âªncia simples: conta quantas vezes cada combinaàƒàƒÃ‚Â‚à‚Ã‚Â§àƒàƒÃ‚Â‚à‚Ã‚Â£o (fornecedor + conta + modo) foi usada.
+ * Registro histórico de uma decisão de pagamento efetivada.
+ * Usado para aprender preferências do usuário e melhorar sugestões futuras.
+ * Frequência simples: conta quantas vezes cada combinação (fornecedor + conta + modo) foi usada.
  *
  * @author Carlos (Hermes)
  */
 public class HistoricoDecisaoPagamento {
     private int id;
     private int idMovimento;           // FK para tbmovimento
-    private String documento;          // documento do tàƒàƒÃ‚Â‚à‚Ã‚Â­tulo
-    private String cliforCodigo;       // càƒàƒÃ‚Â‚à‚Ã‚Â³digo do fornecedor/cliente
+    private String documento;          // documento do título
+    private String cliforCodigo;       // código do fornecedor/cliente
     private String cliforNome;         // nome do fornecedor/cliente
     private double valorPago;
     private LocalDate dtVencimento;
     private LocalDate dtPagamento;
 
-    // DecisàƒàƒÃ‚Â‚à‚Ã‚Â£o efetivada
+    // decisão efetivada
     private String contaPagadoraId;    // conta que pagou
     private String contaPagadoraNome;
     private ModoPagamento modoEfetivo; // modo usado
-    private String contaComplementoId; // se houve transferàƒàƒÃ‚Â‚à‚Ã‚Âªncia
+    private String contaComplementoId; // se houve transferência
     private String contaComplementoNome;
     private double valorComplemento;
     private ModoPagamento modoComplemento;
 
-    // Contexto da decisàƒàƒÃ‚Â‚à‚Ã‚Â£o
+    // Contexto da decisão
     private EstrategiaExecucao estrategiaUsada;
     private boolean foiSugestaoAutomatica; // true se veio do motor, false se manual
-    private boolean usuarioAlterouSugestao; // true se usuàƒàƒÃ‚Â‚à‚Ã‚Â¡rio mudou a sugestàƒàƒÃ‚Â‚à‚Ã‚Â£o original
+    private boolean usuarioAlterouSugestao; // true se usuário mudou a sugestão original
 
     // Metadados
     private LocalDateTime dataRegistro;
@@ -227,14 +227,14 @@ public class HistoricoDecisaoPagamento {
     }
 
     /**
-     * Chave composta para agrupamento de preferàƒàƒÃ‚Â‚à‚Ã‚Âªncias: fornecedor + conta pagadora + modo
+     * Chave composta para agrupamento de preferências: fornecedor + conta pagadora + modo
      */
     public String getChavePreferencia() {
         return cliforCodigo + "|" + contaPagadoraId + "|" + (modoEfetivo != null ? modoEfetivo.getCodigo() : "");
     }
 
     /**
-     * Chave para preferàƒàƒÃ‚Â‚à‚Ã‚Âªncia de complemento: conta origem + conta destino + modo
+     * Chave para preferência de complemento: conta origem + conta destino + modo
      */
     public String getChaveComplemento() {
         if (contaComplementoId == null || contaComplementoId.isEmpty()) {
@@ -245,7 +245,7 @@ public class HistoricoDecisaoPagamento {
 
     @Override
     public String toString() {
-        return String.format("Hist[%s] %s àƒàƒÃ‚Â‚à‚Ã‚Â  %s via %s (R$ %,.2f) [%s]",
+        return String.format("Hist[%s] %s à %s via %s (R$ %,.2f) [%s]",
                 dataRegistro.toLocalDate(),
                 cliforNome,
                 contaPagadoraNome,

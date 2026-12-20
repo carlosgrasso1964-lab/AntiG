@@ -94,7 +94,7 @@ public class Tela_PainelDiario extends JFrame {
         titulo.setFont(new Font("Arial", Font.BOLD, 20));
         painelTitulo.add(titulo, BorderLayout.WEST);
 
-        // BotÃ£o para recarregar histórico
+        // botão para recarregar histórico
         JButton btnRecarregarHistorico = new JButton("Recarregar histórico");
         btnRecarregarHistorico.setToolTipText("Força recarregamento do histórico de decisões para aprendizado");
         btnRecarregarHistorico.addActionListener(e -> {

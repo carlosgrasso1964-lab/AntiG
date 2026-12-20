@@ -3,31 +3,31 @@ package model;
 import java.util.List;
 
 /**
- * Representa o saldo consolidado de uma conta (recurso) para uso no Painel DiàƒàƒÃ‚Â‚à‚Ã‚Â¡rio.
+ * Representa o saldo consolidado de uma conta (recurso) para uso no Painel Diário.
  * Inclui saldo atual, limites, compromissos futuros e saldo livre projetado.
  *
  * @author Carlos (Hermes)
  */
 public class ContaSaldo {
-    private String codigo;           // càƒàƒÃ‚Â‚à‚Ã‚Â³digo do recurso (ex: "1.001.001")
+    private String codigo;           // código do recurso (ex: "1.001.001")
     private String nomeBanco;        // nome do banco (ex: "Bradesco")
-    private String agencia;          // agàƒàƒÃ‚Â‚à‚Ã‚Âªncia
-    private String fluxo;            // fluxo: "E" entrada, "S" saàƒàƒÃ‚Â‚à‚Ã‚Â­da, "A" ambos
-    private double limite;           // limite de cràƒàƒÃ‚Â‚à‚Ã‚Â©dito (se houver)
+    private String agencia;          // agência
+    private String fluxo;            // fluxo: "E" entrada, "S" saída, "A" ambos
+    private double limite;           // limite de crédito (se houver)
     private String grupoPrincipal;   // cod_Geral do gpprincipal
     private String nomeGrupo;        // nome_C do gpprincipal (ex: "Bancos", "Caixas")
 
     // Saldos calculados
     private double saldoAtual;           // saldo real atual (vsaldos)
-    private double saldoProjetadoHoje;   // saldo + movimentos de hoje jàƒàƒÃ‚Â‚à‚Ã‚Â¡ considerados
+    private double saldoProjetadoHoje;   // saldo + movimentos de hoje já considerados
     private double saldoLivreProjetado;  // saldo projetado - compromissos futuros (7 dias)
-    private double totalCompromissos7dias; // soma de tàƒàƒÃ‚Â‚à‚Ã‚Â­tulos a vencer nos pràƒàƒÃ‚Â‚à‚Ã‚Â³ximos 7 dias
-    private double totalRecebimentos7dias; // soma de tàƒàƒÃ‚Â‚à‚Ã‚Â­tulos a receber nos pràƒàƒÃ‚Â‚à‚Ã‚Â³ximos 7 dias
+    private double totalCompromissos7dias; // soma de títulos a vencer nos próximos 7 dias
+    private double totalRecebimentos7dias; // soma de títulos a receber nos próximos 7 dias
 
-    // Lista de movimentos que compàƒàƒÃ‚Â‚à‚Ã‚Âµem o saldo (para drill-down)
+    // Lista de movimentos que compõem o saldo (para drill-down)
     private List<SugestaoLiquidacao> sugestoesRelacionadas;
 
-    // Metadados de preferàƒàƒÃ‚Â‚à‚Ã‚Âªncia aprendida
+    // Metadados de preferência aprendida
     private int vezesEscolhidaComoPagadora = 0;
     private int vezesEscolhidaComoComplemento = 0;
     private ModoPagamento modoMaisUsado = ModoPagamento.PIX;
@@ -185,32 +185,32 @@ public class ContaSaldo {
     }
 
     /**
-     * Verifica se a conta pode cobrir um valor com SALDO REAL (nàƒàƒÃ‚Â‚à‚Ã‚Â£o considera limite de cràƒàƒÃ‚Â‚à‚Ã‚Â©dito).
+     * Verifica se a conta pode cobrir um valor com SALDO REAL (não considera limite de crédito).
      * Para considerar limite, use getDisponivelParaPagamento().
      */
     public boolean podeCobrir(double valor) {
             // valor pode ser negativo (pagamento) -> usar valor absoluto
-            return saldoLivreProjetado >= Math.abs(valor) - 0.01; // toleràƒàƒÃ‚Â‚à‚Ã‚Â¢ncia de centavo
+            return saldoLivreProjetado >= Math.abs(valor) - 0.01; // tolerância de centavo
         }
 
     /**
-     * Retorna o valor disponàƒàƒÃ‚Â‚à‚Ã‚Â­vel para pagamento (saldo livre projetado).
-     * fluxo = 'S' significa participa do fluxo de caixa; 'N' = nàƒàƒÃ‚Â‚à‚Ã‚Â£o participa.
-     * NàƒàƒÃ‚Â‚à‚Ã‚Â£o inclui limite de cràƒàƒÃ‚Â‚à‚Ã‚Â©dito (usa apenas saldo real).
+     * Retorna o valor disponível para pagamento (saldo livre projetado).
+     * fluxo = 'S' significa participa do fluxo de caixa; 'N' = não participa.
+     * não inclui limite de crédito (usa apenas saldo real).
      */
     public double getDisponivelParaPagamento() {
         return Math.max(0, saldoLivreProjetado);
     }
 
     /**
-     * Nome de exibiàƒàƒÃ‚Â‚à‚Ã‚Â§àƒàƒÃ‚Â‚à‚Ã‚Â£o para UI: "Banco - AgàƒàƒÃ‚Â‚à‚Ã‚Âªncia (CàƒàƒÃ‚Â‚à‚Ã‚Â³digo)"
+     * Nome de exibição para UI: "Banco - agência (código)"
      */
     public String getNomeExibicao() {
         return String.format("%s - Ag %s (%s)", nomeBanco, agencia, codigo);
     }
 
     /**
-     * Nome curto: "Banco (CàƒàƒÃ‚Â‚à‚Ã‚Â³digo)"
+     * Nome curto: "Banco (código)"
      */
     public String getNomeCurto() {
         return String.format("%s (%s)", nomeBanco, codigo);

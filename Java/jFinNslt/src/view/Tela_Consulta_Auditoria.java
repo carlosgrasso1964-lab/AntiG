@@ -363,7 +363,7 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
         // O segredo está em tirar o "p.mes = m.mes" do JOIN
         String sql = "SELECT "
                 + "    p.conta AS 'Grupo de Conta', "
-                + "    ROUND(SUM(p.valor_planejado), 2) AS 'Previsto', " // Aqui ele vai somar são os meses filtrados no WHERE
+                + "    ROUND(SUM(p.valor_planejado), 2) AS 'Previsto', " // Aqui ele vai somar sï¿½o os meses filtrados no WHERE
                 + "    ROUND(COALESCE(m.TotalRealizado, 0), 2) AS 'Realizado', "
                 + "    ROUND((COALESCE(m.TotalRealizado, 0) - SUM(p.valor_planejado)), 2) AS 'Desvio Abs.', "
                 + "    CASE WHEN SUM(p.valor_planejado) = 0 THEN 0 "
@@ -373,11 +373,11 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
                 + "    SELECT nome_C, SUM(Valor) as TotalRealizado "
                 + "    FROM viewmovrd "
                 + "    WHERE Prev = 'V' "
-                + "      AND " + campoData + " BETWEEN ? AND ? " // Parâmetros 1 e 2
+                + "      AND " + campoData + " BETWEEN ? AND ? " // Parï¿½metros 1 e 2
                 + "    GROUP BY nome_C"
                 + ") m ON REPLACE(REPLACE(p.conta, ' ', ''), '.', '') = REPLACE(REPLACE(m.nome_C, ' ', ''), '.', '') "
-                + "WHERE p.ano_referencia = 2026 "
-                + "  AND p.mes BETWEEN CAST(strftime('%m', ?) AS INTEGER) AND CAST(strftime('%m', ?) AS INTEGER) " // Parâmetros 3 e 4
+                + "WHERE p.ano_referencia = ? "
+                + "  AND p.mes BETWEEN CAST(strftime('%m', ?) AS INTEGER) AND CAST(strftime('%m', ?) AS INTEGER) " // Parï¿½metros 3 e 4
                 + "  AND p.conta NOT LIKE 'Receitas%' "
                 + "  AND p.conta NOT LIKE 'Despesas%' "
                 + "  AND p.conta NOT LIKE 'Saldo%' "
@@ -390,12 +390,16 @@ public class Tela_Consulta_Auditoria extends javax.swing.JFrame {
 
             String dataIni = formatarDataParaBanco(jFormattedTextFieldDataIni.getText());
             String dataFim = formatarDataParaBanco(jFormattedTextFieldDataFim.getText());
+            
+            // Extrai o ano do campo inicial para filtrar o plano diretor
+            String anoRef = dataIni.substring(0, 4);
 
-            // Agora são 4 parâmetros na ordem do SQL acima
-            pst.setString(1, dataIni); // Para o m.dtVcto BETWEEN
-            pst.setString(2, dataFim); // Para o m.dtVcto BETWEEN
-            pst.setString(3, dataIni); // Para o p.mes BETWEEN
-            pst.setString(4, dataFim); // Para o p.mes BETWEEN
+            // Parï¿½metros na ordem do SQL:
+            pst.setString(1, dataIni); // m.dtVcto BETWEEN ?
+            pst.setString(2, dataFim); // m.dtVcto BETWEEN ?
+            pst.setString(3, anoRef);  // p.ano_referencia = ?
+            pst.setString(4, dataIni); // p.mes BETWEEN ?
+            pst.setString(5, dataFim); // p.mes BETWEEN ?
 
             java.sql.ResultSet rs = pst.executeQuery();
             jTablePesquisa.setModel(net.proteanit.sql.DbUtils.resultSetToTableModel(rs));

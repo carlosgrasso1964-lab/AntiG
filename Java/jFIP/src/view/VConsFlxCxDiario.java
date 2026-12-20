@@ -392,7 +392,7 @@ public class VConsFlxCxDiario extends javax.swing.JInternalFrame {
                 // Pega a data correta conforme o tipo de consulta
                 java.sql.Date dataSql = rs.getDate(campoDataOrdenacao);
                 //String dataFormatada = (dataSql != null) ? sdfSaida.format(dataSql) : "";
-                // Data principal (dtApr ou dtVcto) - jé tratada antes
+                // Data principal (dtApr ou dtVcto) - já tratada antes
                 String dataFormatada = (dataSql != null) ? sdfSaida.format(dataSql) : "";
 
                 String diaSemana = getDayOfWeek(dataFormatada);
