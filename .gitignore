@@ -35,6 +35,7 @@ captures/
 **/release/
 build_log*.txt
 !gradle/wrapper/gradle-wrapper.jar
+gradle-*-bin.zip
 
 # ===== PHP / Web (runtime artifacts) =====
 PHP/web/backups/
