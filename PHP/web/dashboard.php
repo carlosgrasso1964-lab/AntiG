@@ -260,7 +260,7 @@ $totalRecursos = $stmt->fetchColumn();
     <div class="col-md-12">
         <div class="card">
             <div class="card-header"><i class="bi bi-pie-chart"></i> Saldo por Recurso</div>
-            <div class="card-body" style="height: 350px;">
+            <div class="card-body" id="chartRecursosWrap" style="height: 350px;">
                             <canvas id="chartRecursos"></canvas>
             </div>
         </div>
@@ -317,6 +317,9 @@ $(document).ready(function() {
             if (data && data.length) {
                 // Filtrar fora Imobilizado (vrecurso começa com 1.006)
                 const filtered = data.filter(d => !String(d.vrecurso || '').startsWith('1.006'));
+                // Ajustar a altura ao total de recursos para exibir todos os nomes (ex.: BRADESCO)
+                const chartWrap = document.getElementById('chartRecursosWrap');
+                if (chartWrap) chartWrap.style.height = Math.max(350, filtered.length * 24 + 40) + 'px';
                 const labels = filtered.map(d => d.nomebco || d.vrecurso);
                 const values = filtered.map(d => parseFloat(d.Saldos) || 0);
                 try {
@@ -346,6 +349,12 @@ $(document).ready(function() {
                                 }
                             },
                             scales: {
+                                y: {
+                                    ticks: {
+                                        autoSkip: false,
+                                        font: { size: 10 }
+                                    }
+                                },
                                 x: {
                                     beginAtZero: true,
                                     ticks: {
